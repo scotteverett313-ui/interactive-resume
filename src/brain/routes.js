@@ -1,4 +1,4 @@
-import { ROOT, CURIO_ROOT, OUTSIDE, BYID, PARKED_PATHS, HELD_PATHS, only } from './content';
+import { ROOT, CURIO_ROOT, OUTSIDE, BYID, PARKED_PATHS, HELD_PATHS, WORK_SCROLL, only } from './content';
 import { NOTE_BY_SLUG } from './notes';
 import { MOVED } from './moved';
 
@@ -17,7 +17,8 @@ import { MOVED } from './moved';
      /orbit/gardening               a curiosity's page
      /work-with-me                  the SE|Design services page
      /gallery                       every picture on the site
-     /the-work                      every finished page as a plain list ("Just the work")
+     /the-work                      every project in one continuous scroll ("Just the work")
+     /the-work/<project>            the same, at that project (the bar follows the scroll)
      /work/what-i-do/se-design/gallery   the gallery, narrowed to SE|Design
      /notes  and  /notes/<slug>     the notes list, and one note
 
@@ -72,7 +73,7 @@ export function pathFor(view){
   if (sheet && sheet.type === 'studio') return STUDIO_PATH;
   if (sheet && sheet.type === 'notes') return sheet.slug ? NOTES_PATH + '/' + sheet.slug : NOTES_PATH;
   /* the gallery narrowed to a level lives at the address of the node that opens it */
-  if (sheet && sheet.type === 'index') return INDEX_PATH;
+  if (sheet && sheet.type === 'index') return sheet.at ? INDEX_PATH + '/' + sheet.at : INDEX_PATH;
   if (sheet && sheet.type === 'gallery') return sheet.node ? '/' + lineOf(sheet.node).slice(1).map(slugOf).join('/') : GALLERY_PATH;
   if (pageNode && pageNode.outside) return pageNode.path;
   if (pageNode && pageNode.curio) return pageNode === CURIO_ROOT ? ORBIT_PATH : ORBIT_PATH + '/' + slugOf(pageNode);
@@ -91,7 +92,12 @@ export function parsePath(pathname){
   if (moved){ var there = parsePath(moved); there.found = false; return there; }
   var first = '/' + parts[0];
   if (first === STUDIO_PATH && parts.length === 1) return { stack:[ROOT], pageNode:null, sheet:{ type:'studio' }, found:true };
-  if (first === INDEX_PATH) return { stack:[ROOT], pageNode:null, sheet:{ type:'index' }, found:parts.length === 1 };
+  /* Just the work, at one of its projects: /the-work/<the project's name> */
+  if (first === INDEX_PATH){
+    if (parts.length === 1) return { stack:[ROOT], pageNode:null, sheet:{ type:'index', at:null }, found:true };
+    var inScroll = parts.length === 2 && WORK_SCROLL.some(function(n){ return slugOf(n) === parts[1]; });
+    return { stack:[ROOT], pageNode:null, sheet:{ type:'index', at:inScroll ? parts[1] : null }, found:inScroll };
+  }
   /* a page outside the gravity points (About, Garden, Podcasts); one still waiting lands on the front door */
   var outside = OUTSIDE.filter(function(n){ return n.path === first; })[0];
   if (outside) return { stack:[ROOT], pageNode:outside, sheet:null, found:parts.length === 1 };

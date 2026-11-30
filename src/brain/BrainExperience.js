@@ -15,7 +15,8 @@ import HubList from './HubList';
 import HubDeck from './HubDeck';
 import TryPanel from './TryPanel';
 import { TRIES, readTries, saveTries, hidePanel } from './tries';
-import IndexPage from './IndexPage';
+import WorkScroll from './WorkScroll';
+/* IndexPage.js (the five tiles Just the work showed before Nov 30) is parked, not deleted */
 import Splash, { wantSplash } from './Splash';
 import { pathFor, parsePath, titleFor, settle, sheetFor, lineOf } from './routes';
 import { PALETTES, paletteVars } from './palettes';
@@ -365,7 +366,7 @@ export default function BrainExperience(){
             onBack={function(){ closePage(); }} onGoToNode={goToNode} onDiveTo={diveTo} onOpenPage={openPage} onAction={onAction} />
           {sheet && sheet.type === 'studio' && <StudioPage onClose={closeSheet} onGoToNode={goToNodeFromSheet} />}
           {sheet && sheet.type === 'gallery' && <GalleryPage node={sheet.node} reduce={reduce} onClose={closeSheet} onGoToNode={goToNodeFromSheet} onIndex={openIndex} />}
-          {sheet && sheet.type === 'index' && <IndexPage onClose={closeSheet} onGoToNode={goToNodeFromSheet} onGallery={openGallery} />}
+          {sheet && sheet.type === 'index' && <WorkScroll key={'ws-' + (sheet.at || '')} at={sheet.at} reduce={reduce} siteTitle={SITE} onClose={closeSheet} onGoToNode={goToNodeFromSheet} onAction={onAction} />}
           {sheet && sheet.type === 'notes' && (
             <NotesPage slug={sheet.slug} onClose={closeSheet} onOpenNote={openNote} onGoToNode={goToNodeFromSheet} onStudio={openStudio} />
           )}

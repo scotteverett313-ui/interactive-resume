@@ -263,16 +263,23 @@ the same, and the list wraps around at the ends.
 
 ### Just the work
 
-"Just the work", bottom right, and Work in the menu skip the brain and open a
-short stack of large tiles at `/the-work`, one per project: its name, its first
-two tags, a number and its picture. A tile opens that project's page, and Next
-at the bottom of each one carries on through the same list, so the five read
-as one run: Civilla, Robear Detroit, Micro Money Management, Wesson Art,
-First Fire.
+"Just the work", bottom right, and Work in the menu skip the brain and open
+every project in one continuous scroll at `/the-work`: each one laid out as its
+project page, one after another. On a computer each project's words stay
+pinned beside its pictures and let go at its last picture, and the next
+project's title rises in as the break. On a phone it all stacks. A short
+numbered list of the projects at the top jumps to each one.
 
-Which projects, and in what order, is `INDEX.picks` in `content.js`. `as`
-gives a project a different name on its tile, and the page wears that name
-when opened from the tiles. The page is `src/brain/IndexPage.js`.
+Each project keeps its own address while it is on screen,
+`/the-work/<project>` (for example `/the-work/robear-detroit`): the address bar
+follows the scroll without adding to the Back history, and opening that
+address lands on that project in the scroll.
+
+Which projects, and in what order: every page in `INDEX.hubs` in
+`content.js` (Work, Build, Teach), in the map's order (`WORK_SCROLL`). The
+page is `src/brain/WorkScroll.js`; each project is `src/brain/ProjectView.js`,
+the same one the project pages use. The five tiles it showed before Nov 30
+(`IndexPage.js`, `INDEX.picks`) are parked.
 
 ### Single-item levels
 

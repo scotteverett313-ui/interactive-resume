@@ -278,7 +278,11 @@ export const GALLERY = {
    carries on through the same list. */
 export const INDEX = {
   title: 'Just the work',
-  intro: 'Five projects. Open one, then keep going to the next.',
+  intro: 'Every project, one after another.',
+  /* Since Nov 30 Just the work is every project in one continuous scroll: every page in these gravity points,
+     in the map's order (see WORK_SCROLL at the end of this file) */
+  hubs: ['work', 'build', 'teach'],
+  /* parked: the five tiles Just the work showed before Nov 30 (IndexPage.js) */
   /* the projects shown, in order. `to` is a page id; `as` is the name on the tile when the page's own
      name ("Overview") needs a clearer one. The line under each name is the page's first two tags. */
   picks: [
@@ -1127,3 +1131,22 @@ export const MAX_DEPTH = (function deepest(n){
 
 /* Label of a gravity point by id, e.g. hubName('teach') -> 'Teach' */
 export function hubName(id){ return ROOT.kids.filter(function(k){ return k.id === id; })[0].label; }
+
+/* every page in a gravity point, in the order of the map: each page, then the pages under it. Prev / Next Project
+   walk this list, and Just the work runs through it */
+export function hubOrder(hub){
+  var out = [];
+  (function walk(n){
+    (n.kids || []).forEach(function(k){
+      if (k.kids && k.kids.length) walk(k);
+      else if (!k.go){ out.push(k); (k.subs || []).forEach(function(x){ out.push(x); }); }
+    });
+  })(hub);
+  return out;
+}
+
+/* Just the work: every project, one after another (INDEX.hubs) */
+export const WORK_SCROLL = INDEX.hubs.reduce(function(all, id){
+  var h = ROOT.kids.filter(function(k){ return k.id === id; })[0];
+  return h ? all.concat(hubOrder(h)) : all;
+}, []);

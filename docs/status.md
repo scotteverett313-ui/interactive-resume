@@ -46,7 +46,7 @@ Scott's brief, in four parts. **Stop after each part, show Scott on phone and de
 | 1 | Tree and front door: the new tree, the splash name only, the Welcome hold and the Question beat | Done (this commit), waiting on Scott's OK |
 | 2 | The fabric background | Done (this commit): the study's "neural" drawing, ported exactly |
 | 3 | Home: holes in the fabric | Not started |
-| 4 | Hubs, project pages, Just the work | Project pages done (this commit). Hub pages wait on Scott's drawn icons; Just the work's continuous scroll is next; trials: ask Scott |
+| 4 | Hubs, project pages, Just the work | Project pages and Just the work done. Hub pages wait on Scott's drawn icons. Trials: Scott says keep them as they are for now |
 
 ### Narrative map
 
@@ -143,7 +143,11 @@ First version of the brief:
 - Checks (`proj.js`, `justwork.js`): desktop, tablet, phone, 320px; light and dark; reduced motion; keyboard on the accordion; pinning; Prev / Next; the viewer; the back link.
 - The old stacked case study layout stays in NodePage.js (unused by hub pages now).
 
-**Waiting from Scott for project pages:** Client, Timeline and Location for most projects (they show as [Client], [Timeline], [Location]); Wesson Art's Role.
+**Just the work (done).** Every project in one continuous scroll (`WorkScroll.js`), each laid out by the same `ProjectView.js` as its project page. On a computer each project's words stay pinned beside its pictures and let go at its last one; the next title rises in as the break. A numbered list at the top jumps to each project. The address bar follows the scroll, `/the-work/<project>`, replacing rather than adding history; opening that address lands on the project in the scroll; an unknown one lands on `/the-work`. Which projects: `INDEX.hubs` (work, build, teach), in the map's order (`WORK_SCROLL`). The old five tiles (`IndexPage.js`, `INDEX.picks`) are parked. Checks: `workscroll.js` (desktop, tablet, phone, 320px, light and dark, reduced motion).
+
+**Trials (A1, A2, A3):** Scott, Nov 30: no parts kept yet; leave the switches as they are.
+
+**Waiting from Scott for project pages:** Client, Timeline and Location for most projects (they show as [Client], [Timeline], [Location]); Wesson Art's Role. Scott will fill these in himself.
 
 
 - **Hub pages:** one big blob card per item (Scott's drawn icon, the title, a quick description); go-deeper items sit smaller below.
@@ -249,7 +253,7 @@ Next/Previous step through Build's pages. If that ever feels confusing, drop one
 - **Civilla** (`/work/civilla`) is one case study. Secretary of State, Project Cohere and MDHHS (waiting) live under it at `/work/civilla/…` and show as cards. UIA and Probation are folded in as sections.
 - **About** (`/about`): Where it started, CCS, SACI, Skills, My stack, the resume download, and Scott's photo.
 - **Can't Stop Thinking About** (`/orbit`): one section per curiosity.
-- **Just the work** (`/the-work`): Civilla, Robear Detroit, Micro Money Management, Wesson Art, First Fire.
+- **Just the work** (`/the-work`): every project in one continuous scroll, Work, Build, then Teach in the map's order (10 projects). Each has its own address while on screen, `/the-work/<project>`.
 - **Folded sections** (`fold: true`) show only written lines; bracketed lines wait in content.js.
 
 ## Where things live
