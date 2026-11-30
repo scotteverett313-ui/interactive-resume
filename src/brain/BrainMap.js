@@ -787,7 +787,7 @@ export function createScene(o){
              changes the stack, so the map knows how to transition
    sceneRef: BrainExperience uses it to call activateById (curio "Feeds" buttons)
    ------------------------------------------------------------------ */
-export default function BrainMap({ stack, done, reduce, busyRef, modeRef, sceneRef, mapLayerRef, mapShowing, onDive, onOpenPage, onSticker, labels }){
+export default function BrainMap({ stack, done, reduce, busyRef, modeRef, sceneRef, mapLayerRef, mapShowing, onDive, onOpenPage, onSticker, labels, children }){
   var svgRef = useRef(null), nodesRef = useRef(null), linksRef = useRef(null), bgRef = useRef(null), wmRef = useRef(null);
   var curioRef = useRef(null), curioLinksRef = useRef(null), legendRef = useRef(null), pickRef = useRef(null);
   var maskRef = useRef(null), maskAllRef = useRef(null);
@@ -847,6 +847,9 @@ export default function BrainMap({ stack, done, reduce, busyRef, modeRef, sceneR
         <g id="links" ref={linksRef} mask="url(#linkMask)" filter="url(#boil)" aria-hidden="true" />
         <g id="nodes" ref={nodesRef} />
       </svg>
+      {/* Home (Home.js): the holes in the fabric at the top of the brain, inside the map layer so the intro brings
+          them in with it */}
+      {children}
       <div id="legend" ref={legendRef} hidden><span><b className="fill" />goes deeper</span><span><b className="open" />opens a page</span></div>
       <div id="pickHint" ref={pickRef}>Pick one</div>
     </div>

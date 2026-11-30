@@ -1,6 +1,6 @@
 # Inside Scott's Brain: status
 
-As of Nov 30, 2026: the new direction. Part 1 done; Part 2 (the fabric background) done, ported from Scott's study. Scott's calls: constellation lines dropped, light mode at Strength 45. Paste this into a new chat session to pick up where we left off.
+As of Nov 30, 2026: the new direction. Parts 1, 2 and 3 done (Home's pictures are stand-ins); Part 4's project pages and Just the work done, hub pages wait on Scott's icons. Paste this into a new chat session to pick up where we left off.
 
 ## The project
 
@@ -45,7 +45,7 @@ Scott's brief, in four parts. **Stop after each part, show Scott on phone and de
 |---|---|---|
 | 1 | Tree and front door: the new tree, the splash name only, the Welcome hold and the Question beat | Done (this commit), waiting on Scott's OK |
 | 2 | The fabric background | Done (this commit): the study's "neural" drawing, ported exactly |
-| 3 | Home: holes in the fabric | Not started |
+| 3 | Home: holes in the fabric | Done (this commit), with stand-in pictures until Scott's featured images arrive |
 | 4 | Hubs, project pages, Just the work | Project pages and Just the work done. Hub pages wait on Scott's drawn icons. Trials: Scott says keep them as they are for now |
 
 ### Narrative map
@@ -119,7 +119,27 @@ First version of the brief:
 - Fixed behind Home and the hubs. Draws once; redraws only on a real resize (more than 80px) or a theme change. Reduced motion: still.
 - If Strength 65 is heavy on cream, show a lighter light-mode version.
 
-### Part 3, Home: holes in the fabric
+### Part 3, Home: holes in the fabric (done)
+
+Scott OK'd Part 1 on Nov 30 and asked for Part 3.
+
+What was built (`src/brain/Home.js`, "Home" in brain.css, `HOME` in content.js):
+- The top of the brain is now Home: the map's own top-level blobs step aside and the holes show instead. Home sits inside the map layer, so the intro brings it in with the map, and the holes open as the brain arrives. The levels inside Work, Teach and Build are still the map, until the hub pages (Part 4) are built.
+- Big holes: Work, Teach, Build, joined by hand-drawn lines, each with its name and narrator line (the gravity point's `says`). Work's is written; Teach's and Build's show [Narrator line: …] until written.
+- Small holes: Can't Stop Thinking About and Gallery, linked by faint dotted lines. Garden and Podcasts have holes in `HOME` but stay hidden until their pages are ready (the show rule).
+- Each hole is a window: the picture sits larger than the hole (1.8×), with a shadow falling inward from the edge, and a strip of the fabric itself over the rim (lined up with the fabric behind).
+- Scroll: the picture drifts slower than the page. Mouse (computers only): the picture shifts against the cursor and the hole stretches toward it.
+- Press: the hole moves to the middle and grows past the screen's edges, everything else fades, then its page opens (Work and Build their levels, Teach its one page, Can't Stop Thinking About its page, Gallery the gallery).
+- Phones (narrow or short screens): one column, scrolls, parallax on scroll, no mouse effect; the hand-drawn lines go around the left margin so they never cross a name.
+- Wide screens: the holes start from a loose triangle and nudge apart until no hole or label overlaps another or the controls.
+- Reduced motion: no drift, no stretch, no grow; a press opens at once.
+- Keyboard: each hole is a button (name and what it does), with a focus ring around the hole.
+- Frame rate: with the cursor moving over the holes, 24ms a frame against 23ms without Home. (A fabric pattern or mask on the rims cost 60 to 70ms; a plain ring clip is what made it cheap.)
+- Pictures are stand-ins from the site: Work the AADL Bicentennial illustration (Wesson Art), Build First Fire's camp at night, Can't Stop Thinking About the coffee from the head, Gallery its first picture, Teach a [bracketed] placeholder. [Scott: send your featured images; each is one line in `HOME`.]
+- Checks: `home.js` (desktop light and dark, tablet, phone light and dark, 320px, reduced motion), `homefps.js` (frame rate).
+
+Scott's brief:
+
 
 - Blob-shaped holes cut into the fabric, with an inner shadow and the fabric over the rim.
 - Each hole shows a featured image larger than the hole.
@@ -306,6 +326,7 @@ Each of these makes a page appear, or makes a waiting section show, without any 
 **Links:** Discord, the Dirt Rich app URL.
 
 **Decisions (new direction):**
+- Home: the featured image for each hole (stand-ins now), and the narrator lines for Teach and Build.
 - Confirm dropping OMNI DESIGNER and the logo from the splash.
 - Contact: two doors or three.
 - The fabric color (Part 2).

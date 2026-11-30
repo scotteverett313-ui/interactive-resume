@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { neuralPixels } from './fabricDraw';
 
 /* The site background: the "neural" fabric from Scott's background study (brain-background-reference.html), fixed
@@ -37,6 +37,30 @@ export var FABRIC = {
      phone, never more pixels than this for the worked-out drawing */
   maxDpr: 1.5, quality: .5, maxPixels: 180000
 };
+
+/* The finished sharp drawing, as a picture address, for anything that wants to lay a piece of the fabric over
+   itself (the holes on Home put it over their rims). Made once per drawing, off the page's main thread (toBlob) */
+var shared = { url:null, listeners:[] };
+function share(canvas){
+  if (!canvas.toBlob) return;
+  canvas.toBlob(function(b){
+    if (!b) return;
+    var old = shared.url;
+    shared.url = URL.createObjectURL(b);
+    shared.listeners.forEach(function(f){ f(shared.url); });
+    if (old) setTimeout(function(){ URL.revokeObjectURL(old); }, 2000);
+  });
+}
+export function useFabricURL(){
+  var [url, setUrl] = useState(shared.url);
+  useEffect(function(){
+    shared.listeners.push(setUrl);
+    if (shared.url !== url) setUrl(shared.url);
+    return function(){ shared.listeners = shared.listeners.filter(function(f){ return f !== setUrl; }); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  return url;
+}
 
 /* "#222A2A" → [34, 42, 42] */
 function rgbOf(hex){
@@ -98,6 +122,7 @@ export default function Fabric({ ink, scheme, reduce }){
         a2.drawImage(small, 0, 0, W, H);
       }
       sharp.parentNode.classList.add('drawn');
+      share(sharp);
     }
     if (worker) worker.onmessage = function(e){ show(e.data); };
 

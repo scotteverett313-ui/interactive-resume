@@ -23,6 +23,7 @@ import { PALETTES, paletteVars } from './palettes';
 import ThemeToggle, { readThemeChoice, saveThemeChoice } from './ThemeToggle';
 import { STATUS } from './studio';
 import Fabric, { FABRIC } from './Fabric';
+import Home from './Home';
 import './brain.css';
 
 var SITE = "Inside Scott's Brain";
@@ -264,7 +265,11 @@ export default function BrainExperience(){
   }, [closePage, goTo]);
 
   /* the intro reports how far the map has come together; the map moves its own parts to match */
-  var onMapArrival = useCallback(function(p){ if (sceneRef.current) sceneRef.current.setArrival(p); }, []);
+  /* how far the map has arrived in the intro, 0 to 1: Home's holes open with it */
+  var arrivalRef = useRef(1);
+  var onMapArrival = useCallback(function(p){ arrivalRef.current = p; if (sceneRef.current) sceneRef.current.setArrival(p); }, []);
+  /* a hole on Home was pressed (and has grown to fill the screen): open what it leads to */
+  var openFromHome = useCallback(function(it){ if (it.gallery) openGallery(); else goToNode(it.node); }, [openGallery, goToNode]);
   /* the map only needs drawing once it is on screen: after the intro, or from partway through the zoom */
   var mapShowing = useCallback(function(){ return doneRef.current || (!!introRef.current && introRef.current.mapShowing()); }, []);
 
@@ -289,7 +294,7 @@ export default function BrainExperience(){
   return (
     <div className="brain" data-scheme={palette.scheme} style={vars}>
       <section id="intro" ref={sectionRef} className={done ? 'done' : undefined} aria-label="Intro">
-        <div className={'stage' + (done ? ' is-done' : '') + (wantCards && cardsOn ? ' cards-on' : '') + (menuBubble ? ' menu-bubble' : '') + (splash ? ' splashing' : '') + (done && stack.length === 1 && !page.node ? ' at-root' : '') + (listOn ? ' try-list' : '') + (deckOn ? ' try-deck' : '') + (tries.on.a3 && onWork ? ' try-tags' : '') + (FABRIC.constellations ? '' : ' no-net')} id="stage" ref={stageRef}>
+        <div className={'stage' + (done ? ' is-done' : '') + (wantCards && cardsOn ? ' cards-on' : '') + (menuBubble ? ' menu-bubble' : '') + (splash ? ' splashing' : '') + (done && stack.length === 1 && !page.node ? ' at-root' : '') + (listOn ? ' try-list' : '') + (deckOn ? ' try-deck' : '') + (tries.on.a3 && onWork ? ' try-tags' : '') + (FABRIC.constellations ? '' : ' no-net') + (stack.length === 1 ? ' home-on' : '')} id="stage" ref={stageRef}>
           <Fabric ink={palette.ink} scheme={palette.scheme} reduce={reduce} />
           <div className="grain" aria-hidden="true" />
           {splash && <Splash onDone={endSplash} />}
@@ -297,7 +302,10 @@ export default function BrainExperience(){
             reduce={reduce} done={done} onFinish={finishIntro} onMapArrival={onMapArrival} onSticker={onSticker} onStep={setIntroStep} />
           <BrainMap stack={stack} done={done} reduce={reduce}
             busyRef={busyRef} modeRef={modeRef} sceneRef={sceneRef} mapLayerRef={mapLayerRef}
-            mapShowing={mapShowing} onDive={onDive} onOpenPage={openPage} onSticker={onSticker} labels={!!tries.on.a3} />
+            mapShowing={mapShowing} onDive={onDive} onOpenPage={openPage} onSticker={onSticker} labels={!!tries.on.a3}>
+            <Home active={stack.length === 1 && !page.node && !sheet} reduce={reduce} arrivalRef={arrivalRef}
+              strength={FABRIC.strength[palette.scheme] || FABRIC.strength.dark} onOpen={openFromHome} />
+          </BrainMap>
           {listOn && <HubList node={stack[1]} reduce={reduce} onOpen={function(n){ openPage(n); }} onBack={function(){ goTo(1); }}
             from={window.innerWidth < window.innerHeight * .8 ? [.32, .3] : [.27, .37]} />}
           {deckOn && <HubDeck node={stack[1]} reduce={reduce} onOpen={function(n){ openPage(n); }} />}

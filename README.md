@@ -425,6 +425,23 @@ The opening title sits in a speech bubble with a tail pointing at the
 character. The bubble is as wide as the headline, and the small line wraps
 under it. Its look is the `#homeTitle` rules in `src/brain/brain.css`.
 
+### Home
+
+The top of the brain is Home: holes cut into the fabric, each a window onto
+a picture. The big holes are Work, Teach and Build, joined by hand-drawn
+lines, each with its name and narrator line (the gravity point's `says`).
+The small holes are the connections: Can't Stop Thinking About and the
+Gallery, and Garden and Podcasts once their pages are ready.
+
+- Which holes, and the picture in each, are `HOME` in `content.js`. A picture
+  is a path in `public/`, `'coffee'`, `'gallery'` (its first picture), or a
+  [bracketed] placeholder.
+- The picture drifts slower than the page as it scrolls; on a computer it
+  shifts against the cursor and the hole stretches toward it.
+- Pressing a hole grows it past the edges of the screen, then opens its page.
+- On a phone the holes stack in one column.
+- The code is `src/brain/Home.js`; the look is "Home" in `brain.css`.
+
 ### The fabric
 
 Behind the front door, the map and the hub levels sits a fixed "neural"

@@ -294,6 +294,28 @@ export const INDEX = {
   ]
 };
 
+/* HOME (Nov 30): the top of the brain is holes cut into the fabric (Home.js), each showing a picture.
+   big:   the three gravity points, joined by hand-drawn lines. Under each, its name and its narrator line
+          (the gravity point's `says`; [brackets] until it is written)
+   small: the connections, linked by faint lines. One whose page is still waiting (Garden, Podcasts) has no
+          hole until its page is ready
+   image: the picture inside the hole: a path in public/, 'coffee' (the coffee from the head), 'gallery' (the
+          Gallery's first picture), or [brackets] while it is still to come.
+   [Scott: these pictures are stand-ins from the site until your featured images arrive] */
+export const HOME = {
+  big: [
+    { to:'work', image:'/proof/aadl-bicentennial.webp' },
+    { to:'teach', image:'[Image: teaching]' },
+    { to:'build', image:'/proof/first-fire/study/02-camp-night.webp' }
+  ],
+  small: [
+    { to:'garden', image:'[Image: the garden]' },
+    { to:'podcastlist', image:'[Image: podcast covers]' },
+    { to:'curio', image:'coffee' },
+    { to:'gallery', image:'gallery' }
+  ]
+};
+
 /* Shown on a page when that field is still blank. */
 export const PH_LEDE = '[One line: what this is to me]';
 export const PH_STORY = '[The story: how I got here and why it stuck]';
