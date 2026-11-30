@@ -135,6 +135,7 @@ What was built (`src/brain/Home.js`, "Home" in brain.css, `HOME` in content.js):
 - Reduced motion: no drift, no stretch, no grow; a press opens at once.
 - Keyboard: each hole is a button (name and what it does), with a focus ring around the hole.
 - Frame rate: with the cursor moving over the holes, 24ms a frame against 23ms without Home. (A fabric pattern or mask on the rims cost 60 to 70ms; a plain ring clip is what made it cheap.)
+- Frame rate, the fabric on Home (measured in a browser with no graphics chip, so pessimistic): Home itself adds under 1ms a frame. The fabric's Pulse (the layer scaling 1 → 1.021) costs about 5 to 7ms a frame there: 24ms with it, 16.7ms (full speed) without, the Focus fade costing almost nothing. On the old map this was hidden because its blobs made the baseline as slow. Phones and computers scale a layer on their graphics chip, so it should not show there, but it has not been checked on a real device. [Scott: check Home on your phone; if it stutters, the Pulse is the first thing to calm (FABRIC.pulse)]
 - Pictures are stand-ins from the site: Work the AADL Bicentennial illustration (Wesson Art), Build First Fire's camp at night, Can't Stop Thinking About the coffee from the head, Gallery its first picture, Teach a [bracketed] placeholder. [Scott: send your featured images; each is one line in `HOME`.]
 - Checks: `home.js` (desktop light and dark, tablet, phone light and dark, 320px, reduced motion), `homefps.js` (frame rate).
 
