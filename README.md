@@ -405,6 +405,21 @@ The opening title sits in a speech bubble with a tail pointing at the
 character. The bubble is as wide as the headline, and the small line wraps
 under it. Its look is the `#homeTitle` rules in `src/brain/brain.css`.
 
+### The fabric
+
+Behind the front door, the map and the hub levels sits a fixed "neural"
+fabric: grainy strands between cells, darker where they meet, drawn in the ink
+color so it follows light and dark. It slides in and out of focus (a sharp and
+a blurred copy cross-fade over 12.4 seconds) and breathes (the layer scales up
+2% and back over 8.8 seconds). With reduced motion it is the sharp copy, still.
+
+- Every setting (seed, strength, blur, the two loops, the redraw threshold,
+  the phone size, whether the map's constellation lines show over it) is
+  `FABRIC` at the top of `src/brain/Fabric.js`.
+- The pattern is `draw()` in the same file. It is drawn once, and again only
+  when the theme changes or the screen gets more than 80px wider or narrower.
+- The motion is CSS ("the fabric" in `brain.css`), so it costs the map nothing.
+
 ### The Question
 
 Before the head opens, the intro has a second beat. Scrolling past the

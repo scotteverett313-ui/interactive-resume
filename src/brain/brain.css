@@ -50,7 +50,28 @@ html.brain-route ::selection{background:var(--ink);color:var(--ground)}
 @keyframes brain-grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(0,0)}}
 
 #introSvg{position:absolute;inset:0;width:100%;height:100%}
-#mapLayer{position:absolute;inset:0;background:var(--map-ground);opacity:0;pointer-events:none}
+
+/* the fabric (Fabric.js): fixed behind everything on the stage. The sharp and the blurred copy of one drawing
+   cross-fade (Focus) while the whole layer breathes in and out (Pulse); the loops are set on #fabric from FABRIC.
+   Only opacity and transform move, so the browser keeps both copies as layers and never redraws them */
+#fabric{position:absolute;inset:0;pointer-events:none;transform-origin:50% 50%;will-change:transform;
+  animation:fab-pulse var(--fab-pulse-loop,8.8s) ease-in-out infinite}
+#fabric canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#fabric .fab-sharp{will-change:opacity;animation:fab-sharp var(--fab-focus-loop,12.4s) ease-in-out infinite}
+#fabric .fab-blur{opacity:0;will-change:opacity;animation:fab-blur var(--fab-focus-loop,12.4s) ease-in-out infinite}
+@keyframes fab-pulse{0%,100%{transform:scale(1)}50%{transform:scale(var(--fab-pulse,1.021))}}
+@keyframes fab-blur{0%,100%{opacity:0}50%{opacity:var(--fab-focus,.92)}}
+@keyframes fab-sharp{0%,100%{opacity:1}50%{opacity:calc(1 - var(--fab-focus,.92))}}
+/* reduced motion: the sharp copy, still */
+#fabric.still,#fabric.still .fab-sharp{animation:none;transform:none;opacity:1}
+#fabric.still .fab-blur{display:none}
+/* the map's faint constellation lines can be switched off over the fabric (FABRIC.constellations) */
+.stage.no-net #bgNet{display:none}
+/* the map has no ground of its own: the fabric (below) shows through it */
+#mapLayer{position:absolute;inset:0;background:transparent;opacity:0;pointer-events:none}
+/* once the intro is over, the character is gone for good (the timeline has already faded it), so nothing of it
+   can sit between the fabric and the map */
+.stage.is-done #introSvg{visibility:hidden}
 .stage.is-done #mapLayer{pointer-events:auto;opacity:1}
 /* during the intro the map floats over the growing brain, so it has no ground of its own until the intro is done */
 .stage:not(.is-done) #mapLayer{background:transparent!important}
@@ -703,6 +724,9 @@ html.brain-route ::selection{background:var(--ink);color:var(--ground)}
   .brain .ways .go{display:none}
 }
 @media (prefers-reduced-motion:reduce){
+  #fabric,#fabric .fab-sharp{animation:none!important;transform:none!important}
+  #fabric .fab-sharp{opacity:1!important}
+  #fabric .fab-blur{display:none}
   .brain .open-dot,#levelCards,#menuCard,#menuCard.as-bubble{animation:none}
   .brain .grain,#hint span.line,#mapTitle,#homeTitle .bubble,.brain .sheet,.brain .sticker-art,.brain .mark,#viewer,#viewer .viewer-stage img{animation:none}
   .brain,.brain *{transition:none!important}

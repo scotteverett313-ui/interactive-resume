@@ -1,6 +1,6 @@
 # Inside Scott's Brain: status
 
-As of Nov 30, 2026: the new direction, Part 1 of 4 done (waiting on Scott's OK before Part 2). Paste this into a new chat session to pick up where we left off.
+As of Nov 30, 2026: the new direction. Part 1 done; Part 2 (the fabric background) built with a stand-in pattern until the reference file arrives. Paste this into a new chat session to pick up where we left off.
 
 ## The project
 
@@ -44,7 +44,7 @@ Scott's brief, in four parts. **Stop after each part, show Scott on phone and de
 | Part | What | Status |
 |---|---|---|
 | 1 | Tree and front door: the new tree, the splash name only, the Welcome hold and the Question beat | Done (this commit), waiting on Scott's OK |
-| 2 | The fabric background | Waiting: needs `brain-background-reference.html` re-attached |
+| 2 | The fabric background | Built (this commit), with a stand-in drawing: the reference file has not arrived |
 | 3 | Home: holes in the fabric | Not started |
 | 4 | Hubs, project pages, Just the work | Not started: needs the odama.io/work/karwa screenshots and Scott's drawn icons |
 
@@ -89,7 +89,28 @@ What was built:
 - **Teach** has one thing inside, so TEACH goes straight to the UofM Flint page.
 - **Map stickers** are parked (`MAP_STICKERS_PARKED` in content.js). The five clay things still float in the coffee.
 
-### Part 2, the fabric background
+### Part 2, the fabric background (built, stand-in pattern)
+
+Scott's brief (second version, Nov 30), which replaced the first one below where they differ:
+- Pattern: neural. Grainy strands between cells, darker hubs where they meet. Seed 7.
+- Drawn in the ink color on the page background; follows light and dark, so it redraws on a theme change.
+- Strength 65: the whole layer at 0.65 opacity.
+- Focus: draw once, make one blurred copy (7px). The blurred copy goes 0 → 0.92 → 0 on a 12.4s loop.
+- Pulse: the whole layer scales 1 → 1.021 → 1 on an 8.8s loop.
+- Nothing redraws while it plays; only on a resize of more than 80px wide or a theme change. Reduced motion: the sharp pattern, still.
+- Behind the front door, the map and the hub levels, fixed. Keep it under the map's faint constellation lines, or replace them: show Scott both and ask.
+- Phones: draw at half size and scale up.
+
+What was built (`src/brain/Fabric.js`, "the fabric" in brain.css):
+- Every number above is `FABRIC` at the top of Fabric.js.
+- **The drawing is a stand-in.** `brain-background-reference.html` did not arrive (not in the uploads, not in Drive), so `draw()` is written from the description: cells on a loose seeded grid, two to four grainy fibres per strand, thick at the hubs and thin between, dark knots of grain at the hubs, a light dust over everything. Swap the body of `draw()` for the reference's "neural" code when it arrives; the rest stays.
+- Two canvases, sharp and blurred, baked once. Focus cross-fades them (the sharp one fades as the blurred one comes in); Pulse scales the layer. Both are CSS animations of opacity and transform only, so nothing redraws while they play.
+- On a phone (shorter side under 600px) it draws at half size; on big screens it is capped at 2.2 million pixels.
+- The map no longer paints its own ground, so the fabric shows through. The character is hidden once the intro is done.
+- The constellation lines are on over the fabric. `FABRIC.constellations = false` hides them. [Scott: both shown, which one?]
+- Checks (`fabric.js`): desktop, tablet, phone, 320px; light and dark; theme flip redraws in the new ink; a 40px resize does not redraw, 180px does; reduced motion is still and sharp; frame time on the map with the fabric 17.8ms against 20.2ms without (no drop).
+
+First version of the brief:
 
 - Port the "neural" pattern from the reference file. Scott's settings: Focus 6, Pulse 3, Speed 7, Strength 65. That is: 7px blur; the blurred copy fades 0→0.92→0 on a 12.4s loop; the layer scales 1→1.021→1 on an 8.8s loop.
 - Build it as a stencil (mask) over a solid color layer. Color: [Ink / Aqua / Salmon / Heat / Rust / Shift / follows the hub: Work aqua, Build salmon, Teach heat, Home ink]. Fade between colors over ~1.4s.
@@ -264,10 +285,12 @@ Each of these makes a page appear, or makes a waiting section show, without any 
 **Links:** Discord, the Dirt Rich app URL.
 
 **Decisions (new direction):**
+- The fabric: keep the map's constellation lines over it, or drop them.
+- Send `brain-background-reference.html` so the real "neural" drawing replaces the stand-in.
 - Confirm dropping OMNI DESIGNER and the logo from the splash.
 - Contact: two doors or three.
 - The fabric color (Part 2).
-- Re-attach `brain-background-reference.html`, the odama.io/work/karwa screenshots, and the drawn icons and featured images (they did not arrive).
+- Re-attach the odama.io/work/karwa screenshots, and the drawn icons and featured images (they did not arrive).
 
 **Decisions:** check two picture captions that were guesses, "A branch office waiting room" and "Carved marble, Italy".
 
