@@ -178,14 +178,18 @@
    `sub` is the small line under the title; leave it as '' for none. */
 export const TITLES = {
   /* the splash before the character, on the first visit: the name, and the title under it */
-  /* the splash shows the name only (Nov 30). `sub` and the logo are kept here, not shown:
-     [Scott: confirm dropping OMNI DESIGNER and the logo] */
+  /* the splash shows the name only (site-content.md, Nov 30). `sub` and the logo are kept here, not shown */
   splash: { title: 'Scott Everett', sub: 'Omni Designer' },
   /* the Question beat: as the intro begins, the view zooms in on the head and the speech bubble asks this.
      Each button goes straight to its gravity point */
-  question: { title: 'What are you looking for?', ways: [['work', 'WORK'], ['build', 'BUILD'], ['teach', 'TEACH']] },
-  home: { title: 'What up doe.', sub: "I'm Scott Everett, Omni Designer. I design, build, and teach in Detroit." },
-  map:  { title: 'It all connects.', sub: '' }
+  /* ways: [gravity point, its button, the line under it] (site-content.md, Question #1) */
+  question: { title:'What are you looking for?', ways:[
+    ['work', 'WORK', 'Client work, state research, and illustration.'],
+    ['build', 'BUILD', 'Things I make on my own: a game, an app, and more.'],
+    ['teach', 'TEACH', 'Courses, workshops, and guides.']
+  ] },
+  home: { title: 'What Up Doe', sub: "I'm Scott Everett, Omni Designer. I design, build, and teach in Detroit." },
+  map:  { title: 'It All Connects', sub: '' }
 };
 
 /* The lines Scott says while the intro plays. They appear one at a time in a speech bubble, in the corner
@@ -236,7 +240,7 @@ export const MAP_STICKERS = [
 /* The Gallery: every picture on the site in one wall, opened from the Gallery button. */
 export const GALLERY = {
   title: 'Gallery',
-  intro: 'Every picture on the site, in one place. Filter by what you’re looking for.',
+  intro: 'Every picture on the site, in one place. A wall of the work. Logos, sites, packaging, posts, and illustrations from SE|Design projects. Filter by what you’re looking for.',
   /* pictures that belong to no page of their own: { src, tag, caption }. They show under Work */
   extras:[
             { src:'/proof/gallery/5.webp', tag:'Graphic Design', caption:'Home health care survey, ClearPath Home Care' },
@@ -278,7 +282,7 @@ export const GALLERY = {
    carries on through the same list. */
 export const INDEX = {
   title: 'Just the work',
-  intro: 'Every project, one after another.',
+  intro: 'Every project in one scroll. Open one, then keep going to the next.',
   /* Since Nov 30 Just the work is every project in one continuous scroll: every page in these gravity points,
      in the map's order (see WORK_SCROLL at the end of this file) */
   hubs: ['work', 'build', 'teach'],
@@ -299,6 +303,7 @@ export const INDEX = {
           (the gravity point's `says`; [brackets] until it is written)
    small: the connections, linked by faint lines. One whose page is still waiting (Garden, Podcasts) has no
           hole until its page is ready
+   line:  the card line under its name (site-content.md)
    image: the picture inside the hole: a path in public/, 'coffee' (the coffee from the head), 'gallery' (the
           Gallery's first picture), or [brackets] while it is still to come.
    [Scott: these pictures are stand-ins from the site until your featured images arrive] */
@@ -310,15 +315,15 @@ export const HUB_PAGES = true;
 
 export const HOME = {
   big: [
-    { to:'work', image:'/proof/aadl-bicentennial.webp' },
-    { to:'teach', image:'[Image: teaching]' },
-    { to:'build', image:'/proof/first-fire/study/02-camp-night.webp' }
+    { to:'work', image:'/proof/aadl-bicentennial.webp', line:'Studio clients, design research for the state, and art.' },
+    { to:'teach', image:'[Image: teaching]', line:'Seven courses at UofM Flint, and guides you can use.' },
+    { to:'build', image:'/proof/first-fire/study/02-camp-night.webp', line:'My own projects, from First Fire to Dirt Rich.' }
   ],
   small: [
-    { to:'garden', image:'[Image: the garden]' },
-    { to:'podcastlist', image:'[Image: podcast covers]' },
-    { to:'curio', image:'coffee' },
-    { to:'gallery', image:'gallery' }
+    { to:'garden', image:'[Image: the garden]', line:'What’s growing this season.' },
+    { to:'podcastlist', image:'[Image: podcast covers]', line:'What I’m listening to.' },
+    { to:'curio', image:'coffee', line:'Notes on what’s on my mind.' },
+    { to:'gallery', image:'gallery', line:'Every picture on the site, in one place.' }
   ]
 };
 
@@ -333,7 +338,7 @@ export const ROOT = { id:'root', label:'Brain', kids:[
      rich: Scott says a line under the breadcrumbs on this gravity point's levels (`says`), and pictures show in blobs.
      A page can hold `subs`: pages that live under it (Civilla holds Secretary of State and Project Cohere).
      parked:true keeps a node in this file but off the site (see PARKING below) */
-  { id:'work', label:'Work', blurb:'[Short blurb]', rich:true,
+  { id:'work', label:'Work', blurb:'Work I’ve done for the State of Michigan, for small businesses here in Detroit, and as an illustrator.', rich:true,
     says:'This is the work. Studio clients, design research for the state, and the art underneath all of it.',
     featured:[{ pages:['civilla'] }],
     /* trial A1 (the name list, see tries.js): the groups the list shows, in order. An item can be a page, a page's
@@ -343,7 +348,13 @@ export const ROOT = { id:'root', label:'Brain', kids:[
       { name:'SE|Design', items:['missg', 'martez', 'robear', 'mmm', 'workmore'] },
       { name:'Wesson Art', items:['wesson'] }
     ], kids:[
-{ id:'civilla', label:'Civilla', role:'Design Researcher', blurb:'Design research that shaped services for 2M+ Michigan residents.', page:{
+{ id:'civilla', label:'Civilla', role:'Design Researcher + UxUi Designer', blurb:'Design research that shaped services for 2M+ Michigan residents.', page:{
+            /* parts: the project page's accordion in Scott's words (site-content.md). See ProjectView.js */
+            parts:{
+              overview:`As Sr. UX/UI Designer and Design Researcher at Civilla, a small Detroit studio, I interviewed residents and staff, defined problems, prototyped, tested, and helped launch new services with Michigan state agencies.`,
+              outcome:[{ list:[`75+ web and mobile prototypes for state and federal initiatives.`, `Research informing services for 2M+ residents.`, `Design lead on a multi-agency benefits platform.`, `Journey maps, facilitation, walkthroughs, and brand collateral.`] }]
+            },
+            details:{ role:'Design Researcher + UxUi Designer' },
             brief:{
               cards:[['Role', `Sr. UX/UI Designer and Design Researcher at Civilla`], ['Services', `Design research, UX/UI, service design`], ['Years', `[Years]`]],
               question:`How do you make state services easier for 2M+ Michigan residents to use?`,
@@ -357,9 +368,11 @@ export const ROOT = { id:'root', label:'Brain', kids:[
             study:{
               /* the long story: the old Overview's words, then a short section for each smaller Civilla project.
                  A section marked fold:true shows only what is written: lines still in [brackets] wait in this file */
-              intro:['Sr. UX/UI Designer and Design Researcher at Civilla, a small but mighty team. I conducted interviews, defined problems, ideated, prototyped, user tested, and helped implement across state and government institutions. It is where I learned to really be part of a team.'],
+              /* introParked: the old Overview; site-content.md's Description took its place */
+              introParked:['Sr. UX/UI Designer and Design Researcher at Civilla, a small but mighty team. I conducted interviews, defined problems, ideated, prototyped, user tested, and helped implement across state and government institutions. It is where I learned to really be part of a team.'],
               sections:[
-                { title:'What I did', body:[{ list:['Built 75+ web and mobile prototypes for state and federal initiatives','User research informing services for 2M+ residents','Design lead on a multi-agency benefits platform','Developed core journey map design and facilitation, walkthroughs, and brand collateral','Worked with the Michigan Secretary of State, Michigan Health and Human Services, Starfish, Deloitte, and more'] }] },
+                /* parked: the Highlights (site-content.md) say this now, as the Outcome */
+                { title:'What I did', parked:true, body:[{ list:['Built 75+ web and mobile prototypes for state and federal initiatives','User research informing services for 2M+ residents','Design lead on a multi-agency benefits platform','Developed core journey map design and facilitation, walkthroughs, and brand collateral','Worked with the Michigan Secretary of State, Michigan Health and Human Services, Starfish, Deloitte, and more'] }] },
                 { title:'Unemployment Insurance Agency', fold:true, body:['With the Unemployment Insurance Agency, I [researched / designed ___] to help residents [file / understand / get through ___]. My role: [___]. [Outcome.]',
                   { image:'/proof/civilla/uia/1.webp', caption:'Claimant Roadmap on a phone' }] },
                 { title:'Eastern Michigan Probation Dept', fold:true, body:['With the probation department, I [researched / designed ___] so people on probation could [goal]. My role: [___]. [Outcome.]'] }
@@ -373,8 +386,15 @@ export const ROOT = { id:'root', label:'Brain', kids:[
              as cards. The three parked ones are folded into the sections above */
           subs:[
     { id:'sos', label:'Secretary of State', page:{
-                lede:'[My role and what we made]',
-                story:'With the Michigan Secretary of State, I helped redesign [notices / forms / ___] so residents could [goal]. My role: [___]. [Outcome.]',
+                lede:`Designing simple and intuitive renewal mailings for the Michigan Department of State`,
+                story:`Civilla and the Michigan Department of State set out to redesign the renewal mailings for licenses, IDs, and vehicle registrations. We spent more than 150 hours interviewing customers, surveyed 184 branch staff, and tested new versions at three field offices, updating the designs every week based on what people told us.`,
+                details:{ client:'Civilla', role:'Design Researcher + UX/UI', timeline:'3 mo', location:'Detroit' },
+                parts:{
+                  overview:`Civilla and the Michigan Department of State set out to redesign the renewal mailings for licenses, IDs, and vehicle registrations. We spent more than 150 hours interviewing customers, surveyed 184 branch staff, and tested new versions at three field offices, updating the designs every week based on what people told us.`,
+                  challenge:`More than 10 million people renew with the Department of State each year. The old mailings were confusing, and many people threw them out as junk mail. That sent more people into branch offices, made waits longer, and put stress on staff.`,
+                  did:`Service design, prototyping, and testing the new mailings with customers and staff, plus UX/UI design of the final forms.`,
+                  outcome:[`The new mailings led to 60% fewer branch visits. 73% of customers chose to renew online, and self-service kiosk use went up 53%. The forms themselves are 88% shorter, saving about 32 million pieces of paper a year.`, `Short version: 60% fewer branch visits. 73% renewed online. 53% more kiosk use.`]
+                },
                 tags:['Design Research','UX/UI','Government'],
                 proof:'Renewal notices, Secretary of State',
                 image:'/proof/civilla/sos/1.webp',
@@ -396,8 +416,15 @@ export const ROOT = { id:'root', label:'Brain', kids:[
                   { src:'/proof/civilla/sos/16.webp', caption:'The hearing request on a phone' }
                 ] }},
     { id:'cohere', label:'Project Cohere', page:{
-                lede:'[My role and what we made]',
-                story:'Cohere is a benefits navigation tool for Michigan residents. I [designed / researched / prototyped ___] to help people find and apply for the support they qualify for. My role: [___]. [Outcome.]',
+                lede:`Designing a streamlined process for energy assistance in Michigan`,
+                story:`Project Cohere looked at MEAP and SER, Michigan's two programs that help low-income households pay their energy bills. We focused on what applicants and frontline staff needed: a way to apply on their own time, a process they could finish without getting stuck, and one application for more than one program.`,
+                details:{ client:'Civilla', role:'Design Researcher + UX/UI', timeline:'3 mo', location:'Detroit' },
+                parts:{
+                  overview:`Project Cohere looked at MEAP and SER, Michigan's two programs that help low-income households pay their energy bills. We focused on what applicants and frontline staff needed: a way to apply on their own time, a process they could finish without getting stuck, and one application for more than one program.`,
+                  challenge:`Each year more than 975,000 Michigan households struggle to pay their utility bills. Help exists across six energy assistance programs, but each one has its own funding and its own process.`,
+                  did:`Service design, UxUi Designer Prototype and Testing`,
+                  outcome:`Our Northstar Within the Cohere Project my north star was to design a simple yet powerful communication and build rapport with the client. Securely store client information, streamline the information being collected, and offer resources that the client may need to access when applying or in the future.`
+                },
                 tags:['Design Research','UX/UI','Government'],
                 proof:'Cohere on desktop and phone',
                 image:'/proof/civilla/cohere/1.webp',
@@ -436,9 +463,9 @@ export const ROOT = { id:'root', label:'Brain', kids:[
        picture and no [brackets]; so does anything under More */
     { id:'sedesign', label:'SE|Design', sub:'Community Partnerships', blurb:'My on-demand design studio for small businesses, nonprofits, and entrepreneurs.', kids:[
       { id:'missg', label:'Miss G', waits:true, page:{
-                lede:'[My role and what we made]',
-                story:'Miss G Curls & Braids. [What the site and the brand are for, and what I did.]',
-                tags:['Website','Branding'],
+                lede:`Branding and a first website for a local hairstylist.`,
+                story:`Miss G Curls & Braids finds clients through returning regulars, walk-ins, DMs, texts, and calls. She needed a clear look and a home online. I made her a simple brand package and [her first website], and SE|Design keeps it running. [What changed for her]`,
+                tags:['Branding','Site'],
                 proof:'Miss G Curls & Braids, brand identity',
                 image:'/proof/miss-g/1.webp',
                 more:[{ src:'/proof/miss-g/2.webp', caption:'Brand guidelines' },{ src:'/proof/miss-g/3.webp', caption:'The logo and mark' },{ src:'/proof/miss-g/4.webp', caption:'The logo and mark, upright' }] }},
@@ -456,7 +483,13 @@ export const ROOT = { id:'root', label:'Brain', kids:[
                     impact:`[The impact: what changed after launch]`
                   },
                   lede:'Custom landing page, 2025.',
-                  story:'Robear Detroit needed [what they needed]. I designed and built a custom landing page and [brand work], so they could [result]. [What changed for them after launch.]',
+                  story:`Robear Detroit, [what they do; is the "VO" in the web address voice-over?]`,
+                  parts:{
+                    overview:`Robear Detroit, [what they do; is the "VO" in the web address voice-over?]`,
+                    challenge:`[What they needed]`,
+                    did:`A custom landing page and [brand work]. robeardetroitvo.com`,
+                    outcome:`[What changed for them after launch]`
+                  },
                   tags:['Site','Branding'],
                   proof:'Landing page, Robear Detroit',
                   image:'/proof/robear/1.webp',
@@ -475,7 +508,9 @@ export const ROOT = { id:'root', label:'Brain', kids:[
                     impact:`[The impact: what changed for them]`
                   },
                   lede:'[One line: the project]',
-                  story:'[Micro Money Management is / does ___]. They needed [brand need]. I designed [what you made], so they could [result].',
+                  story:'[Who they are]',
+                  /* site-content.md leaves the tags as [ ]: the ones below stay until Scott sends them */
+                  parts:{ overview:'[Who they are]', challenge:'[What they needed]', did:'[What I made]', outcome:'[What changed]' },
                   tags:['Branding','Social Media'],
                   proof:'Brand identity, Micro Money Management',
                   image:'/proof/micro-money-management/1.webp',
@@ -516,7 +551,13 @@ export const ROOT = { id:'root', label:'Brain', kids:[
             points:[`20+ portraits for How I Built This`, `Four years of John Templeton Prize laureate portraits`, `A mural at the Ann Arbor District Library`]
           },
           lede:'Where I always land on my feet. The base of it all.',
-          story:'Wesson Art is where my digital art lives, mostly drawn on iPad: portraits, animals, and editorial work.',
+          story:`Wesson Art is my illustration practice, mostly drawn on iPad: portraits, animals, and editorial work for clients like How I Built This and the John Templeton Prize.`,
+          parts:{
+            overview:`Wesson Art is my illustration practice, mostly drawn on iPad: portraits, animals, and editorial work for clients like How I Built This and the John Templeton Prize.`,
+            challenge:'[The challenge]',
+            did:'[What I did]',
+            outcome:[{ list:[`20+ portraits for How I Built This.`, `Four years of John Templeton Prize laureate portraits.`, `A mural at the Ann Arbor District Library.`, `A few MOCAD drawing challenges.`] }]
+          },
           list:['20+ portraits for How I Built This','Four years of John Templeton Prize laureate portraits','Mural at the Ann Arbor District Library','A few MOCAD drawing challenges'],
           tags:['Illustration','Portraits','Editorial'],
           proof:'Ann Arbor District Library, Black History Bicentennial',
@@ -555,7 +596,7 @@ export const ROOT = { id:'root', label:'Brain', kids:[
     { id:'does', label:'What I Do', parked:true, blurb:'[Short blurb]', says:'Three lanes: my studio, design research, and my own art.', kids:[
       { id:'cases', label:'Case Studies', parked:true, blurb:'[Short blurb]', view:'cards', says:'Four clients. Swipe through, or open one.', kids:[]},
         { id:'gallery', label:'Gallery', go:'gallery', page:{
-                  lede:'[Short blurb]',
+                  lede:'Every picture on the site, in one place.',
                   story:'A wall of the work. Logos, sites, packaging, posts, and illustrations from SE|Design projects. Filter by what you’re looking for.',
                   tags:['Branding','Site','Social Media','Packaging','Illustration'] }},
         { id:'workwithme', label:'Work with me', go:'studio' },
@@ -602,14 +643,14 @@ export const ROOT = { id:'root', label:'Brain', kids:[
               image:'/proof/saci/1.webp',
               more:[{ src:'/proof/saci/2.webp', caption:'Carved marble, Italy' },{ src:'/proof/saci/3.webp', caption:'SACI, Studio Art Center International Florence' }],
               links:[{ to:'ccs', why:'Part of my time at CCS.' }] }} ]} ]},
-  { id:'teach', label:'Teach', blurb:'[Short blurb]', kids:[
+  { id:'teach', label:'Teach', blurb:'Seven courses at UofM Flint, workshops, and guides you can use on your own.', kids:[
   { id:'umf', label:'UofM Flint', page:{
         lede:'I teach the way I learned, by making.',
-        story:'I started teaching at the University of Michigan-Flint, where I designed and taught multiple curriculums and managed and facilitated workshops.',
+        story:'I started teaching at the University of Michigan-Flint, where I designed and taught seven courses and managed and facilitated workshops.',
         list:['Designed and taught seven courses','Managed and facilitated workshops'],
         /* the seven courses, one line each, carried over from their own (now parked) pages under Curriculum */
         study:{
-          intro:['I started teaching at the University of Michigan-Flint, where I designed and taught multiple curriculums and managed and facilitated workshops.'],
+          intro:['I started teaching at the University of Michigan-Flint, where I designed and taught seven courses and managed and facilitated workshops.'],
           sections:[
             { title:'The seven courses', body:[{ list:[
                     ['Design Thinking', 'Students learn to start with people, not pixels. They interview real users, find the real problem, and prototype fast.'],
@@ -621,7 +662,7 @@ export const ROOT = { id:'root', label:'Brain', kids:[
                     'Web Design' ] }] }
           ] },
         tags:['Teaching','Curriculum Design','Workshops'],
-      action:{ label:'Digital guides', url:'[link TBD]' },
+      action:{ label:'Digital guides: [what they are, in a few words].', url:'[Link]' },
         proof:'[Syllabi, student work, workshop photos]',
         links:[{ to:'curric', why:'The seven courses I designed and taught.' },{ to:'civilla', why:'I teach the design thinking I practiced in the field.' }] }},
   { id:'curric', label:'Curriculum', parked:true, blurb:'[Short blurb]', kids:[
@@ -657,8 +698,16 @@ export const ROOT = { id:'root', label:'Brain', kids:[
           lede:'[One line: what this course is about]',
           story:'[What students learn, and one project they make]',
           tags:['Teaching'] }} ]} ]},
-  { id:'build', label:'Build', blurb:'[Short blurb]', rich:true, featured:[{ pages:['ff'] }], kids:[
+  { id:'build', label:'Build', blurb:'Things I make on my own time: a game, a garden app, and a tool for digital artists.', rich:true, featured:[{ pages:['ff'] }], kids:[
 { id:'ff', label:'First Fire', page:{
+      lede:'A prehistoric survival game where you guide your people through their shaman.',
+      parts:{
+        overview:'Players, and me. It is my own project.',
+        challenge:'A game that felt like a Tamagotchi, played tight like Oregon Trail, and rewarded curiosity like Dr. Stone.',
+        did:'Designed the world, wrote its rules and story, set the art direction, and drew its people. Built with Claude.',
+        outcome:'300+ changes and about 14,500 lines of game code in about seven weeks. Soft launch in Nov 2026.'
+      },
+      wayIn:'play.firstfire.world. [What I am looking for: playtesters, a collaborator]',
       brief:{
         cards:[['Project', `My own game, built with an AI partner`], ['Role', `Game design, writing, illustration, art direction`], ['Year', `2026`]],
         question:`How do you make a survival game that rewards visiting and never punishes absence?`,
@@ -755,6 +804,14 @@ export const ROOT = { id:'root', label:'Brain', kids:[
       ],
       links:[{ to:'thissite', why:'Built with Claude Code.' }] }},
 { id:'dirtrich', label:'Dirt Rich', page:{
+          lede:'A garden tracker built in Detroit.',
+          parts:{
+            overview:['A garden tracker built in Detroit. Seed starting and tracking across four grow zones. A curiosity that turned into an app.', 'Gardeners like me who start seeds indoors and move them outside as the season warms up.'],
+            challenge:'One place to track every plant from seed to harvest across four spots: a basement grow station, a greenhouse, raised beds, and in-ground beds.',
+            did:'Designed and built the app: zones you move plants through, frost date warnings, companion planting tips, expected harvest dates, and a watering and feeding log for each plant. [Confirm which of these are built]',
+            outcome:'[Where it stands now: in use in my garden, in beta, how many plants it tracks]'
+          },
+          wayIn:'[Try the beta or join the Discord: link]',
           brief:{
             cards:[['Project', `My own app, built with an AI partner`], ['Role', `Product design, illustration, art direction, development`], ['Year', `2026`]],
             question:`What would a garden tracker look like if it thought in zones, the way I actually garden?`,
@@ -853,6 +910,8 @@ export const ROOT = { id:'root', label:'Brain', kids:[
        picture and no [brackets] (Community Websites waits for its words) */
     { id:'builddeeper', label:'Go deeper', slug:'go-deeper', more:true, kids:[
       { id:'vault', label:'VaultMark', page:{
+                lede:'Proving digital art is the real thing.',
+                parts:{ overview:'A pixel-level authentication platform for digital artwork. [Short case study: who it is for, what I made, where it stands]' },
                 brief:{
                   cards:[['Project', `My own invention, designed with an AI partner`], ['Role', `Product design, system architecture, writing`], ['Year', `2026`]],
                   question:`How can proof of ownership live inside the image itself?`,
@@ -1014,15 +1073,15 @@ export const PODCASTS = { id:'podcastlist', label:'Podcasts', outside:true, wait
 export const ABOUT = { id:'about', label:'About', outside:true,
   page:{
     lede:'[One line: who I am]',
-    story:'[About me, in my words]',
+    story:`I'm a designer from Detroit. It started with my mom noticing I could draw, and that led me through art classes in Arizona to an $80K scholarship at the College for Creative Studies. I came for illustration and left as a designer. Since then I've designed smart-home apps at iRule, done design research for the State of Michigan at Civilla, and taught seven courses at UofM Flint. Now I run SE|Design, an on-demand studio for small businesses, nonprofits, and entrepreneurs here in Detroit, and I still draw as Wesson. [One line: what I'm looking for next]`,
     tags:['Illustration','Graphic Design','UX/UI','Teaching'],
     image:'/proof/about/scott.webp',
     proof:'Scott Everett',
     study:{
       sub:'Where I come from, and how I trained.',
-      actions:[{ label:'Download my resume (PDF)', url:'/cv/scott-everett-resume.pdf' }],
+      actions:[{ label:'Download resume', url:'/cv/scott-everett-resume.pdf' }],
       sections:[
-        { title:'About me', fold:true, body:['[About me, in my words]'] },
+        { title:'About me', fold:true, body:[`I'm a designer from Detroit. It started with my mom noticing I could draw, and that led me through art classes in Arizona to an $80K scholarship at the College for Creative Studies. I came for illustration and left as a designer. Since then I've designed smart-home apps at iRule, done design research for the State of Michigan at Civilla, and taught seven courses at UofM Flint. Now I run SE|Design, an on-demand studio for small businesses, nonprofits, and entrepreneurs here in Detroit, and I still draw as Wesson.`, `[One line: what I'm looking for next]`] },
         { title:'Where it started', fold:true, body:['It started in Detroit with my mom noticing I could draw. That turned into art classes, then custom pieces for family. After we moved to Arizona I took AP Studio Art at Chandler High and figure drawing at Maricopa Community College, which led to an $80K scholarship to CCS.', { list:['Art classes, then custom art for family','AP Studio Art at Chandler High School','Figure drawing at Maricopa Community College','$80K scholarship to the College for Creative Studies'] }] },
         { title:'College for Creative Studies', fold:true, body:['Came for illustration, left as a designer.', 'I started in illustration but quickly found interest in other facets of design: graphic design, typography, package design, and UI/UX. I built my own mix of illustration, package design, and graphic design.'] },
         { title:'SACI Florence, Italy', fold:true, body:['Three months studying abroad at SACI International in Florence, Italy.', '[What the three months were like]', { list:['Graphic design',"Children's book illustration",'Sculpture'] },
@@ -1031,7 +1090,7 @@ export const ABOUT = { id:'about', label:'About', outside:true,
             { src:'/proof/saci/2.webp', caption:'Carved marble, Italy' },
             { src:'/proof/saci/3.webp', caption:'SACI, Studio Art Center International Florence' }
           ] }] },
-        { title:'Skills', fold:true, body:['[Draft list below is pulled from the work on this site. Edit, reorder, or cut.]', { list:['Design research: interviews, problem definition, user testing','UX/UI design and prototyping, web and mobile','Design systems and component libraries','Journey mapping and workshop facilitation','Brand identity and packaging','Web design on WordPress, Wix, and Squarespace, and building with code','Illustration and digital art','Teaching and curriculum design'] }] },
+        { title:'Skills', fold:true, body:[{ list:['Design research: interviews, problem definition, user testing','UX/UI design and prototyping, web and mobile','Design systems and component libraries','Journey mapping and workshop facilitation','Brand identity and packaging','Web design on WordPress, Wix, and Squarespace, and building with code','Illustration and digital art','Teaching and curriculum design'] }] },
         { title:'My stack', fold:true, body:['The tools I reach for every day, from sketching on iPad to shipping with code.', '[Icons of the software]', { list:['Photoshop, Illustrator, InDesign, and Firefly','Procreate and Procreate Dreams','WordPress, Wix, and Squarespace','React and GSAP','Claude Code'] }] }
       ] },
     links:[{ to:'wesson', why:'Where my illustration lives now.' },{ to:'irule', why:'Where design took me after school.' }] } };

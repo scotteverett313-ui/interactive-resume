@@ -32,7 +32,14 @@ export const STATUS = { open: true, label: 'Open for work' };
 
 export const STUDIO = {
   title: "Let's work on something.",
-  intro: 'I design, teach, and build. Tell me what you need.',
+  /* site-content.md has no line under the title: none shows */
+  intro: '',
+  /* the doors (site-content.md, Contact). The visitor picks one: the note below is then about that */
+  doors: [
+    { name: 'I have a project.', text: "You run a business or nonprofit and need a brand, a website, or design help. Tell me what you're working on." },
+    { name: "I'm a creative, let's link.", text: "Designer, artist, developer, or maker in Detroit? Let's trade ideas or build something together." }
+  ],
+  /* parked: the three ways this page offered before Nov 30 */
   ways: [
     { name: 'A project', text: 'Brand, web, or product design.', see: 'work' },
     { name: 'An ongoing partner', text: 'Monthly design support, from $299.', see: 'work' },

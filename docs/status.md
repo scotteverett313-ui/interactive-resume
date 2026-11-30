@@ -37,6 +37,31 @@ The site went from about 45 pages and three ways to browse to a small site where
 | 5 | Redirects for all 56 moved or parked addresses | `77cc5a43` |
 | 6 | Checks at three sizes (and a pager fix for 320px phones), docs brought up to date | (this commit) |
 
+## Scott's words (Nov 30)
+
+`docs/site-content.md` is Scott's site content, and the words on every page come from it. Lines in [brackets] there are still to come and stay as placeholders on the site.
+
+Where each part of it lives:
+- Welcome: "What Up Doe" and the line under it (`TITLES.home`); the map title "It All Connects" (`TITLES.map`).
+- Question #1: the line under each button (`TITLES.question.ways`).
+- Home: each hole's card line (`HOME`, `line`).
+- Work, Teach, Build: their blurbs (`blurb`). On a hub page the blurb shows under the title when the narrator bubble says something else (Work); Build's bubble says its blurb.
+- Project pages: a page's `parts` { overview, challenge, did, outcome } are Scott's words for the accordion (Who it was for / Overview, What they needed / The challenge, What I did, What changed / Outcome / Highlights); `details` { client, role, timeline, location }; `wayIn` (First Fire, Dirt Rich) shows above the button; the Subtitle is the `lede`.
+  - Secretary of State and Project Cohere: every field, including Client Civilla, Role Design Researcher + UX/UI, Timeline 3 mo, Location Detroit.
+  - Civilla: the Description is the Overview and the Highlights the Outcome; role "Design Researcher + UxUi Designer". The old Overview words (`introParked`) and the "What I did" list the Highlights replace are parked.
+  - Wesson Art: the Description, and the Highlights as the Outcome.
+  - First Fire, Dirt Rich: who it was for, what they needed, what I did, what changed, the way in. Their longer stories still follow under What I did.
+  - VaultMark: the Subtitle and the Description.
+  - Robear Detroit, Micro Money Management, Miss G (waiting), Martez Hurd (waiting): their words, mostly [brackets] still.
+- UofM Flint: "designed and taught seven courses"; the Digital guides line and link are [brackets].
+- About: the Description (as the story and "About me"), Skills without the draft note, "Download resume".
+- Work with me: the two doors (`STUDIO.doors` in studio.js). Picking a door names the note below it. The three earlier ways are parked.
+- Gallery and Just the work: their intros.
+
+Settled by the doc: the splash is the name only; Contact has two doors; Home's holes carry card lines instead of narrator lines.
+
+Not changed: Micro Money Management's tags (the doc has "[ ]"; the old tags stay so the Gallery's filters keep working), the picture captions (the doc asks for "[Image: caption]" per picture; the current captions stay until Scott writes his), the trials.
+
 ## The new direction (Nov 30)
 
 Scott's brief, in four parts. **Stop after each part, show Scott on phone and desktop, and wait for his OK before the next.** Anything missing goes in [brackets].
@@ -337,10 +362,8 @@ Each of these makes a page appear, or makes a waiting section show, without any 
 **Links:** Discord, the Dirt Rich app URL.
 
 **Decisions (new direction):**
-- Home: the featured image for each hole (stand-ins now), and the narrator lines for Teach and Build.
+- Home: the featured image for each hole (stand-ins now).
 - Hub pages: Scott's drawn icons (one per card: Civilla, SE|Design, Wesson Art, Secretary of State, Project Cohere, Robear Detroit, Micro Money Management, First Fire, Dirt Rich, VaultMark).
-- Confirm dropping OMNI DESIGNER and the logo from the splash.
-- Contact: two doors or three.
 - The fabric color (Part 2).
 - Re-attach the odama.io/work/karwa screenshots, and the drawn icons and featured images (they did not arrive).
 

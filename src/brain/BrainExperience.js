@@ -334,7 +334,11 @@ export default function BrainExperience(){
               <h2>{TITLES.question.title}</h2>
               <div className="q-ways">
                 {TITLES.question.ways.map(function(w){
-                  return <button type="button" key={w[0]} className="chip-btn" id={'q-' + w[0]} onClick={function(){ onSticker(w[0]); }}>{w[1]}</button>;
+                  return (
+                    <button type="button" key={w[0]} className="q-way" id={'q-' + w[0]} onClick={function(){ onSticker(w[0]); }}>
+                      <span className="chip-btn">{w[1]}</span>{w[2] && <span className="q-line">{w[2]}</span>}
+                    </button>
+                  );
                 })}
               </div>
               <svg className="tail" viewBox="0 0 46 40" width="46" height="40" aria-hidden="true">

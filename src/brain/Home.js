@@ -8,7 +8,7 @@ import coffee from './art/coffee/pool.webp';
 
 /* Home (Nov 30): the top of the brain. Blob-shaped holes cut into the fabric, each showing a picture.
 
-     the big holes    Work, Teach and Build, joined by hand-drawn lines, each with its name and narrator line
+     the big holes    Work, Teach and Build, joined by hand-drawn lines, each with its name and card line
      the small holes  the connections (Garden, Podcasts, Can't Stop Thinking About, Gallery), linked by faint lines
    Which, and the picture in each: HOME in content.js.
 
@@ -30,7 +30,7 @@ import coffee from './art/coffee/pool.webp';
      strength    the fabric's opacity, so the strip over each rim matches it
      onOpen(item)  a hole was pressed and has grown: item.node, or item.gallery */
 
-/* the things on Home, from HOME: the node each opens, its name, its picture, and the narrator line */
+/* the things on Home, from HOME: the node each opens, its name, its picture, and its card line (HOME in content.js) */
 function itemsOf(){
   var hub = function(id){ return ROOT.kids.filter(function(k){ return k.id === id; })[0]; };
   var ready = function(id){ return OUTSIDE.some(function(n){ return n.id === id; }); };
@@ -41,15 +41,15 @@ function itemsOf(){
   };
   var big = HOME.big.map(function(h){
     var n = hub(h.to);
-    return n ? { key:h.to, node:n, name:n.label, says:n.says || '[Narrator line: what ' + n.label + ' is]', image:pic(h.image), big:true } : null;
+    return n ? { key:h.to, node:n, name:n.label, says:h.line || '[Card line]', image:pic(h.image), big:true } : null;
   }).filter(Boolean);
   var small = HOME.small.map(function(h){
-    if (h.to === 'gallery') return { key:'gallery', gallery:true, name:'Gallery', image:pic(h.image) };
-    if (h.to === 'curio') return { key:'curio', node:CURIO_ROOT, name:CURIO_ROOT.label, image:pic(h.image) };
+    if (h.to === 'gallery') return { key:'gallery', gallery:true, name:'Gallery', says:h.line || '[Card line]', image:pic(h.image) };
+    if (h.to === 'curio') return { key:'curio', node:CURIO_ROOT, name:CURIO_ROOT.label, says:h.line || '[Card line]', image:pic(h.image) };
     /* a page still waiting has no hole until it is ready */
     if (!ready(h.to)) return null;
     var n = BYID[h.to];
-    return n ? { key:h.to, node:n, name:n.label, image:pic(h.image) } : null;
+    return n ? { key:h.to, node:n, name:n.label, says:h.line || '[Card line]', image:pic(h.image) } : null;
   }).filter(Boolean);
   return { big:big, small:small };
 }
@@ -103,9 +103,9 @@ function layout(W, H, items){
   return { W:W, H:H, h:h, stacked:stacked, holes:holes, lines:lines };
 }
 
-/* the room a hole's name (and narrator line) takes under it, roughly, for the layout */
+/* the room a hole's name and card line takes under it, roughly, for the layout */
 function labelH(it, W){
-  if (!it.big) return 10 + Math.ceil(it.name.length / 15) * 17;
+  if (!it.big) return 10 + Math.ceil(it.name.length / 15) * 17 + 6 + Math.ceil((it.says || '').length / 22) * 15.5;
   var perLine = Math.max(12, Math.floor(Math.min(32 * 7.3, W * .86) / 7.3));
   return 14 + 40 + 8 + Math.ceil(it.says.length / perLine) * 17.5;
 }
@@ -356,7 +356,7 @@ export default function Home({ active, reduce, arrivalRef, strength, onOpen }){
               );
             })}
           </svg>
-          {/* the buttons: one per hole, over it, with its name (and the narrator line under a big one) */}
+          {/* the buttons: one per hole, over it, with its name and its card line */}
           {L.holes.map(function(o, i){
             var it = o.it, still = bracketed(it.image);
             return (
@@ -366,7 +366,7 @@ export default function Home({ active, reduce, arrivalRef, strength, onOpen }){
                 onClick={function(e){ press(i, e); }}>
                 <span className="home-ring" aria-hidden="true">{still && <span className="ph">{it.image}</span>}</span>
                 <span className="home-name">{it.name}</span>
-                {it.big && <span className={'home-says' + (bracketed(it.says) ? ' ph' : '')}>{it.says}</span>}
+                {it.says && <span className={'home-says' + (bracketed(it.says) ? ' ph' : '')}>{it.says}</span>}
               </button>
             );
           })}

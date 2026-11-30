@@ -15,11 +15,15 @@ export { hubOrder };
      details    Client, Role, Timeline, Location: the brief's cards or the study's facts with those labels
                 ("Year" counts as Timeline), or the page's own `details` { client, role, timeline, location }.
                 Role falls back to the node's `role`. Anything missing shows in [brackets]. The pill is the first tag
+   A page's `parts` { overview, challenge, did, outcome } are Scott's own words for each section (site-content.md)
+   and win over everything below. Each is a line, or a list of lines and { list:[...] } bullets.
      Overview   who it was for: the study's intro, else the story, else the lede; then any other cards and facts
      The challenge  what they needed: the brief's question
      What I did the brief's approach and points, then the study's sections (their words; their pictures are on
-                the right)
+                the right). With its own Overview, the study's opening paragraphs move here. A section marked
+                parked:true does not show
      Outcome    what changed: the brief's impact
+   `wayIn` is a line above the button (First Fire's "play.firstfire.world. [...]").
    The arrow next to the title opens the live site: the page's action, or the study's first ready link. The button
    is "Need something like this? Let's talk." (Work with me), except Wesson Art's, which visits Wessonart.com. */
 
@@ -133,6 +137,7 @@ export default function ProjectView({ n, title, H, titleId, titleRef, sectionId,
       };
       /* the study's sections, words only, with fold:true sections showing only what is written */
       var secs = (pst.sections || []).map(function(sec, i){
+        if (sec.parked) return null;
         var bd = (sec.body || []).filter(function(b){ return typeof b === 'string' || b.list; });
         if (sec.fold) bd = bd.map(function(b){
           if (typeof b === 'string') return /\[/.test(b) ? null : b;
@@ -141,10 +146,15 @@ export default function ProjectView({ n, title, H, titleId, titleRef, sectionId,
         if (!bd.length) return null;
         return <div className="pj-sec" key={'s' + i} id={sec.id ? 'sec-' + sec.id : undefined}>{sec.title && <h3>{sec.title}</h3>}{bd.map(textBlock)}</div>;
       }).filter(Boolean);
-      var overview = (pst.intro && pst.intro.length ? pst.intro : [p.story || p.lede || '[Overview: who it was for]']);
+      /* the page's own `parts` (Scott's words for each section) win; without them, the brief and the study */
+      var parts = p.parts || {};
+      var many_ = function(v){ return v == null ? [] : (Array.isArray(v) ? v : [v]); };
+      var overview = parts.overview ? many_(parts.overview) : (pst.intro && pst.intro.length ? pst.intro : [p.story || p.lede || '[Overview: who it was for]']);
+      /* with its own Overview, a study's opening paragraphs lead What I did instead */
+      var introToDid = parts.overview && pst.intro && pst.intro.length ? pst.intro : [];
       var accordion = [
         { key:'overview', title:'Overview', body:<>
-            {overview.map(function(t, i){ return <p key={i}><Ph text={t} /></p>; })}
+            {overview.map(textBlock)}
             {det.rest.length > 0 && (
               <dl className="pj-more">{det.rest.map(function(f){
                 var v = f[1];
@@ -152,13 +162,18 @@ export default function ProjectView({ n, title, H, titleId, titleRef, sectionId,
               })}</dl>
             )}
           </> },
-        { key:'challenge', title:'The challenge', body:<p><Ph text={pbr.question || '[The challenge: what they needed]'} /></p> },
-        { key:'did', title:'What I did', body:<>
+        { key:'challenge', title:'The challenge', body:<>{many_(parts.challenge || pbr.question || '[The challenge: what they needed]').map(textBlock)}</> },
+        { key:'did', title:'What I did', body: parts.did ? <>
+            {many_(parts.did).map(textBlock)}
+            {introToDid.map(function(t, i){ return textBlock(t, 'i' + i); })}
+            {secs}
+          </> : <>
             {pbr.approach ? <p><Ph text={pbr.approach} /></p> : (!secs.length && !(pbr.points || []).length && <p><Ph text="[What I did]" /></p>)}
             {(pbr.points || []).length > 0 && <ul>{pbr.points.map(function(t, i){ return <li key={i}><Ph text={t} /></li>; })}</ul>}
+            {introToDid.map(function(t, i){ return textBlock(t, 'i' + i); })}
             {secs}
           </> },
-        { key:'outcome', title:'Outcome', body:<p><Ph text={pbr.impact || '[Outcome: what changed]'} /></p> }
+        { key:'outcome', title:'Outcome', body:<>{many_(parts.outcome || pbr.impact || '[Outcome: what changed]').map(textBlock)}</> }
       ];
       /* the right column: every picture, then any picture still to come */
       var slots = [];
@@ -201,6 +216,8 @@ export default function ProjectView({ n, title, H, titleId, titleRef, sectionId,
           })}
         </div>
         <div className="pj-cta">
+          {/* the way in, in Scott's words, when the page has one (First Fire, Dirt Rich) */}
+          {p.wayIn && <p className="pj-way"><Ph text={p.wayIn} /></p>}
           {visit
             ? <a className="chip-btn solid" href={live.url} target="_blank" rel="noopener noreferrer">Visit Wessonart.com ↗</a>
             : <button type="button" className="chip-btn solid" onClick={function(){ onAction({ go:'studio' }); }}>Need something like this? Let’s talk.</button>}

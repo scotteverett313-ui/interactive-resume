@@ -108,6 +108,9 @@ export default function HubPage({ node, active, reduce, onOpen }){
     <div id="hubPage" ref={ref} className={(active ? 'on' : '') + (reduce ? ' still' : '')} aria-hidden={!active} key={node.id}>
       <div className="hp-in">
         <h1 className="hp-title">{node.label}</h1>
+        {/* the level's blurb (site-content.md). Without a narrator line of its own the bubble above already says the
+            blurb, so it shows here only when the bubble says something else (Work) */}
+        {node.blurb && node.says && !bracketed(node.blurb) && node.blurb !== node.says && <p className="hp-blurb">{node.blurb}</p>}
         <ul className="hp-big">
           {c.big.map(function(n, i){ return <Card key={n.id} n={n} i={i} onOpen={onOpen} />; })}
         </ul>
