@@ -415,7 +415,8 @@ a blurred copy cross-fade over 12.4 seconds) and breathes (the layer scales up
 
 - Every setting (seed, strength, blur, the two loops, the redraw threshold,
   the phone size, whether the map's constellation lines show over it) is
-  `FABRIC` at the top of `src/brain/Fabric.js`.
+  `FABRIC` at the top of `src/brain/Fabric.js`. Strength is 45 in light mode
+  and 65 in dark; the constellation lines are off.
 - The pattern is Scott's background study's "neural" drawing, in
   `src/brain/fabricDraw.js`. It runs in a worker (`fabric.worker.js`) so the
   page never stalls. It is drawn once, and again only when the theme changes

@@ -23,14 +23,14 @@ import { neuralPixels } from './fabricDraw';
 
 export var FABRIC = {
   seed: 7,
-  /* Strength: the whole layer's opacity */
-  strength: .65,
+  /* Strength: the whole layer's opacity. 65 in the study; lighter on the cream ground (Scott, Nov 30) */
+  strength: { light:.45, dark:.65 },
   /* Focus: the blur on the blurred copy, in screen pixels; its top opacity; the loop, in seconds */
   blur: 7, focusTop: .92, focusLoop: 12.4,
   /* Pulse: how big the layer grows, and the loop, in seconds */
   pulse: 1.021, pulseLoop: 8.8,
-  /* the map's faint constellation lines: on over the fabric, or off ([Scott: both shown, which one?]) */
-  constellations: true,
+  /* the map's faint constellation lines over the fabric: off (Scott, Nov 30; parked, not deleted) */
+  constellations: false,
   /* redraw only when the width changes by more than this */
   redrawAfter: 80,
   /* the drawing: device pixels up to this many per screen pixel; worked out at this fraction of that size; and on a
@@ -44,7 +44,7 @@ function rgbOf(hex){
   return [(v >> 16) & 255, (v >> 8) & 255, v & 255];
 }
 
-export default function Fabric({ ink, reduce }){
+export default function Fabric({ ink, scheme, reduce }){
   var sharpRef = useRef(null), blurRef = useRef(null), lastWRef = useRef(0);
 
   useEffect(function(){
@@ -117,7 +117,7 @@ export default function Fabric({ ink, reduce }){
 
   return (
     <div id="fabric" className={reduce ? 'still' : undefined} aria-hidden="true"
-      style={{ '--fab-strength':FABRIC.strength, '--fab-focus':FABRIC.focusTop, '--fab-focus-loop':FABRIC.focusLoop + 's',
+      style={{ '--fab-strength':FABRIC.strength[scheme] || FABRIC.strength.dark, '--fab-focus':FABRIC.focusTop, '--fab-focus-loop':FABRIC.focusLoop + 's',
         '--fab-pulse':FABRIC.pulse, '--fab-pulse-loop':FABRIC.pulseLoop + 's' }}>
       <div className="fab-breathe">
         <canvas className="fab-sharp" ref={sharpRef} />

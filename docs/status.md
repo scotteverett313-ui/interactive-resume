@@ -1,6 +1,6 @@
 # Inside Scott's Brain: status
 
-As of Nov 30, 2026: the new direction. Part 1 done; Part 2 (the fabric background) done, ported from Scott's study. Two questions open on it (constellation lines, light-mode strength). Paste this into a new chat session to pick up where we left off.
+As of Nov 30, 2026: the new direction. Part 1 done; Part 2 (the fabric background) done, ported from Scott's study. Scott's calls: constellation lines dropped, light mode at Strength 45. Paste this into a new chat session to pick up where we left off.
 
 ## The project
 
@@ -110,7 +110,7 @@ What was built:
 - The map no longer paints its own ground, so the fabric shows through. The character is hidden once the intro is done.
 - Type that sits on the fabric (names and tags under the blobs, the breadcrumbs, the map title, "Pick one", the legend) has a thin halo in the ground color, so strands never run through it.
 - Checks (`fabric.js`, `fabtime.js`): desktop, tablet, phone, 320px; light and dark; the theme flip redraws in the new ink; a 40px resize does not redraw, 180px does; reduced motion is still and sharp; the map's frame time with the fabric 18.8ms against 24ms without (no drop).
-- Open: [Scott: the constellation lines on the map, keep them over the fabric or drop them? `FABRIC.constellations`] and [Scott: light mode at Strength 65 or a lighter 45?]
+- Scott's calls (Nov 30): the map's constellation lines are dropped (`FABRIC.constellations = false`; the code stays, parked), and light mode is at Strength 45, dark stays at 65 (`FABRIC.strength`).
 
 First version of the brief:
 
@@ -287,8 +287,6 @@ Each of these makes a page appear, or makes a waiting section show, without any 
 **Links:** Discord, the Dirt Rich app URL.
 
 **Decisions (new direction):**
-- The fabric: keep the map's constellation lines over it, or drop them.
-- The fabric in light mode: Strength 65, or a lighter 45.
 - Confirm dropping OMNI DESIGNER and the logo from the splash.
 - Contact: two doors or three.
 - The fabric color (Part 2).
