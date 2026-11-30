@@ -1,4 +1,4 @@
-import { ROOT, CURIO_ROOT, ABOUT, BYID, GALLERY } from './content';
+import { ROOT, CURIO_ROOT, OUTSIDE, BYID, GALLERY } from './content';
 
 /* ============================================================
    Every picture on the site, gathered for the Gallery.
@@ -73,7 +73,7 @@ export const PICTURES = (function(){
     add({ src:g.src, caption:g.caption || g.tag, page:null, level:BYID.work, hub:BYID.work, tags:g.tag ? [g.tag] : [], line:['root', 'work'] });
   });
   walk(CURIO_ROOT, []);
-  walk(ABOUT, []);
+  OUTSIDE.forEach(function(n){ walk(n, []); });
   return out;
 })();
 

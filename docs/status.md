@@ -1,6 +1,6 @@
 # Inside Scott's Brain: status
 
-As of Nov 24, 2026, after the focus pass. Paste this into a new chat session to pick up where we left off.
+As of Nov 30, 2026: the new direction, Part 1 of 4 done (waiting on Scott's OK before Part 2). Paste this into a new chat session to pick up where we left off.
 
 ## The project
 
@@ -37,7 +37,100 @@ The site went from about 45 pages and three ways to browse to a small site where
 | 5 | Redirects for all 56 moved or parked addresses | `77cc5a43` |
 | 6 | Checks at three sizes (and a pager fix for 320px phones), docs brought up to date | (this commit) |
 
+## The new direction (Nov 30)
+
+Scott's brief, in four parts. **Stop after each part, show Scott on phone and desktop, and wait for his OK before the next.** Anything missing goes in [brackets].
+
+| Part | What | Status |
+|---|---|---|
+| 1 | Tree and front door: the new tree, the splash name only, the Welcome hold and the Question beat | Done (this commit), waiting on Scott's OK |
+| 2 | The fabric background | Waiting: needs `brain-background-reference.html` re-attached |
+| 3 | Home: holes in the fabric | Not started |
+| 4 | Hubs, project pages, Just the work | Not started: needs the odama.io/work/karwa screenshots and Scott's drawn icons |
+
+### Narrative map
+
+- **Splash:** "Scott Everett" only. [Scott: confirm dropping OMNI DESIGNER and the logo]
+- **Welcome:** the character, the "What Up Doe" bubble, and the line "I'm Scott Everett, Omni Designer. I design, build, and teach in Detroit." Keep Open for work, Just the work, the bolt, the ear, light/dark, the depth bar, and the scroll hint.
+- **Question:** scroll zooms in on the head, cropped off the bottom right corner. The speech bubble grows and asks "What are you looking for?" with WORK / BUILD / TEACH buttons. Picking one goes straight to that hub page. Scrolling on zooms back out.
+- **Head opens:** the existing intro sequence, ending on Home.
+- **Home:** the fabric background with image holes.
+- **Hubs:** Work, Teach, Build pages of big blob cards.
+- **Projects:** two-column case study pages.
+- **Just the work:** every project in one continuous scroll.
+
+### Site tree
+
+- **Work**
+  - Civilla (Design Researcher). Go deeper: Secretary of State, Project Cohere, MDHHS.
+  - SE|Design (Community Partnerships): Miss G, Martez Hurd, Robear Detroit, Micro Money Management. More: KRW Branding.
+  - Wesson Art (button to Wessonart.com).
+- **Teach:** UofM Flint (seven courses, a line each; Digital guides button [link TBD]).
+- **Build:** First Fire, Dirt Rich. Go deeper: VaultMark, Community Websites [Scott: what goes in it].
+- **Connections** (small holes on Home): Garden (gallery), Podcasts (list with cover images), Can't Stop Thinking About (blog style), Gallery.
+- **Menu:** Work (Just the work), About, Gallery, Contact.
+- **Contact:** [Scott: two doors (a project / a creative who wants to link) or three (a project / an ongoing partner from $299 / teaching)].
+- **Parked, not deleted:** iRule, the Miss G door in Build, the map stickers.
+
+### Part 1, tree and front door (done)
+
+- Apply the tree; new pages Garden, Podcasts, Community Websites; redirects.
+- Splash: name only.
+- The Welcome hold and the Question beat before the head opens. Every beat stays on scrub (scrolling back plays it in reverse). Skip and Replay keep working. Reduced motion skips straight to Home.
+- The Question buttons are real buttons with keyboard focus; the depth bar shows a step for the Question.
+
+What was built:
+- **Tree:** KRW is "KRW Branding" under SE|Design › More. iRule is parked. Build has a new **Go deeper** level holding VaultMark and Community Websites (waiting); while only VaultMark is ready, Go deeper passes straight through to it and shows its picture. Build's Miss G door is parked.
+- **New pages:** Garden (`/garden`) and Podcasts (`/podcasts`) are outside pages like About; both wait until written and pictured (their addresses land on Home meanwhile). Community Websites waits at `/build/go-deeper/community-websites`.
+- **Redirects:** 72 old addresses in `moved.js`, 83 rules in `vercel.json` (with the Wix ones). VaultMark moved to `/build/go-deeper/vaultmark`.
+- **Splash:** the name only. `TITLES.splash.sub` and the logo are kept in code, not shown.
+- **Question:** `TITLES.question` in content.js (the line and the three buttons). In the intro timeline (Intro.js) the beat sits in front of the head opening: the scroll hint goes, the welcome bubble and the stickers fade as the camera pushes in on the head (`CAM` scale 1.9, cropped off the bottom right), the Question pops in, holds, and goes as the camera pulls back out. `#intro` is 500vh tall (was 360vh) to make room.
+- **Depth bar:** a second dot, "Question", between Intro and the map. During the intro it lights while the Question is up; once the intro is done, pressing it replays the intro and scrolls to the Question.
+- **Teach** has one thing inside, so TEACH goes straight to the UofM Flint page.
+- **Map stickers** are parked (`MAP_STICKERS_PARKED` in content.js). The five clay things still float in the coffee.
+
+### Part 2, the fabric background
+
+- Port the "neural" pattern from the reference file. Scott's settings: Focus 6, Pulse 3, Speed 7, Strength 65. That is: 7px blur; the blurred copy fades 0→0.92→0 on a 12.4s loop; the layer scales 1→1.021→1 on an 8.8s loop.
+- Build it as a stencil (mask) over a solid color layer. Color: [Ink / Aqua / Salmon / Heat / Rust / Shift / follows the hub: Work aqua, Build salmon, Teach heat, Home ink]. Fade between colors over ~1.4s.
+- Fixed behind Home and the hubs. Draws once; redraws only on a real resize (more than 80px) or a theme change. Reduced motion: still.
+- If Strength 65 is heavy on cream, show a lighter light-mode version.
+
+### Part 3, Home: holes in the fabric
+
+- Blob-shaped holes cut into the fabric, with an inner shadow and the fabric over the rim.
+- Each hole shows a featured image larger than the hole.
+- Parallax: the image drifts slower than the page on scroll. Mouse: the image shifts against the cursor, and the hole stretches toward the cursor (goo).
+- Big holes Work, Teach, Build, joined by hand-drawn lines. Small holes Garden, Podcasts, Can't Stop Thinking About, Gallery, linked by faint lines.
+- Click: the hole grows to fill the screen and opens the page.
+- Keep the narrator line per hub.
+- Phones: holes stack and still parallax on scroll; no mouse effect.
+
+### Part 4, hubs, project pages, Just the work
+
+- **Hub pages:** one big blob card per item (Scott's drawn icon, the title, a quick description); go-deeper items sit smaller below.
+- **Project pages** (match odama), desktop two columns:
+  - Left ~40%: info, pinned while the images scroll; lets go after the last image; scrolls on its own if taller than the screen.
+  - Right ~60%: images stacked, large, rounded corners, small gaps.
+- **Left column, top to bottom:**
+  1. Back link "< Work" (the hub it came from).
+  2. Title, large, with an arrow icon that opens the live link (hidden if there is no link).
+  3. Details grid, label above value: Client / Role / Timeline / Location, plus a tag pill.
+  4. Accordion, one open at a time, the first open on arrival: Overview, The challenge, What I did, Outcome (mapped from the five-part fields). Smooth open and close, chevron flips, aria-expanded.
+  5. One button "Need something like this? Let's talk." to Contact (Wesson Art: "Visit Wessonart.com").
+  6. Prev Project / Next Project, underlined, in the hub's order.
+- **Images:** Civilla and Wesson Art get captions; the rest are optional. Images fade and rise into view; tapping one opens the viewer.
+- **Mobile:** stacked: info first, images full width, then Prev / Next.
+- **Just the work:** the same layout, every project in one continuous scroll; the next title arrives as the break; each project keeps its own address.
+- **Trials:** keep the parts that fit, remove switches and the rest. Ask Scott before removing.
+
+### Checks, every part
+
+Phone, tablet, desktop; light and dark; reduced motion; keyboard; the frame rate holds with the fabric; redirects; build; commit; push; update this file.
+
 ## The map
+
+(Nov 28. Where it differs from the new direction above, the new direction wins.)
 
 Scott's site map (Nov 28, 2026), the source of truth for the tree in `src/brain/content.js`. Copied here because
 code sessions cannot open Google Docs.
@@ -90,16 +183,16 @@ Next/Previous step through Build's pages. If that ever feels confusing, drop one
 
 ## The site now
 
-**Splash** (first visit per session): "Scott Everett", "OMNI DESIGNER", the SE|Design logo. `?splash=1` shows it again.
+**Splash** (first visit per session): "Scott Everett" only (the title and the logo are off until Scott confirms). `?splash=1` shows it again.
 
 **Front door:**
 - The character with the "What up doe." speech bubble.
 - The bolt sticker opens Can't Stop Thinking About; the Spotify sound doodles open the playlist.
-- The bottom row: "Open for work" (Work with me), "See the work" (Just the work), and light/dark.
+- The bottom row: "Open for work" (Work with me), "Just the work", and light/dark.
 
 **Menu:** Work (Just the work), About, Gallery, Contact (Work with me), Skip intro / Replay intro. Notes is parked (`NOTES_PARKED` in routes.js); its posts stay in `notes.js`.
 
-**Intro:** the forehead line, the top of the head lifts, coffee fills the head with five clay things bobbing in it (not buttons), the brain rises out and grows into the map.
+**Intro:** the Welcome holds; the camera pushes in on the head and the Question asks "What are you looking for?" (WORK / BUILD / TEACH go straight to that hub); the camera pulls back; then the forehead line, the top of the head lifts, coffee fills the head with five clay things bobbing in it (not buttons), the brain rises out and grows into the map.
 
 **The map:**
 
@@ -107,11 +200,11 @@ Next/Previous step through Build's pages. If that ever feels confusing, drop one
 |---|---|
 | Work | Civilla (featured; Secretary of State, Project Cohere under it), SE\|Design (Robear Detroit, Micro Money Management; its More is hidden, nothing ready), Wesson Art. |
 | Teach | One page, UofM Flint, with the seven courses a line each. Pressing Teach opens it. |
-| Build | First Fire (featured), Dirt Rich, VaultMark. Miss G waits. No More. |
+| Build | First Fire (featured), Dirt Rich, Go deeper (VaultMark; Community Websites waits). Build's Miss G door is parked. |
 
 - **Pictures:** every project is a picture blob. More is the small blob.
 - **Depth:** the map is never more than two levels below a gravity point.
-- **Stickers:** on the top level, five clay stickers open Can't Stop Thinking About at their sections: cup → Podcasts, papers → Books, computer → Technology, flowers → Gardening, stylus → Science.
+- **Stickers:** parked (Nov 30). They were five clay stickers on the top level opening Can't Stop Thinking About at its sections; `MAP_STICKERS_PARKED = false` in content.js brings them back.
 
 **Pages:**
 
@@ -146,10 +239,13 @@ Each of these makes a page appear, or makes a waiting section show, without any 
 
 **Waiting pages** (each appears once it has a picture and its lede and story are written):
 - **MDHHS** (Civilla): a lede and story.
-- **Miss G** (SE|Design, and Build's door to it): a lede and story.
+- **Miss G** (SE|Design): a lede and story.
 - **Martez Hurd** (SE|Design): a lede and story.
-- **KRW** (SE|Design › More): a lede and story.
-- **iRule** (SE|Design › More): a picture.
+- **KRW Branding** (SE|Design › More): a lede and story.
+- **Community Websites** (Build › Go deeper): what goes in it.
+- **Garden** (`/garden`): a lede, the story, and garden photos.
+- **Podcasts** (`/podcasts`): a lede and cover art for each show.
+- iRule is parked (not waiting).
 - **UofM Flint:** the Digital guides link.
 
 
@@ -166,6 +262,12 @@ Each of these makes a page appear, or makes a waiting section show, without any 
 **Missing pictures:** Dirt Rich seed scanner and pixel-art icons, the VaultMark diagrams.
 
 **Links:** Discord, the Dirt Rich app URL.
+
+**Decisions (new direction):**
+- Confirm dropping OMNI DESIGNER and the logo from the splash.
+- Contact: two doors or three.
+- The fabric color (Part 2).
+- Re-attach `brain-background-reference.html`, the odama.io/work/karwa screenshots, and the drawn icons and featured images (they did not arrive).
 
 **Decisions:** check two picture captions that were guesses, "A branch office waiting room" and "Carved marble, Italy".
 

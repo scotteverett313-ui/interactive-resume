@@ -68,6 +68,8 @@ export default function BrainExperience(){
   var [cardsOn, setCardsOn] = useState(false);
   /* trial switches (tries.js): which ideas are on, and whether their panel shows */
   var [tries, setTries] = useState(readTries);
+  /* where the intro is, for the depth bar: 0 the Welcome and the head opening, 1 the Question */
+  var [introStep, setIntroStep] = useState(0);
   var setTry = useCallback(function(id, val){
     setTries(function(t){
       var on = Object.assign({}, t.on), me = TRIES.filter(function(x){ return x.id === id; })[0];
@@ -227,6 +229,16 @@ export default function BrainExperience(){
     setStack([ROOT]);
     setDone(false);
   }, [closePage]);
+  /* the depth bar's Question dot: replay the intro and scroll down to where the Question is up */
+  var backToQuestion = useCallback(function(){
+    if (busyRef.current) return;
+    replayIntro();
+    /* two frames: one for the intro to be put back, one for its scroll trigger to measure the section */
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){
+      var sec = sectionRef.current, intro = introRef.current; if (!sec || !intro) return;
+      window.scrollTo(0, Math.round((sec.offsetHeight - window.innerHeight) * intro.questionAt()));
+    }); });
+  }, [replayIntro]);
   /* the map sits under the character until the intro is over: out of reach for the keyboard and screen readers
      until then, so Tab goes from the stickers straight to the menu */
   useEffect(function(){ if (mapLayerRef.current) mapLayerRef.current.inert = !done; }, [done]);
@@ -279,7 +291,7 @@ export default function BrainExperience(){
           <div className="grain" aria-hidden="true" />
           {splash && <Splash onDone={endSplash} />}
           <Intro ref={introRef} stageRef={stageRef} sectionRef={sectionRef} mapLayerRef={mapLayerRef} dotTagRef={dotTagRef}
-            reduce={reduce} done={done} onFinish={finishIntro} onMapArrival={onMapArrival} onSticker={onSticker} />
+            reduce={reduce} done={done} onFinish={finishIntro} onMapArrival={onMapArrival} onSticker={onSticker} onStep={setIntroStep} />
           <BrainMap stack={stack} done={done} reduce={reduce}
             busyRef={busyRef} modeRef={modeRef} sceneRef={sceneRef} mapLayerRef={mapLayerRef}
             mapShowing={mapShowing} onDive={onDive} onOpenPage={openPage} onSticker={onSticker} labels={!!tries.on.a3} />
@@ -293,6 +305,23 @@ export default function BrainExperience(){
               <h1>{TITLES.home.title}</h1>
               {TITLES.home.sub && <p>{TITLES.home.sub}</p>}
               {/* the bubble's tail, pointing down at the character */}
+              <svg className="tail" viewBox="0 0 46 40" width="46" height="40" aria-hidden="true">
+                <path className="tail-shade" d="M7 7.5 L45 44 L33 7.5 Z" />
+                <path className="tail-fill" d="M2 -0.5 L2 1.5 L40 38 L28 1.5 L28 -0.5 Z" />
+                <path className="tail-line" d="M2 1.5 L40 38 L28 1.5" />
+              </svg>
+            </div>
+          </div>
+          {/* the Question beat: the speech bubble grown into a question, with a button per gravity point. The intro
+              fades it in and out on the scroll (Intro.js); its buttons can be pressed or tabbed to only while it shows */}
+          <div id="question" className="site-title" aria-hidden={done}>
+            <div className="bubble">
+              <h2>{TITLES.question.title}</h2>
+              <div className="q-ways">
+                {TITLES.question.ways.map(function(w){
+                  return <button type="button" key={w[0]} className="chip-btn" id={'q-' + w[0]} onClick={function(){ onSticker(w[0]); }}>{w[1]}</button>;
+                })}
+              </div>
               <svg className="tail" viewBox="0 0 46 40" width="46" height="40" aria-hidden="true">
                 <path className="tail-shade" d="M7 7.5 L45 44 L33 7.5 Z" />
                 <path className="tail-fill" d="M2 -0.5 L2 1.5 L40 38 L28 1.5 L28 -0.5 Z" />
@@ -319,8 +348,8 @@ export default function BrainExperience(){
               aria-label={STATUS.open ? STATUS.label + '. Work with me' : 'Work with me'}>
               {STATUS.open && <i className="open-dot" aria-hidden="true" />}{STATUS.open ? STATUS.label : 'Work with me'}
             </button>
-            <button id="justWork" className="chip-btn" type="button" onClick={openIndex} aria-label="See the work">
-              <span className="jw-full" aria-hidden="true">See the work →</span><span className="jw-short" aria-hidden="true">The work →</span>
+            <button id="justWork" className="chip-btn" type="button" onClick={openIndex} aria-label="Just the work">
+              <span className="jw-full" aria-hidden="true">Just the work →</span><span className="jw-short" aria-hidden="true">The work →</span>
             </button>
           </div>
           <ThemeToggle mode={mode} onToggle={toggleTheme} />
@@ -328,7 +357,7 @@ export default function BrainExperience(){
           {/* the depth dots are for the intro and the map; a page or a full-screen page has its own way back */}
           {!page.node && !sheet && (
             <DotNav done={done} stack={stack} pageNode={null} tagRef={dotTagRef} onReplay={replayIntro}
-              onGoTo={function(d){ goTo(d); }} />
+              introStep={introStep} onQuestion={backToQuestion} onGoTo={function(d){ goTo(d); }} />
           )}
           <NodePage node={page.node} instant={page.instant} seq={page.seq} anchor={page.anchor} stack={stack} reduce={reduce}
             onBack={function(){ closePage(); }} onGoToNode={goToNode} onDiveTo={diveTo} onOpenPage={openPage} onAction={onAction} />

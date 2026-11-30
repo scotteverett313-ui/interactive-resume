@@ -36,7 +36,7 @@ html.brain-route ::-webkit-scrollbar-thumb,html.brain-route ::-webkit-scrollbar-
 html.brain-route ::selection{background:var(--ink);color:var(--ground)}
 
 /* the intro's scroll length: taller means more scrolling to get through it */
-#intro{position:relative;height:360vh}
+#intro{position:relative;height:500vh}
 #intro.done{height:100vh;height:100dvh}
 .brain .stage{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;background:var(--ground)}
 
@@ -261,6 +261,26 @@ html.brain-route ::selection{background:var(--ink);color:var(--ground)}
 #mapTitle h1{font-size:clamp(20px,3vw,38px)}
 .brain .site-title p{font-family:var(--mono);font-size:11px;line-height:1.5;letter-spacing:.08em;text-transform:uppercase;margin:10px 0 0;color:var(--ink)}
 .stage.is-done #homeTitle{visibility:hidden}
+/* the Question: the welcome bubble grown up, near the top left, with the camera pushed in on the head behind it.
+   It starts hidden; the intro fades it in and out (and with it, whether its buttons can be pressed or tabbed to) */
+#question{right:auto;max-width:min(560px,calc(100% - 96px));visibility:hidden;opacity:0;transform-origin:30px 100%}
+#question .bubble{position:relative;padding:20px 22px 22px;background:var(--ground);border:3px solid var(--ink);
+  border-radius:26px 30px 24px 28px / 28px 24px 30px 24px;box-shadow:6px 7px 0 var(--ink);pointer-events:auto}
+#question h2{font-family:var(--display);font-weight:800;line-height:1;letter-spacing:-.02em;margin:0;text-wrap:balance;color:var(--ink);font-size:clamp(34px,5.6vw,72px)}
+#question .q-ways{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+#question .q-ways .chip-btn{font-size:15px;padding:10px 16px;letter-spacing:.1em}
+#question .tail{position:absolute;top:100%;left:auto;right:40px;overflow:visible;display:block}
+#question .tail-shade{fill:var(--ink)}
+#question .tail-fill{fill:var(--ground)}
+#question .tail-line{fill:none;stroke:var(--ink);stroke-width:3px;stroke-linejoin:round;stroke-linecap:round}
+.stage.is-done #question{visibility:hidden}
+/* on a narrow screen it sits below the Menu button, as wide as the screen allows */
+@media (max-width:600px){
+  #question{top:calc(78px + env(safe-area-inset-top,0px));max-width:calc(100% - 40px)}
+  #question .bubble{padding:16px 16px 18px}
+  #question .q-ways{gap:8px;margin-top:14px}
+  #question .q-ways .chip-btn{font-size:13px;padding:9px 13px}
+}
 #mapTitle{animation:brain-title-in .5s ease both}
 @keyframes brain-title-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 

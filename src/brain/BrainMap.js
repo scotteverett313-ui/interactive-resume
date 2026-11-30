@@ -1,15 +1,18 @@
 import React, { useEffect, useLayoutEffect, useRef } from 'react';
 import { gsap } from 'gsap';
-import { ROOT, BYID, only, MAP_STICKERS } from './content';
+import { ROOT, BYID, only, MAP_STICKERS as STICKERS_ALL, MAP_STICKERS_PARKED } from './content';
 import stickerCup from './art/coffee/sticker-cup.webp';
 import stickerPapers from './art/coffee/sticker-papers.webp';
 import stickerComputer from './art/coffee/sticker-computer.webp';
 import stickerFlowers from './art/coffee/sticker-flowers.webp';
 import stickerStylus from './art/coffee/sticker-stylus.webp';
 
-import { DOT_COUNT } from './DotNav';
+import { DOT_COUNT, INTRO_STEPS } from './DotNav';
 import { lineFor } from './HubList';
 import { blobPath, rng, clamp, wrapLabel, curvePath, curvePoint, seedOf, scatter, webLinks } from './blob';
+
+/* the stickers on the top level; parked for now (MAP_STICKERS_PARKED in content.js) */
+var MAP_STICKERS = MAP_STICKERS_PARKED ? [] : STICKERS_ALL;
 
 /* the sticker art for the map's top level, and each picture's width over its height */
 var STICKER_ART = {
@@ -314,7 +317,7 @@ export function createScene(o){
        A long name is cut short in the tag (see #dots .tag in brain.css), so its width is capped the same way */
     var depth = 0; for (var up = node; up && up !== ROOT; up = up.parent) depth++;
     var tagW = Math.min(node.label.length * 8, Math.min(W * .4, 220)) + 18;
-    var rowY = H / 2 - (DOT_COUNT * 30 - 2) / 2 + 14 + (depth + 1) * 30;
+    var rowY = H / 2 - (DOT_COUNT * 30 - 2) / 2 + 14 + (depth + INTRO_STEPS) * 30;
     var tag = { x0:W - 52 - tagW - 10, y0:rowY - 20, x1:W, y1:rowY + 20 };
     /* the legend sits in the bottom-left corner on wide screens */
     /* along the bottom: the status button and Just the work, with the legend above the status on a wide screen */
@@ -389,6 +392,8 @@ export function createScene(o){
     var clip = null, clipPath = null, img = null, gray = null, edge = null, src = feature ? feature.image : (promote ? promote.image : null);
     /* in the fuller look, a page with a picture shows it in its blob */
     if (!src && rich && !feature && !deeper) src = leadOf(node);
+    /* a level with one thing inside goes straight to its page, so it shows that page's picture */
+    if (!src && rich && !feature && ends) src = leadOf(ends);
     if (src){
       var cid = 'featClip' + (++clipN);
       clip = el('clipPath', { id:cid }); clipPath = el('path', {}); clip.appendChild(clipPath);

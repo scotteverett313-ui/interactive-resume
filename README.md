@@ -177,7 +177,7 @@ down under the button. Escape, a press outside, or any choice closes it. The
 menu is `src/brain/Menu.js`.
 
 Along the bottom of the opening screen and the map: the status button on the
-left ("Open for work", which opens Work with me), "See the work" on the right
+left ("Open for work", which opens Work with me), "Just the work" on the right
 (it opens Just the work), and the round light and dark button in the corner.
 Notes stays out of the menu until `notes.js` holds three posts. A page open over the map
 covers the bar and the menu; the light and dark button stays.
@@ -250,7 +250,7 @@ the same, and the list wraps around at the ends.
 
 ### Just the work
 
-"See the work", bottom right, and Work in the menu skip the brain and open a
+"Just the work", bottom right, and Work in the menu skip the brain and open a
 short stack of large tiles at `/the-work`, one per project: its name, its first
 two tags, a number and its picture. A tile opens that project's page, and Next
 at the bottom of each one carries on through the same list, so the five read
@@ -362,7 +362,8 @@ of the coffee, they drift off, and the coffee drains. Where each one floats
 
 ### The stickers on the map
 
-The same five come back as stickers on the map's top level (with Work, Teach
+Parked since Nov 30 (`MAP_STICKERS_PARKED = true` in `content.js`; set it to
+`false` to bring them back). When on, the same five come back as stickers on the map's top level (with Work, Teach
 and Build), turned a little as if slapped on by hand. Together they are the
 one door to Can't Stop Thinking About: each opens that page at its own
 section.
@@ -385,9 +386,9 @@ opening screen opens the same page.
 ### The splash
 
 On the first visit in a browser session, the front door opens with a full
-screen card: the name rising in letter by letter, the title, and the SE|Design
-logo stamping down under them (`public/logo.png`, recolored to the ink color so
-it works light or dark). After about two seconds it slides up and the
+screen card: the name rising in letter by letter. (Since Nov 30 the name
+only: the title under it and the SE|Design logo, `public/logo.png`, are off
+until Scott confirms dropping them.) After about two seconds it slides up and the
 character makes his entrance. A press, a key, a scroll or a swipe skips ahead.
 It never shows on a link to anywhere else, or with reduced motion. The words
 are `TITLES.splash` in `content.js`; the card is `src/brain/Splash.js`. Add
@@ -403,6 +404,25 @@ top level of the map and gives way to the breadcrumbs once you go into a hub.
 The opening title sits in a speech bubble with a tail pointing at the
 character. The bubble is as wide as the headline, and the small line wraps
 under it. Its look is the `#homeTitle` rules in `src/brain/brain.css`.
+
+### The Question
+
+Before the head opens, the intro has a second beat. Scrolling past the
+opening screen pushes the camera in on the head until it sits cropped off the
+bottom right corner, and the speech bubble grows into a bigger one asking
+"What are you looking for?" with a button for each gravity point. Pressing
+one goes straight to it (Teach has one page, so TEACH opens UofM Flint).
+Scrolling on pulls the camera back out and the head opens as before; scrolling
+back plays it all in reverse.
+
+- The words and the buttons are `TITLES.question` in `content.js` (`ways` is a
+  list of `[id, label]`; the id is the gravity point it goes to).
+- The timing and the camera are `Q`, `Q_IN`, `Q_OUT` and `CAM` at the top of
+  `src/brain/Intro.js`. The look is the `#question` rules in `brain.css`.
+- The depth bar has a "Question" dot after the Intro one. It lights while the
+  Question is up; after the intro, pressing it replays the intro and scrolls to
+  the Question.
+- With reduced motion the intro, the Question with it, is skipped.
 
 ### The stickers
 

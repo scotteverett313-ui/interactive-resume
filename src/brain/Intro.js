@@ -32,6 +32,10 @@ gsap.registerPlugin(ScrollTrigger);
 
    Scrolling the tall #intro section scrubs a GSAP timeline:
 
+     0. the Welcome holds, then the camera pushes in on the head (cropped off the bottom right corner) and the
+        speech bubble grows into the Question: "What are you looking for?" with WORK / BUILD / TEACH. Pressing one
+        goes straight to that gravity point; scrolling on pulls the camera back out
+
      1. a cut draws across the forehead
      2. the top of the head lifts off and leaves through the top of the screen
      2b. the head fills with coffee, and five things bob up out of it (just to look at: the same five
@@ -51,8 +55,10 @@ gsap.registerPlugin(ScrollTrigger);
      done:        true once the intro is finished or skipped; false again on replay
      onFinish:    called when the scrub reaches the end
      onSticker:   called with where a sticker goes when it is pressed
+     onStep:      called with 0 (the Intro) or 1 (the Question) when the depth bar's step changes
 
-   The ref handle exposes mapShowing() so the map only draws once it is on screen. */
+   The ref handle exposes mapShowing() so the map only draws once it is on screen, and questionAt() so the
+   depth bar can scroll back to the Question. */
 
 /* how many times bigger the brain gets by the end of the zoom */
 var ZOOM = 11;
@@ -60,13 +66,21 @@ var ZOOM = 11;
 var SHIFT = 1.8;
 /* a steady zoom: each bit of scroll multiplies the size by the same amount,
    so it never stalls at the start or rushes at the end */
+/* the Welcome and the Question: how long they take on the timeline before the head opens, when the camera starts
+   pushing in, when it starts pulling back, and where it ends up (the head cropped off the bottom right corner) */
+var Q = 3.8, Q_IN = .7, Q_OUT = 3;
+var CAM = { scale:1.9, x:24, y:30 };
+/* the stretch of the timeline the depth bar counts as the Question */
+var Q_FROM = Q_IN + .6, Q_UNTIL = Q_OUT + .2;
 function zoomEase(p){ return (Math.pow(ZOOM, p) - 1) / (ZOOM - 1); }
 
-var Intro = forwardRef(function Intro({ stageRef, sectionRef, mapLayerRef, dotTagRef, reduce, done, onFinish, onMapArrival, onSticker }, ref){
+var Intro = forwardRef(function Intro({ stageRef, sectionRef, mapLayerRef, dotTagRef, reduce, done, onFinish, onMapArrival, onSticker, onStep }, ref){
   var svgRef = useRef(null), stickRef = useRef(null), boilRef = useRef(null), backdropRef = useRef(null), backdropClipRef = useRef(null);
   var tlRef = useRef(null), triggerRef = useRef(null);
   var onFinishRef = useRef(onFinish); onFinishRef.current = onFinish;
   var onArriveRef = useRef(onMapArrival); onArriveRef.current = onMapArrival;
+  var onStepRef = useRef(onStep); onStepRef.current = onStep;
+  var stepRef = useRef(0);
 
   /* build the timeline once; it is driven by ScrollTrigger, or jumped to 0 / 1 by the effect below */
   useEffect(function(){
@@ -107,14 +121,8 @@ var Intro = forwardRef(function Intro({ stageRef, sectionRef, mapLayerRef, dotTa
        outright (fromTo), never read from the page. When the intro is skipped, or the visit starts on a deep link,
        the timeline's first move is a jump to the end with those rules already applied; a start value read then
        would be the finished one, and Replay would rewind to a map still showing on top of the character */
-    tl.fromTo(hint, { opacity:1 }, { opacity:0, duration:.5 }, 0)
-      /* the opening title lifts away as the scroll begins */
-      .to(homeTitle, { opacity:0, y:-14, duration:.9, ease:'power1.in' }, 0)
-      /* the stickers go with it; autoAlpha also hides them, so they cannot be pressed or tabbed to once gone */
-      .fromTo(stickRef.current, { autoAlpha:1, y:0 }, { autoAlpha:0, y:-14, duration:.7, ease:'power1.in' }, 0)
-
-      /* 1. the cut draws across the forehead */
-      .fromTo(slit, { opacity:0 }, { opacity:1, duration:.3 }, 0)
+    /* 1. the cut draws across the forehead (the Welcome and the Question are added in front of all this, below) */
+    tl.fromTo(slit, { opacity:0 }, { opacity:1, duration:.3 }, 0)
       .fromTo(slit, { attr:{ 'stroke-dashoffset':slitLen } }, { attr:{ 'stroke-dashoffset':0 }, duration:1, ease:'none' }, 0)
 
       /* 2. the top of the head lifts off: slow at first, then gone through the top of the screen.
@@ -172,6 +180,25 @@ var Intro = forwardRef(function Intro({ stageRef, sectionRef, mapLayerRef, dotTa
       tl.fromTo(el, { autoAlpha:0, y:12 }, { autoAlpha:1, y:0, duration:.3, ease:'power2.out' }, at)
         .to(el, { autoAlpha:0, y:-10, duration:.25, ease:'power1.in' }, at + share - .28);
     });
+
+    /* 0. the Welcome and the Question, in front of the head opening. Everything above moves later by Q, its
+       labels too, and this beat fills the gap. The camera pushes in on the head until it sits cropped off the
+       bottom right corner; the welcome bubble gives way to a bigger one asking what you are looking for, with a
+       button per gravity point; it holds, then the camera pulls back out and the head opens as before.
+       It is all on the scrub, so scrolling back plays it in reverse */
+    tl.shiftChildren(Q, true);
+    var question = sectionRef.current.querySelector('#question');
+    var camera = [svg, stickRef.current];
+    tl.fromTo(hint, { opacity:1 }, { opacity:0, duration:.4 }, .1)
+      /* the welcome bubble and the stickers go as the camera starts to move; autoAlpha also takes the stickers
+         out of reach, so they cannot be pressed or tabbed to once gone */
+      .fromTo(homeTitle, { opacity:1, y:0 }, { opacity:0, y:-14, duration:.5, ease:'power1.in' }, Q_IN)
+      .fromTo(stickRef.current, { autoAlpha:1 }, { autoAlpha:0, duration:.45, ease:'power1.in' }, Q_IN)
+      .fromTo(camera, { scale:1, xPercent:0, yPercent:0 }, { scale:CAM.scale, xPercent:CAM.x, yPercent:CAM.y, duration:1.2, ease:'power2.inOut' }, Q_IN)
+      .fromTo(question, { autoAlpha:0, scale:.72 }, { autoAlpha:1, scale:1, duration:.55, ease:'back.out(1.6)' }, Q_IN + .6)
+      /* the hold, then back out */
+      .to(question, { autoAlpha:0, scale:.9, duration:.35, ease:'power1.in' }, Q_OUT)
+      .to(camera, { scale:1, xPercent:0, yPercent:0, duration:.75, ease:'power2.inOut' }, Q_OUT + .05);
     tlRef.current = tl;
     return function(){
       if (triggerRef.current){ triggerRef.current.kill(); triggerRef.current = null; }
@@ -197,6 +224,7 @@ var Intro = forwardRef(function Intro({ stageRef, sectionRef, mapLayerRef, dotTa
     }
     tl.progress(0);
     onArriveRef.current(0);
+    stepRef.current = 0; if (onStepRef.current) onStepRef.current(0);
     /* past this point the brain is out of the head, and the rest plays through on its own */
     var autoFrom = tl.labels.zoom / tl.duration();
     triggerRef.current = ScrollTrigger.create({
@@ -207,7 +235,10 @@ var Intro = forwardRef(function Intro({ stageRef, sectionRef, mapLayerRef, dotTa
         duration:{ min:.8, max:2.2 }, delay:.05, ease:'power1.inOut', inertia:false
       },
       onUpdate:function(self){
-        if (dotTagRef.current) dotTagRef.current.textContent = 'Intro ' + Math.round(self.progress * 100) + '%';
+        /* the depth bar: the Question gets its own step while it shows; the rest is the Intro, with its percent */
+        var t = self.progress * tl.duration(), step = t >= Q_FROM && t < Q_UNTIL ? 1 : 0;
+        if (step !== stepRef.current){ stepRef.current = step; onStepRef.current && onStepRef.current(step); }
+        if (dotTagRef.current) dotTagRef.current.textContent = step ? 'Question' : 'Intro ' + Math.round(self.progress * 100) + '%';
         if (self.progress > .995 && tl.progress() > .99) onFinishRef.current();
       },
       /* finish once the smoothed animation has caught up with the scroll, so the last moment is not cut off */
@@ -220,6 +251,8 @@ var Intro = forwardRef(function Intro({ stageRef, sectionRef, mapLayerRef, dotTa
     return {
       progress:function(){ return tlRef.current ? tlRef.current.progress() : 0; },
       /* true from just before the map starts to fade in during the zoom */
+      /* how far down the intro's scroll the Question is fully up, 0 to 1 */
+      questionAt:function(){ var tl = tlRef.current; return tl ? (Q_IN + 1.3) / tl.duration() : 0; },
       mapShowing:function(){ var tl = tlRef.current; return !!tl && tl.time() >= tl.labels.map - .1; }
     };
   }, []);

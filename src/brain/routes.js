@@ -1,4 +1,4 @@
-import { ROOT, CURIO_ROOT, ABOUT, BYID, PARKED_PATHS, only } from './content';
+import { ROOT, CURIO_ROOT, OUTSIDE, BYID, PARKED_PATHS, HELD_PATHS, only } from './content';
 import { NOTE_BY_SLUG } from './notes';
 import { MOVED } from './moved';
 
@@ -11,6 +11,7 @@ import { MOVED } from './moved';
      /work/what-i-do/se-design/case-studies/robear-detroit    a page
      /work/resume/resume-pdf        the resume, shown on screen with a download button
      /about                         the About page (from the Menu)
+     /garden, /podcasts             pages outside the gravity points (OUTSIDE in content.js), each at its `path`
      /work/civilla/secretary-of-state   a page that lives under a page (`subs` in content.js)
      /orbit                         the "Can't stop thinking about" page
      /orbit/gardening               a curiosity's page
@@ -73,7 +74,7 @@ export function pathFor(view){
   /* the gallery narrowed to a level lives at the address of the node that opens it */
   if (sheet && sheet.type === 'index') return INDEX_PATH;
   if (sheet && sheet.type === 'gallery') return sheet.node ? '/' + lineOf(sheet.node).slice(1).map(slugOf).join('/') : GALLERY_PATH;
-  if (pageNode === ABOUT) return ABOUT_PATH;
+  if (pageNode && pageNode.outside) return pageNode.path;
   if (pageNode && pageNode.curio) return pageNode === CURIO_ROOT ? ORBIT_PATH : ORBIT_PATH + '/' + slugOf(pageNode);
   /* a page's address is its own place in the tree, whatever level is showing behind it */
   if (pageNode) return '/' + lineOf(pageNode).slice(1).map(slugOf).join('/');
@@ -91,7 +92,10 @@ export function parsePath(pathname){
   var first = '/' + parts[0];
   if (first === STUDIO_PATH && parts.length === 1) return { stack:[ROOT], pageNode:null, sheet:{ type:'studio' }, found:true };
   if (first === INDEX_PATH) return { stack:[ROOT], pageNode:null, sheet:{ type:'index' }, found:parts.length === 1 };
-  if (first === ABOUT_PATH) return { stack:[ROOT], pageNode:ABOUT, sheet:null, found:parts.length === 1 };
+  /* a page outside the gravity points (About, Garden, Podcasts); one still waiting lands on the front door */
+  var outside = OUTSIDE.filter(function(n){ return n.path === first; })[0];
+  if (outside) return { stack:[ROOT], pageNode:outside, sheet:null, found:parts.length === 1 };
+  if (Object.keys(HELD_PATHS).some(function(id){ return HELD_PATHS[id] === first; })) return { stack:[ROOT], pageNode:null, sheet:null, found:false };
   if (first === GALLERY_PATH) return { stack:[ROOT], pageNode:null, sheet:{ type:'gallery', node:null }, found:parts.length === 1 };
   /* Notes is parked for now (notes.js keeps every post): its addresses land on the front door */
   if (first === NOTES_PATH && NOTES_PARKED) return { stack:[ROOT], pageNode:null, sheet:null, found:false };

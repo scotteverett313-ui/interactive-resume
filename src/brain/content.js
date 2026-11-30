@@ -178,7 +178,12 @@
    `sub` is the small line under the title; leave it as '' for none. */
 export const TITLES = {
   /* the splash before the character, on the first visit: the name, and the title under it */
+  /* the splash shows the name only (Nov 30). `sub` and the logo are kept here, not shown:
+     [Scott: confirm dropping OMNI DESIGNER and the logo] */
   splash: { title: 'Scott Everett', sub: 'Omni Designer' },
+  /* the Question beat: as the intro begins, the view zooms in on the head and the speech bubble asks this.
+     Each button goes straight to its gravity point */
+  question: { title: 'What are you looking for?', ways: [['work', 'WORK'], ['build', 'BUILD'], ['teach', 'TEACH']] },
   home: { title: 'What up doe.', sub: "I'm Scott Everett, Omni Designer. I design, build, and teach in Detroit." },
   map:  { title: 'It all connects.', sub: '' }
 };
@@ -218,6 +223,8 @@ export const STICKERS = {
    Where each sits is a fraction of the screen (0 to 1): `wide` on a landscape screen, `tall` on a phone held
    upright. `tilt` is how far it is turned, in degrees. The art (white border and shadow included) is
    src/brain/art/coffee/sticker-*.webp. */
+/* parked (Nov 30): the stickers are off the map for now; set this to false to bring them back */
+export const MAP_STICKERS_PARKED = true;
 export const MAP_STICKERS = [
   { id: 'cup',      section: 'podcasts',   label: 'Podcasts',   wide: [.08, .4],  tall: [.15, .6],  tilt: -9 },
   { id: 'papers',   section: 'books',      label: 'Books',      wide: [.47, .12], tall: [.84, .2],  tilt: 7 },
@@ -448,7 +455,7 @@ export const ROOT = { id:'root', label:'Brain', kids:[
                     { src:'/proof/micro-money-management/6.webp', caption:'Brochure' }
                   ] }},
       { id:'workmore', label:'More', slug:'more', more:true, kids:[
-        { id:'krw', label:'KRW', page:{
+        { id:'krw', label:'KRW Branding', page:{
                       lede:'[One line: the project]',
                       story:'KRW came to me for [brand need]. I designed [logo, brand system, social templates], so they could show up consistently on social. [Result.] Their website is next.',
                       tags:['Branding','Social Media'],
@@ -465,7 +472,7 @@ export const ROOT = { id:'root', label:'Brain', kids:[
                         { src:'/proof/krw/8.webp', caption:'Badge logo' }
                       ],
                       links:[{ to:'krwsite', why:'Their website is next.' }] }},
-        { id:'irule', label:'iRule', page:{
+        { id:'irule', label:'iRule', parked:true, page:{
                       lede:'Where I cut my teeth in user interface design.',
                       story:'Sr. UX/UI Designer, March 2015 to July 2018, in Detroit. I built a design system and library of custom mobile interfaces that wirelessly control lights, thermostats, shades, and appliances across the iRule, On Controls, and Kramer brands.',
                       list:['Created a design system and library of custom UIs for mobile devices','Worked with R&D, the dev team, and leadership through wireframes, prototypes, and UX flow charts','Simplified older designs to reflect modern best practices, improving customer experience and workflow','Designed the iRule logo'],
@@ -808,89 +815,97 @@ export const ROOT = { id:'root', label:'Brain', kids:[
             ]
           },
           links:[{ to:'thissite', why:'Built the way I build now.' }] }},
-{ id:'vault', label:'VaultMark', page:{
-          brief:{
-            cards:[['Project', `My own invention, designed with an AI partner`], ['Role', `Product design, system architecture, writing`], ['Year', `2026`]],
-            question:`How can proof of ownership live inside the image itself?`,
-            approach:`Map the system before the interface: an encrypted original in the vault, a scrambled copy for display, and a key grown from the image's own pixels.`,
-            impact:`A working prototype across five versions, 80+ features mapped, and a provisional patent application filed.`,
-            points:[`Three layers that all have to align`, `Built for a gallery director and a solo artist`]
-          },
-          tags:['Software','Concept'],
-          study:{
-            hero:{ src:'/proof/vaultmark/study/04-dashboard-gallery.webp', caption:'The gallery dashboard', alt:'The Vaultmark dashboard for a demo gallery: totals across the top and a grid of eight vaulted artworks, each shown as a scrambled tile with its title, artist and status.' },
-            sub:`Inventing a digital art authentication system with an AI partner`,
-            intro:[
-              `Vaultmark is a pixel-level authentication platform for digital artwork. The proof of ownership is embedded in the image’s own pixel data — not attached as metadata, not stored as a URL pointer — grown from the physical structure of the image itself.`,
-              `I developed the concept, designed the system architecture, built the encryption engine, mapped the user flows, and took it from idea to provisional patent. Claude was the partner I designed with and built through.`
-            ],
-            facts:[
-              ['Role', `product designer, system architect, inventor, writer`],
-              ['AI partner', `Claude, for design decisions, system design, and building`],
-              ['Timeline', `concept began April 2026`],
-              ['Scale', `working prototype across 5 versions, 80+ features mapped, provisional patent application filed`],
-              ['Tools', `Claude, JavaScript, Procreate (for brand exploration), GitHub`]
-            ],
-            sections:[
-              { title:`The idea`, body:[
-                `The NFT space tried to solve digital art ownership and got it wrong in a fundamental way. The token points to the artwork through a URL. If the server goes down, the NFT is a receipt for nothing. The image itself carries no proof.`,
-                `I wanted authentication that lived inside the image — the way brushstrokes are intrinsic to a physical painting. Not attached. Not pointed at. Part of it.`,
-                `The core insight came from zooming in. A digital image, at the pixel level, is already a unique code. Every pixel is a specific color value from a specific sensor at a specific moment. No two captures of the same artwork produce identical pixel data. That grid is already a fingerprint. The question was how to use it as a lock.`
-              ] },
-              { title:`Starting with the system`, body:[
-                `Before any prototype, I mapped the concept in conversation. What does the artist hold? What does the platform hold? What happens at the moment of sale?`,
-                `Three layers emerged. The encrypted original lives in the vault. A scrambled copy is safe to display publicly. The key — derived from the image’s own pixels — belongs only to the artist. All three have to align for authentication to succeed. Compromise any one and the system holds.`,
-                `That structural decision shaped every other decision in the product.`,
-                { image:`[Image: the three-layer diagram]` }
-              ] },
-              { title:`The encryption engine`, body:[
-                `The mechanic I landed on uses a proprietary QR symbol library as a pixel selection mask. The QR pattern is overlaid on a zoomed region of the image. Only the pixels underneath the filled portions of the QR are read. Those pixel RGBA values, hashed with SHA-256, become the key.`,
-                `The QR serves two jobs simultaneously: it selects which pixels get read, and it encodes a URL that links to the verification page. The same code that is the lock is also the door.`,
-                `A screenshot, a reprint, a perfect copy — none of these produce the same pixel values. The physical capture event is the lock.`,
-                { image:'/proof/vaultmark/study/05-pipeline-detail.webp', caption:'The pixel mask engine', alt:'The pixel mask engine prototype: upload, QR symbol and pixel region controls on the left, and a six-step pipeline across the top: original, region selected, pixel grid, QR mask, key extract, scrambled.' }
-              ] },
-              { title:`Built in conversation`, body:[
-                `Every prototype iteration happened through a design conversation first. I described the problem or the next step, Claude offered options and trade-offs, I made the call, and the prototype got built. Five versions over the course of the project.`,
-                `The habit that kept it working: every session, I started from the same set of documents. The white paper. The feature list. The artifact registry. The design side and the build side never drifted apart because I kept them in sync.`,
-                { image:`[Image: the prototype pipeline — v1 tile scramble / v2 real checksums / v3 pixel mask engine / v4 intake workflow / v5 dashboard]` }
-              ] },
-              { title:`The user flows`, body:[
-                `Two users needed the same system to feel built for them: a gallery director running intake on ten pieces in a day, and a solo artist vaulting their first digital work from their studio.`,
-                `The intake flow became a five-step sequence: capture, vault, label, confirm, key issued. Each step unlocks the next. When the vault is sealed, the key is issued — and Vaultmark never holds it again. The museum-quality label form generates a certificate of authenticity automatically. The gallery session adds a co-sign field. The solo session adds a backup prompt.`,
-                `The dashboard became the director’s home base. Sortable list view, thumbnail grid, piece detail modal with inline verification. Pre-populated demo with eight real works from a fictional Detroit gallery.`,
-                { images:[
-                  { src:'/proof/vaultmark/study/02-intake-workflow.webp', caption:'The intake flow', alt:'The start of the intake flow, asking who is logging in today: a gallery or institution, or a private collector or artist.' },
-                  { src:'/proof/vaultmark/study/06-piece-modal.webp', caption:'A piece in the dashboard', alt:'The detail view for one artwork in the demo dashboard: its scrambled image and key credential on the left, and its artwork, vault record, provenance and gallery details on the right.' }
-                ] }
-              ] },
-              { title:`The business`, body:[
-                `The revenue model runs three engines at once: subscriptions, primary sale commission, and a perpetual resale royalty on every future transaction. A piece vaulted today generates royalties the next time it sells in 2041.`,
-                `The two customer scales are structurally different. A small gallery pays $149-$699/month and generates $13-$18K annual platform revenue. A DIA-scale institution pays $24-$120K annually and generates nearly $500K in year one through transaction royalties. One mid-tier museum contract is worth more than 35 gallery subscriptions.`,
-                `The exit path is Path A: license the technology, not build the company. The provisional patent is filed. The public white paper is ready to share. The next step is an attorney and a licensing conversation.`
-              ] },
-              { title:`What worked`, body:[
-                `The concept is genuinely novel. A prior art search didn’t surface any existing system using a QR pattern as a pixel selection mask for image-based ownership authentication. The architecture — distributed custody, pixel-bound proof, perpetual royalty — solves real problems the NFT space never solved.`,
-                `Starting with the system before the UI. Getting the three-layer architecture right in conversation before writing a line of code meant every prototype decision had a clear reason. The UI served the concept instead of the other way around.`,
-                `The public/private document split. The technical white paper goes to the patent attorney. The public white paper is safe to share with anyone before the patent is filed. That distinction mattered.`
-              ] },
-              { title:`What did not`, body:[
-                `Building too much too fast. When building is cheap, every idea gets built. The session went deep into revenue modeling, branding direction, and institutional go-to-market before the core prototype was fully tested with real users. That’s a sequencing problem.`,
-                `Branding hit a ceiling. The SVG-based logo exploration I tried in this environment was geometrically correct but visually flat. That work needs Fable and a proper creative session, not a generative SVG.`,
-                `The prototype is still single-session. All vault data lives in browser memory. The moment you close the tab it’s gone. A real backend is the prerequisite for showing this to anyone who needs to see it work over time.`
-              ] },
-              { title:`What is next`, body:[
-                `A Claude Code build of the full Next.js app — the project brief is written and the six prototype HTML files are ready to hand off. A patent attorney filing. A licensing conversation with one of the established authentication platforms or a major auction house. And a Fable session for the brand.`
-              ] },
-              { title:`What I would tell another designer`, body:[
-                `You do not need to understand cryptography to invent a cryptographic system. You need to understand the problem clearly enough to describe what the solution has to do. The technical implementation followed from the concept, not the other way around.`,
-                `Write the system before you write the code. Get the architecture right in conversation. The prototype is proof of concept — the design thinking is the actual work.`
-              ] }
-            ]
-          },
-          links:[{ to:'samples', why:'It came from my own digital work.' }] }},
     /* Miss G lives in SE|Design (its home: its address is under /work/se-design). Build shows the same page here,
        as a second door to it (alias): it waits, and shows, with the page itself */
-    { id:'missg-build', label:'Miss G', alias:'missg' },
+    /* go deeper: a smaller blob that opens the rest of Build. Like a More, a page inside shows once it has a
+       picture and no [brackets] (Community Websites waits for its words) */
+    { id:'builddeeper', label:'Go deeper', slug:'go-deeper', more:true, kids:[
+      { id:'vault', label:'VaultMark', page:{
+                brief:{
+                  cards:[['Project', `My own invention, designed with an AI partner`], ['Role', `Product design, system architecture, writing`], ['Year', `2026`]],
+                  question:`How can proof of ownership live inside the image itself?`,
+                  approach:`Map the system before the interface: an encrypted original in the vault, a scrambled copy for display, and a key grown from the image's own pixels.`,
+                  impact:`A working prototype across five versions, 80+ features mapped, and a provisional patent application filed.`,
+                  points:[`Three layers that all have to align`, `Built for a gallery director and a solo artist`]
+                },
+                tags:['Software','Concept'],
+                study:{
+                  hero:{ src:'/proof/vaultmark/study/04-dashboard-gallery.webp', caption:'The gallery dashboard', alt:'The Vaultmark dashboard for a demo gallery: totals across the top and a grid of eight vaulted artworks, each shown as a scrambled tile with its title, artist and status.' },
+                  sub:`Inventing a digital art authentication system with an AI partner`,
+                  intro:[
+                    `Vaultmark is a pixel-level authentication platform for digital artwork. The proof of ownership is embedded in the image’s own pixel data — not attached as metadata, not stored as a URL pointer — grown from the physical structure of the image itself.`,
+                    `I developed the concept, designed the system architecture, built the encryption engine, mapped the user flows, and took it from idea to provisional patent. Claude was the partner I designed with and built through.`
+                  ],
+                  facts:[
+                    ['Role', `product designer, system architect, inventor, writer`],
+                    ['AI partner', `Claude, for design decisions, system design, and building`],
+                    ['Timeline', `concept began April 2026`],
+                    ['Scale', `working prototype across 5 versions, 80+ features mapped, provisional patent application filed`],
+                    ['Tools', `Claude, JavaScript, Procreate (for brand exploration), GitHub`]
+                  ],
+                  sections:[
+                    { title:`The idea`, body:[
+                      `The NFT space tried to solve digital art ownership and got it wrong in a fundamental way. The token points to the artwork through a URL. If the server goes down, the NFT is a receipt for nothing. The image itself carries no proof.`,
+                      `I wanted authentication that lived inside the image — the way brushstrokes are intrinsic to a physical painting. Not attached. Not pointed at. Part of it.`,
+                      `The core insight came from zooming in. A digital image, at the pixel level, is already a unique code. Every pixel is a specific color value from a specific sensor at a specific moment. No two captures of the same artwork produce identical pixel data. That grid is already a fingerprint. The question was how to use it as a lock.`
+                    ] },
+                    { title:`Starting with the system`, body:[
+                      `Before any prototype, I mapped the concept in conversation. What does the artist hold? What does the platform hold? What happens at the moment of sale?`,
+                      `Three layers emerged. The encrypted original lives in the vault. A scrambled copy is safe to display publicly. The key — derived from the image’s own pixels — belongs only to the artist. All three have to align for authentication to succeed. Compromise any one and the system holds.`,
+                      `That structural decision shaped every other decision in the product.`,
+                      { image:`[Image: the three-layer diagram]` }
+                    ] },
+                    { title:`The encryption engine`, body:[
+                      `The mechanic I landed on uses a proprietary QR symbol library as a pixel selection mask. The QR pattern is overlaid on a zoomed region of the image. Only the pixels underneath the filled portions of the QR are read. Those pixel RGBA values, hashed with SHA-256, become the key.`,
+                      `The QR serves two jobs simultaneously: it selects which pixels get read, and it encodes a URL that links to the verification page. The same code that is the lock is also the door.`,
+                      `A screenshot, a reprint, a perfect copy — none of these produce the same pixel values. The physical capture event is the lock.`,
+                      { image:'/proof/vaultmark/study/05-pipeline-detail.webp', caption:'The pixel mask engine', alt:'The pixel mask engine prototype: upload, QR symbol and pixel region controls on the left, and a six-step pipeline across the top: original, region selected, pixel grid, QR mask, key extract, scrambled.' }
+                    ] },
+                    { title:`Built in conversation`, body:[
+                      `Every prototype iteration happened through a design conversation first. I described the problem or the next step, Claude offered options and trade-offs, I made the call, and the prototype got built. Five versions over the course of the project.`,
+                      `The habit that kept it working: every session, I started from the same set of documents. The white paper. The feature list. The artifact registry. The design side and the build side never drifted apart because I kept them in sync.`,
+                      { image:`[Image: the prototype pipeline — v1 tile scramble / v2 real checksums / v3 pixel mask engine / v4 intake workflow / v5 dashboard]` }
+                    ] },
+                    { title:`The user flows`, body:[
+                      `Two users needed the same system to feel built for them: a gallery director running intake on ten pieces in a day, and a solo artist vaulting their first digital work from their studio.`,
+                      `The intake flow became a five-step sequence: capture, vault, label, confirm, key issued. Each step unlocks the next. When the vault is sealed, the key is issued — and Vaultmark never holds it again. The museum-quality label form generates a certificate of authenticity automatically. The gallery session adds a co-sign field. The solo session adds a backup prompt.`,
+                      `The dashboard became the director’s home base. Sortable list view, thumbnail grid, piece detail modal with inline verification. Pre-populated demo with eight real works from a fictional Detroit gallery.`,
+                      { images:[
+                        { src:'/proof/vaultmark/study/02-intake-workflow.webp', caption:'The intake flow', alt:'The start of the intake flow, asking who is logging in today: a gallery or institution, or a private collector or artist.' },
+                        { src:'/proof/vaultmark/study/06-piece-modal.webp', caption:'A piece in the dashboard', alt:'The detail view for one artwork in the demo dashboard: its scrambled image and key credential on the left, and its artwork, vault record, provenance and gallery details on the right.' }
+                      ] }
+                    ] },
+                    { title:`The business`, body:[
+                      `The revenue model runs three engines at once: subscriptions, primary sale commission, and a perpetual resale royalty on every future transaction. A piece vaulted today generates royalties the next time it sells in 2041.`,
+                      `The two customer scales are structurally different. A small gallery pays $149-$699/month and generates $13-$18K annual platform revenue. A DIA-scale institution pays $24-$120K annually and generates nearly $500K in year one through transaction royalties. One mid-tier museum contract is worth more than 35 gallery subscriptions.`,
+                      `The exit path is Path A: license the technology, not build the company. The provisional patent is filed. The public white paper is ready to share. The next step is an attorney and a licensing conversation.`
+                    ] },
+                    { title:`What worked`, body:[
+                      `The concept is genuinely novel. A prior art search didn’t surface any existing system using a QR pattern as a pixel selection mask for image-based ownership authentication. The architecture — distributed custody, pixel-bound proof, perpetual royalty — solves real problems the NFT space never solved.`,
+                      `Starting with the system before the UI. Getting the three-layer architecture right in conversation before writing a line of code meant every prototype decision had a clear reason. The UI served the concept instead of the other way around.`,
+                      `The public/private document split. The technical white paper goes to the patent attorney. The public white paper is safe to share with anyone before the patent is filed. That distinction mattered.`
+                    ] },
+                    { title:`What did not`, body:[
+                      `Building too much too fast. When building is cheap, every idea gets built. The session went deep into revenue modeling, branding direction, and institutional go-to-market before the core prototype was fully tested with real users. That’s a sequencing problem.`,
+                      `Branding hit a ceiling. The SVG-based logo exploration I tried in this environment was geometrically correct but visually flat. That work needs Fable and a proper creative session, not a generative SVG.`,
+                      `The prototype is still single-session. All vault data lives in browser memory. The moment you close the tab it’s gone. A real backend is the prerequisite for showing this to anyone who needs to see it work over time.`
+                    ] },
+                    { title:`What is next`, body:[
+                      `A Claude Code build of the full Next.js app — the project brief is written and the six prototype HTML files are ready to hand off. A patent attorney filing. A licensing conversation with one of the established authentication platforms or a major auction house. And a Fable session for the brand.`
+                    ] },
+                    { title:`What I would tell another designer`, body:[
+                      `You do not need to understand cryptography to invent a cryptographic system. You need to understand the problem clearly enough to describe what the solution has to do. The technical implementation followed from the concept, not the other way around.`,
+                      `Write the system before you write the code. Get the architecture right in conversation. The prototype is proof of concept — the design thinking is the actual work.`
+                    ] }
+                  ]
+                },
+                links:[{ to:'samples', why:'It came from my own digital work.' }] }},
+      { id:'communitysites', label:'Community Websites', waits:true, page:{
+        lede:'[Scott: what goes in it]',
+        story:'[Scott: what goes in it]',
+        tags:['Website'] }} ]},
+    /* parked: Miss G's second door in Build (Miss G lives in SE|Design) */
+    { id:'missg-build', label:'Miss G', alias:'missg', parked:true },
 { id:'thissite', label:'This Site', parked:true, page:{
         lede:'Designing with code, not just for it.',
         story:'It started as an experiment: could a designer with some coding experience ship a real site with Claude Code? The first interactive resume went live. This brain is version two.',
@@ -945,6 +960,25 @@ export const CURIO_ROOT = { id:'curio', label:"Can't Stop Thinking About", curio
 /* About: one page, opened from the Menu at /about. It sits outside the three gravity points, like the page above.
    Folded in from the old Background and Resume levels (those pages are parked under Work). fold:true sections
    show only what is written; lines still in [brackets] wait here until they are */
+/* CONNECTIONS: small pages linked from Home (the small holes in the fabric, Part 3 of the new direction).
+   Each is a page of its own outside the gravity points, at its own address. Like a new page anywhere, each one shows
+   once it has a picture and no [brackets] (waits: true). */
+export const GARDEN = { id:'garden', label:'Garden', outside:true, waits:true, path:'/garden',
+  page:{
+    lede:'[One line: the garden]',
+    story:'[What grows, and where]',
+    tags:['Gardening'],
+    study:{ sections:[ { title:null, body:[{ image:'[Images: a gallery of garden photos]' }] } ] } } };
+export const PODCASTS = { id:'podcastlist', label:'Podcasts', outside:true, waits:true, path:'/podcasts',
+  page:{
+    lede:'[Which ones, and why]',
+    story:'What’s in my ears while I work.',
+    tags:['Podcasts'],
+    study:{ sections:[ { title:null, body:[
+      { image:'[Images: cover art for each show]' },
+      { list:['What Now? With Trevor Noah - Trevor Noah','Short Wave - NPR','The Daily - The New York Times','Today Explained - Vox','StarTalk with Neil deGrasse Tyson - Neil deGrasse Tyson'] }
+    ] } ] } } };
+
 export const ABOUT = { id:'about', label:'About', outside:true,
   page:{
     lede:'[One line: who I am]',
@@ -1059,6 +1093,10 @@ export const BYID = {};
 ROOT.kids.forEach(function(h){ h.hub = h; });
 /* the two pages outside the gravity points */
 ABOUT.parent = null; ABOUT.hub = null; BYID[ABOUT.id] = ABOUT;
+/* the pages outside the gravity points, each with its own address; a waiting one stays off the site */
+export const OUTSIDE = [ABOUT, GARDEN, PODCASTS].filter(function(n){ return !(n.waits && !readyForMore(n)); });
+if (!ABOUT.path) ABOUT.path = '/about';
+[GARDEN, PODCASTS].forEach(function(n){ n.parent = null; n.hub = null; if (OUTSIDE.indexOf(n) >= 0) BYID[n.id] = n; else HELD_PATHS[n.id] = n.path; });
 BYID[CURIO_ROOT.id] = CURIO_ROOT;
 
 /* FOLDED: pages whose words now live on another page. A link to one of these ids lands on the page it was
