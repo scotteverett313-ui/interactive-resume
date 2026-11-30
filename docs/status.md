@@ -176,7 +176,7 @@ Scott's brief:
 
 **Just the work (done).** Every project in one continuous scroll (`WorkScroll.js`), each laid out by the same `ProjectView.js` as its project page. On a computer each project's words stay pinned beside its pictures and let go at its last one; the next title rises in as the break. A numbered list at the top jumps to each project. The address bar follows the scroll, `/the-work/<project>`, replacing rather than adding history; opening that address lands on the project in the scroll; an unknown one lands on `/the-work`. Which projects: `INDEX.hubs` (work, build, teach), in the map's order (`WORK_SCROLL`). The old five tiles (`IndexPage.js`, `INDEX.picks`) are parked. Checks: `workscroll.js` (desktop, tablet, phone, 320px, light and dark, reduced motion).
 
-**Trials (A1, A2, A3):** Scott, Nov 30: no parts kept yet; leave the switches as they are.
+**Trials (A1, A2, A3):** Scott, Nov 30: no parts kept yet; leave the switches as they are. Since the hub pages, a trial is on only when the address asks for one (`?try=a2`); a trial remembered from an earlier visit was hiding Scott's hub page, so remembering is off (`REMEMBER` in tries.js) and old saved choices are cleared.
 
 **Waiting from Scott for project pages:** Client, Timeline and Location for most projects (they show as [Client], [Timeline], [Location]); Wesson Art's Role. Scott will fill these in himself.
 

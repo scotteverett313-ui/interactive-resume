@@ -29,8 +29,18 @@ function store(get, k, v){
 }
 
 /* the switches as they stand: read the address once, then the browser's memory */
+/* Since the hub pages (Nov 30) a trial is on only when the address asks for one (?try=a2), never because it was
+   switched on during an earlier visit: a remembered trial was hiding the hub page. true brings the remembering back */
+var REMEMBER = false;
+
 export function readTries(){
-  var on = {}, saved = store(true, KEY);
+  if (!REMEMBER){
+    var asked = null;
+    try { asked = new URLSearchParams(window.location.search).get('try'); } catch (e) { /* no address to read */ }
+    /* clear what earlier visits saved, so it cannot come back */
+    if (asked === null){ store(false, KEY, null); store(false, PANEL, null); return { on:{}, panel:false }; }
+  }
+  var on = {}, saved = REMEMBER ? store(true, KEY) : null;
   (saved ? saved.split(',') : []).forEach(function(id){ if (id) on[id] = true; });
   var panel = store(true, PANEL) === '1';
   try {

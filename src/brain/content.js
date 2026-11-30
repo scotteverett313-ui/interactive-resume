@@ -304,7 +304,7 @@ export const INDEX = {
    [Scott: these pictures are stand-ins from the site until your featured images arrive] */
 /* HUB_PAGES (Nov 30, Part 4): inside Work, Teach and Build, a page of big blob cards (HubPage.js) instead of the
    map. false brings the map's levels back (they are parked behind it, not deleted). A trial switched on for Work
-   (A1, A2, A3) still shows instead. A card's icon is the node's `icon`, a path in public/ ([Icon: name] until
+   (A1, A2, A3) still shows instead, but only when the address asks for it (?try=a2); see tries.js. A card's icon is the node's `icon`, a path in public/ ([Icon: name] until
    Scott's drawings arrive) */
 export const HUB_PAGES = true;
 
