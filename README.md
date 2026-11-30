@@ -416,8 +416,10 @@ a blurred copy cross-fade over 12.4 seconds) and breathes (the layer scales up
 - Every setting (seed, strength, blur, the two loops, the redraw threshold,
   the phone size, whether the map's constellation lines show over it) is
   `FABRIC` at the top of `src/brain/Fabric.js`.
-- The pattern is `draw()` in the same file. It is drawn once, and again only
-  when the theme changes or the screen gets more than 80px wider or narrower.
+- The pattern is Scott's background study's "neural" drawing, in
+  `src/brain/fabricDraw.js`. It runs in a worker (`fabric.worker.js`) so the
+  page never stalls. It is drawn once, and again only when the theme changes
+  or the screen gets more than 80px wider or narrower.
 - The motion is CSS ("the fabric" in `brain.css`), so it costs the map nothing.
 
 ### The Question

@@ -51,19 +51,22 @@ html.brain-route ::selection{background:var(--ink);color:var(--ground)}
 
 #introSvg{position:absolute;inset:0;width:100%;height:100%}
 
-/* the fabric (Fabric.js): fixed behind everything on the stage. The sharp and the blurred copy of one drawing
-   cross-fade (Focus) while the whole layer breathes in and out (Pulse); the loops are set on #fabric from FABRIC.
+/* the fabric (Fabric.js): fixed behind everything on the stage, at the Strength opacity. The breathing layer is 8%
+   bigger than the screen so the Pulse never shows an edge; the blurred copy fades in over the sharp one and out
+   (Focus); a soft vignette fades it toward the edges, as in Scott's study. The loops are set on #fabric from FABRIC.
    Only opacity and transform move, so the browser keeps both copies as layers and never redraws them */
-#fabric{position:absolute;inset:0;pointer-events:none;transform-origin:50% 50%;will-change:transform;
+#fabric{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:var(--fab-strength,.65)}
+#fabric .fab-breathe{position:absolute;inset:-4%;transform-origin:50% 50%;will-change:transform;opacity:0;transition:opacity .8s ease;
   animation:fab-pulse var(--fab-pulse-loop,8.8s) ease-in-out infinite}
-#fabric canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-#fabric .fab-sharp{will-change:opacity;animation:fab-sharp var(--fab-focus-loop,12.4s) ease-in-out infinite}
+#fabric .fab-breathe.drawn{opacity:1}
+#fabric canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #fabric .fab-blur{opacity:0;will-change:opacity;animation:fab-blur var(--fab-focus-loop,12.4s) ease-in-out infinite}
+#fabric::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 45%,transparent 45%,color-mix(in srgb,var(--ground) 70%,transparent) 100%)}
 @keyframes fab-pulse{0%,100%{transform:scale(1)}50%{transform:scale(var(--fab-pulse,1.021))}}
-@keyframes fab-blur{0%,100%{opacity:0}50%{opacity:var(--fab-focus,.92)}}
-@keyframes fab-sharp{0%,100%{opacity:1}50%{opacity:calc(1 - var(--fab-focus,.92))}}
+@keyframes fab-blur{0%,100%{opacity:0}45%,55%{opacity:var(--fab-focus,.92)}}
 /* reduced motion: the sharp copy, still */
-#fabric.still,#fabric.still .fab-sharp{animation:none;transform:none;opacity:1}
+#fabric.still .fab-breathe{animation:none;transform:none;transition:none}
 #fabric.still .fab-blur{display:none}
 /* the map's faint constellation lines can be switched off over the fabric (FABRIC.constellations) */
 .stage.no-net #bgNet{display:none}
@@ -102,6 +105,11 @@ html.brain-route ::selection{background:var(--ink);color:var(--ground)}
 .brain .sub{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;pointer-events:none;fill:var(--ink)}
 /* a gravity point's label sits on the blob, so it uses that hub's text color */
 .brain .node.is-hub .lbl,.brain .node.is-hub .sub{fill:var(--hub-text)}
+/* type that sits on the fabric gets a thin halo in the ground color, so the strands never run through it.
+   (A gravity point's own name sits inside its color, so it needs none) */
+.brain .node:not(.is-hub) .lbl,.brain .curio text{paint-order:stroke;stroke:var(--ground);stroke-width:5px;stroke-linejoin:round}
+.brain .node:not(.is-hub) .sub{paint-order:stroke;stroke:var(--ground);stroke-width:4px;stroke-linejoin:round}
+#pickHint,#crumbs,#mapTitle h1,#legend{text-shadow:0 0 2px var(--ground),0 0 4px var(--ground),0 0 7px var(--ground)}
 /* connection lines, the dashed outer orbit, and the faint background net */
 .brain .link{fill:none;stroke:var(--ink);stroke-width:2.5px;stroke-linecap:round}
 /* the dashed outer orbit. "feeds" runs from a curiosity to the hub it feeds: round dots, tinted with that hub's
@@ -724,8 +732,7 @@ html.brain-route ::selection{background:var(--ink);color:var(--ground)}
   .brain .ways .go{display:none}
 }
 @media (prefers-reduced-motion:reduce){
-  #fabric,#fabric .fab-sharp{animation:none!important;transform:none!important}
-  #fabric .fab-sharp{opacity:1!important}
+  #fabric .fab-breathe{animation:none!important;transform:none!important}
   #fabric .fab-blur{display:none}
   .brain .open-dot,#levelCards,#menuCard,#menuCard.as-bubble{animation:none}
   .brain .grain,#hint span.line,#mapTitle,#homeTitle .bubble,.brain .sheet,.brain .sticker-art,.brain .mark,#viewer,#viewer .viewer-stage img{animation:none}
