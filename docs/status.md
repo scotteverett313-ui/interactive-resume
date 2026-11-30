@@ -1,6 +1,6 @@
 # Inside Scott's Brain: status
 
-As of Nov 30, 2026: the new direction. Parts 1, 2 and 3 done (Home's pictures are stand-ins); Part 4's project pages and Just the work done, hub pages wait on Scott's icons. Paste this into a new chat session to pick up where we left off.
+As of Nov 30, 2026: the new direction. Parts 1, 2 and 3 done (Home's pictures are stand-ins); Part 4 done (hub pages show [Icon] placeholders until Scott's drawings arrive). Paste this into a new chat session to pick up where we left off.
 
 ## The project
 
@@ -46,7 +46,7 @@ Scott's brief, in four parts. **Stop after each part, show Scott on phone and de
 | 1 | Tree and front door: the new tree, the splash name only, the Welcome hold and the Question beat | Done (this commit), waiting on Scott's OK |
 | 2 | The fabric background | Done (this commit): the study's "neural" drawing, ported exactly |
 | 3 | Home: holes in the fabric | Done (this commit), with stand-in pictures until Scott's featured images arrive |
-| 4 | Hubs, project pages, Just the work | Project pages and Just the work done. Hub pages wait on Scott's drawn icons. Trials: Scott says keep them as they are for now |
+| 4 | Hubs, project pages, Just the work | Done: project pages, Just the work, and hub pages (with [Icon] placeholders until Scott's drawings arrive). Trials: Scott says keep them as they are for now |
 
 ### Narrative map
 
@@ -163,6 +163,16 @@ Scott's brief:
 - Captions show wherever a picture has its own (Civilla and Wesson Art all do).
 - Checks (`proj.js`, `justwork.js`): desktop, tablet, phone, 320px; light and dark; reduced motion; keyboard on the accordion; pinning; Prev / Next; the viewer; the back link.
 - The old stacked case study layout stays in NodePage.js (unused by hub pages now).
+
+**Hub pages (done, icons to come).** Inside Work, Teach and Build (and a level inside one, like SE|Design), a page of big blob cards (`HubPage.js`, "a hub page" in brain.css) instead of the map:
+- One big blob card per thing inside, in the gravity point's color, with a drawn edge and a hard shadow: the icon, the tag (Design Researcher, Community Partnerships), the title, and a quick description (a page's lede, or a level's narrator line or blurb). A page card opens its project page; a level card opens that level's hub page.
+- Smaller cards below under "Go deeper": the pages in a `more` level (Build's Go deeper: VaultMark) and the pages under a page (Civilla's: Secretary of State, Project Cohere).
+- Work: Civilla, SE|Design, Wesson Art; Go deeper: Secretary of State, Project Cohere. SE|Design: Robear Detroit, Micro Money Management. Build: First Fire, Dirt Rich; Go deeper: VaultMark. Teach has one page, so it still opens UofM Flint directly.
+- The bar of crumbs and the narrator line stay at the top; the cards scroll below it (a soft fade at the top edge), never under it.
+- Icons: a node's `icon` (a path in public/). Until Scott's drawings arrive each shows [Icon: name] in a dashed circle.
+- `HUB_PAGES = false` in content.js brings the map's levels back; they are parked behind the hub pages, not deleted. A Work trial switched on (A1, A2, A3) still shows instead of the hub page.
+- Phones: one column; tablets and computers: as many across as fit.
+- Checks (`hubs.js`): desktop light and dark, tablet, phone, 320px, reduced motion, keyboard, Escape back up, from Home's Work hole, with trial A1 on.
 
 **Just the work (done).** Every project in one continuous scroll (`WorkScroll.js`), each laid out by the same `ProjectView.js` as its project page. On a computer each project's words stay pinned beside its pictures and let go at its last one; the next title rises in as the break. A numbered list at the top jumps to each project. The address bar follows the scroll, `/the-work/<project>`, replacing rather than adding history; opening that address lands on the project in the scroll; an unknown one lands on `/the-work`. Which projects: `INDEX.hubs` (work, build, teach), in the map's order (`WORK_SCROLL`). The old five tiles (`IndexPage.js`, `INDEX.picks`) are parked. Checks: `workscroll.js` (desktop, tablet, phone, 320px, light and dark, reduced motion).
 
@@ -328,6 +338,7 @@ Each of these makes a page appear, or makes a waiting section show, without any 
 
 **Decisions (new direction):**
 - Home: the featured image for each hole (stand-ins now), and the narrator lines for Teach and Build.
+- Hub pages: Scott's drawn icons (one per card: Civilla, SE|Design, Wesson Art, Secretary of State, Project Cohere, Robear Detroit, Micro Money Management, First Fire, Dirt Rich, VaultMark).
 - Confirm dropping OMNI DESIGNER and the logo from the splash.
 - Contact: two doors or three.
 - The fabric color (Part 2).

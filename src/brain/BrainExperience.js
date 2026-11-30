@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { ROOT, CURIO_ROOT, ABOUT, TITLES, BYID, CURIO_BY_ID, only } from './content';
+import { ROOT, CURIO_ROOT, ABOUT, TITLES, BYID, CURIO_BY_ID, HUB_PAGES, only } from './content';
 import Intro from './Intro';
 import BrainMap from './BrainMap';
 import NodePage from './NodePage';
@@ -24,6 +24,7 @@ import ThemeToggle, { readThemeChoice, saveThemeChoice } from './ThemeToggle';
 import { STATUS } from './studio';
 import Fabric, { FABRIC } from './Fabric';
 import Home from './Home';
+import HubPage from './HubPage';
 import './brain.css';
 
 var SITE = "Inside Scott's Brain";
@@ -283,6 +284,8 @@ export default function BrainExperience(){
   var listOn = !!tries.on.a1 && onWork;
   /* trial A2: on Work's level, a stack of big cards stands in for the blobs */
   var deckOn = !!tries.on.a2 && !listOn && onWork;
+  /* a hub page instead of the map inside a gravity point, unless a trial is showing there */
+  var hubOn = HUB_PAGES && stack.length >= 2 && !listOn && !deckOn && !(tries.on.a3 && onWork);
   useLayoutEffect(function(){
     var dived = divedRef.current; divedRef.current = false;
     if (!wantCards){ setCardsOn(false); return undefined; }
@@ -294,7 +297,7 @@ export default function BrainExperience(){
   return (
     <div className="brain" data-scheme={palette.scheme} style={vars}>
       <section id="intro" ref={sectionRef} className={done ? 'done' : undefined} aria-label="Intro">
-        <div className={'stage' + (done ? ' is-done' : '') + (wantCards && cardsOn ? ' cards-on' : '') + (menuBubble ? ' menu-bubble' : '') + (splash ? ' splashing' : '') + (done && stack.length === 1 && !page.node ? ' at-root' : '') + (listOn ? ' try-list' : '') + (deckOn ? ' try-deck' : '') + (tries.on.a3 && onWork ? ' try-tags' : '') + (FABRIC.constellations ? '' : ' no-net') + (stack.length === 1 ? ' home-on' : '')} id="stage" ref={stageRef}>
+        <div className={'stage' + (done ? ' is-done' : '') + (wantCards && cardsOn ? ' cards-on' : '') + (menuBubble ? ' menu-bubble' : '') + (splash ? ' splashing' : '') + (done && stack.length === 1 && !page.node ? ' at-root' : '') + (listOn ? ' try-list' : '') + (deckOn ? ' try-deck' : '') + (tries.on.a3 && onWork ? ' try-tags' : '') + (FABRIC.constellations ? '' : ' no-net') + (stack.length === 1 ? ' home-on' : '') + (hubOn ? ' hub-on' : '')} id="stage" ref={stageRef}>
           <Fabric ink={palette.ink} scheme={palette.scheme} reduce={reduce} />
           <div className="grain" aria-hidden="true" />
           {splash && <Splash onDone={endSplash} />}
@@ -305,6 +308,7 @@ export default function BrainExperience(){
             mapShowing={mapShowing} onDive={onDive} onOpenPage={openPage} onSticker={onSticker} labels={!!tries.on.a3}>
             <Home active={stack.length === 1 && !page.node && !sheet} reduce={reduce} arrivalRef={arrivalRef}
               strength={FABRIC.strength[palette.scheme] || FABRIC.strength.dark} onOpen={openFromHome} />
+            <HubPage node={hubOn ? stack[stack.length - 1] : null} active={hubOn && !page.node && !sheet} reduce={reduce} onOpen={goToNode} />
           </BrainMap>
           {listOn && <HubList node={stack[1]} reduce={reduce} onOpen={function(n){ openPage(n); }} onBack={function(){ goTo(1); }}
             from={window.innerWidth < window.innerHeight * .8 ? [.32, .3] : [.27, .37]} />}

@@ -1,0 +1,125 @@
+import React, { useEffect, useLayoutEffect, useRef } from 'react';
+import { only } from './content';
+
+/* A hub page (Nov 30, Part 4): what Work, Teach and Build (and a level inside one, like SE|Design) look like
+   instead of the map. One big blob card per thing inside: Scott's drawn icon, the title, a quick description.
+   The go-deeper things sit smaller below: the pages inside a `more` level ("Go deeper", "More"), and the pages
+   that live under a page (Civilla's).
+
+   A card for a page opens its project page; a card for a level opens that level's own hub page.
+
+     node       the level showing (the top of the stack)
+     reduce     reduced motion: the cards are simply there
+     onOpen(n)  a card was pressed
+
+   Where the words come from:
+     icon         the node's `icon` (a path in public/); [Icon: name] until Scott's drawing arrives
+     title        the node's label
+     the line     a page: its lede (or its study's line); a level: what it says, else its blurb
+     the tag      the node's `role` or `sub` (Design Researcher, Community Partnerships)
+   It sits under the bar of crumbs (Back, where you are, and the narrator line), which it measures so it never
+   runs under it. */
+
+var bracketed = function(t){ return typeof t === 'string' && /^\[.*\]$/.test(t); };
+
+/* Text in [brackets] is a placeholder: shown dashed-underlined so it is obvious what is still blank */
+function Ph({ text }){
+  return (
+    <>
+      {String(text).split(/(\[[^\]]*\])/).map(function(s, i){
+        return /^\[.*\]$/.test(s) ? <span className="ph" key={i}>{s}</span> : s;
+      })}
+    </>
+  );
+}
+
+/* the line under a card's title */
+function lineOf(n){
+  if (n.kids && n.kids.length) return n.says || n.blurb || '[Quick description]';
+  var p = n.page || {};
+  return p.lede || (p.study && p.study.sub) || '[Quick description]';
+}
+/* a level passes straight through to its one thing */
+function through(n){ for (var o = only(n); o; o = only(o)) n = o; return n; }
+
+/* the big cards and the small ones, for a level */
+export function cardsOf(level){
+  var big = [], small = [];
+  (level.kids || []).forEach(function(k){
+    if (k.more){ (k.kids || []).forEach(function(x){ small.push(through(x)); }); return; }
+    big.push(k.kids && k.kids.length === 1 ? through(k) : k);
+  });
+  big.forEach(function(k){ (k.subs || []).forEach(function(x){ small.push(x); }); });
+  return { big:big, small:small };
+}
+
+/* one blob shape per card, by its place, so the row does not look stamped out */
+var SHAPES = [
+  '58% 42% 55% 45% / 48% 60% 40% 52%',
+  '46% 54% 42% 58% / 56% 44% 58% 42%',
+  '52% 48% 60% 40% / 42% 55% 45% 58%',
+  '44% 56% 50% 50% / 60% 40% 56% 44%'
+];
+
+function Card({ n, i, small, onOpen }){
+  var icon = n.icon || (n.page && n.page.icon);
+  var tag = n.role || n.sub;
+  var line = lineOf(n);
+  var level = !!(n.kids && n.kids.length);
+  return (
+    <li className={'hub-card' + (small ? ' small' : ' big') + ' in-' + (n.hub ? n.hub.id : n.id)} style={{ '--i':i, '--shape':SHAPES[i % SHAPES.length] }}>
+      <button type="button" onClick={function(){ onOpen(n); }} aria-label={n.label + (tag ? ', ' + tag : '') + (level ? ', go deeper' : ', open page')}>
+        <span className="hc-icon" aria-hidden="true">
+          {icon && !bracketed(icon) ? <img src={icon} alt="" /> : <span className="ph">{icon || '[Icon: ' + n.label + ']'}</span>}
+        </span>
+        <span className="hc-words">
+          {tag && <span className="hc-tag">{tag}</span>}
+          <span className="hc-title">{n.label}</span>
+          {!small && <span className="hc-line"><Ph text={line} /></span>}
+        </span>
+        <span className="hc-go" aria-hidden="true">{level ? '↘' : '→'}</span>
+      </button>
+    </li>
+  );
+}
+
+export default function HubPage({ node, active, reduce, onOpen }){
+  var ref = useRef(null);
+  /* start below the bar of crumbs and the narrator line, whatever room they take */
+  useLayoutEffect(function(){
+    var el = ref.current; if (!el) return;
+    function fit(){
+      var c = document.querySelector('#crumbs'), stage = el.parentNode && el.parentNode.getBoundingClientRect();
+      var below = c && !c.hidden ? c.getBoundingClientRect().bottom - (stage ? stage.top : 0) : 0;
+      el.style.setProperty('--below', Math.max(64, Math.round(below + 6)) + 'px');
+    }
+    fit();
+    var t = setTimeout(fit, 80);
+    window.addEventListener('resize', fit);
+    return function(){ clearTimeout(t); window.removeEventListener('resize', fit); };
+  }, [node, active]);
+  /* a new level starts at its top */
+  useEffect(function(){ if (ref.current) ref.current.scrollTop = 0; }, [node]);
+
+  if (!node) return <div id="hubPage" ref={ref} aria-hidden="true" />;
+  var c = cardsOf(node);
+  var moreName = (node.kids || []).filter(function(k){ return k.more; }).map(function(k){ return k.label; })[0] || 'Go deeper';
+  return (
+    <div id="hubPage" ref={ref} className={(active ? 'on' : '') + (reduce ? ' still' : '')} aria-hidden={!active} key={node.id}>
+      <div className="hp-in">
+        <h1 className="hp-title">{node.label}</h1>
+        <ul className="hp-big">
+          {c.big.map(function(n, i){ return <Card key={n.id} n={n} i={i} onOpen={onOpen} />; })}
+        </ul>
+        {c.small.length > 0 && (
+          <section className="hp-small" aria-label={moreName}>
+            <h2>{moreName}</h2>
+            <ul>
+              {c.small.map(function(n, i){ return <Card key={n.id} n={n} i={i + 1} small onOpen={onOpen} />; })}
+            </ul>
+          </section>
+        )}
+      </div>
+    </div>
+  );
+}

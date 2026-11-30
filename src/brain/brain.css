@@ -113,6 +113,60 @@ html.brain-route ::selection{background:var(--ink);color:var(--ground)}
   #home,#home .hole,#home .home-lines,#home .home-hole,#mapSvg{transition:none}
 }
 
+/* a hub page (HubPage.js): inside Work, Teach and Build, big blob cards on the fabric instead of the map. It
+   starts under the bar of crumbs (--below, measured) and scrolls on its own, so nothing slides under the bar */
+#hubPage{position:absolute;inset:var(--below,120px) 0 0 0;overflow-y:auto;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 16px);mask-image:linear-gradient(to bottom,transparent 0,#000 16px);overflow-x:hidden;overscroll-behavior:contain;opacity:0;visibility:hidden;
+  transition:opacity .4s ease,visibility 0s linear .4s}
+.stage.hub-on #hubPage.on{opacity:1;visibility:visible;transition:opacity .4s ease}
+.stage.hub-on #mapSvg,.stage.hub-on #legend,.stage.hub-on #pickHint{opacity:0!important;visibility:hidden}
+#hubPage .hp-in{box-sizing:border-box;max-width:1240px;margin:0 auto;
+  padding:14px max(88px,env(safe-area-inset-right,0px)) calc(110px + env(safe-area-inset-bottom,0px)) max(28px,env(safe-area-inset-left,0px))}
+#hubPage .hp-title{font-family:var(--display);font-weight:800;font-size:clamp(48px,7vw,104px);line-height:.92;letter-spacing:-.03em;margin:0 0 28px;
+  text-shadow:0 0 3px var(--ground),0 0 8px var(--ground),0 0 16px var(--ground)}
+#hubPage ul{list-style:none;margin:0;padding:0;display:grid;gap:clamp(16px,2.4vw,30px)}
+#hubPage .hp-big{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+#hubPage .hp-small{margin-top:clamp(36px,5vw,60px)}
+#hubPage .hp-small h2{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;margin:0 0 14px;
+  text-shadow:0 0 2px var(--ground),0 0 5px var(--ground),0 0 9px var(--ground)}
+#hubPage .hp-small ul{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+#hubPage .hub-card{animation:hc-in .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i) * 70ms)}
+@keyframes hc-in{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+#hubPage .hub-card button{width:100%;height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;gap:16px;text-align:left;cursor:pointer;
+  border:3px solid var(--ink);border-radius:var(--shape);background:var(--hub);color:var(--hub-text);box-shadow:6px 7px 0 var(--ink);
+  padding:14% 15% 17% 15%;position:relative;
+  transition:transform .25s cubic-bezier(.3,1.5,.5,1),box-shadow .25s ease}
+#hubPage .hub-card.big button{min-height:clamp(300px,30vw,400px)}
+#hubPage .hub-card.small button{flex-direction:row;align-items:center;gap:14px;padding:20px 30px;border-width:2.5px;box-shadow:4px 5px 0 var(--ink);
+  background:color-mix(in srgb,var(--hub) 55%,var(--ground));color:var(--ink)}
+@media (hover:hover){ #hubPage .hub-card button:hover{transform:translate(-2px,-3px) rotate(-.6deg);box-shadow:9px 11px 0 var(--ink)} }
+#hubPage .hub-card button:focus-visible{outline:3px solid var(--ink);outline-offset:6px}
+#hubPage .hc-icon{width:clamp(84px,9vw,120px);height:clamp(84px,9vw,120px);flex:none;display:grid;place-items:center;border-radius:50%;
+  border:2px dashed currentColor;box-sizing:border-box;padding:8px;text-align:center}
+#hubPage .hc-icon img{width:100%;height:100%;object-fit:contain;border-radius:0}
+#hubPage .hc-icon .ph{font-family:var(--mono);font-size:11px;line-height:1.3;color:inherit;opacity:.85;text-decoration:none}
+#hubPage .hub-card.small .hc-icon{width:52px;height:52px;padding:4px}
+#hubPage .hub-card.small .hc-icon .ph{font-size:9px}
+#hubPage .hc-words{display:flex;flex-direction:column;gap:8px;margin-top:auto;min-width:0}
+#hubPage .hub-card.small .hc-words{margin-top:0;gap:4px}
+#hubPage .hc-tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+#hubPage .hc-title{font-family:var(--display);font-weight:800;font-size:clamp(30px,3.2vw,46px);line-height:.95;letter-spacing:-.02em}
+#hubPage .hub-card.small .hc-title{font-size:19px;line-height:1.05}
+#hubPage .hc-line{font-size:16px;line-height:1.45;max-width:30ch}
+#hubPage .hc-line .ph{color:inherit;opacity:.8;text-decoration:underline dashed 1.5px;text-underline-offset:4px}
+#hubPage .hc-go{position:absolute;top:15%;right:17%;font-size:26px;line-height:1}
+#hubPage .hub-card.small .hc-go{position:static;margin-left:auto;font-size:20px}
+@media (max-width:700px){
+  #hubPage .hp-in{padding-right:max(60px,env(safe-area-inset-right,0px));padding-left:16px}
+  #hubPage .hub-card.big button{min-height:0}
+  #hubPage .hp-small ul{grid-template-columns:minmax(0,1fr)}
+}
+#hubPage.still .hub-card{animation:none}
+@media (prefers-reduced-motion:reduce){
+  #hubPage,#hubPage .hub-card button{transition:none}
+  #hubPage .hub-card{animation:none}
+}
+
 /* the map has no ground of its own: the fabric (below) shows through it */
 #mapLayer{position:absolute;inset:0;background:transparent;opacity:0;pointer-events:none}
 /* once the intro is over, the character is gone for good (the timeline has already faded it), so nothing of it

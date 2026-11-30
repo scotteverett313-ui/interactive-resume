@@ -302,6 +302,12 @@ export const INDEX = {
    image: the picture inside the hole: a path in public/, 'coffee' (the coffee from the head), 'gallery' (the
           Gallery's first picture), or [brackets] while it is still to come.
    [Scott: these pictures are stand-ins from the site until your featured images arrive] */
+/* HUB_PAGES (Nov 30, Part 4): inside Work, Teach and Build, a page of big blob cards (HubPage.js) instead of the
+   map. false brings the map's levels back (they are parked behind it, not deleted). A trial switched on for Work
+   (A1, A2, A3) still shows instead. A card's icon is the node's `icon`, a path in public/ ([Icon: name] until
+   Scott's drawings arrive) */
+export const HUB_PAGES = true;
+
 export const HOME = {
   big: [
     { to:'work', image:'/proof/aadl-bicentennial.webp' },

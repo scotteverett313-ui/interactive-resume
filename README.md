@@ -425,6 +425,18 @@ The opening title sits in a speech bubble with a tail pointing at the
 character. The bubble is as wide as the headline, and the small line wraps
 under it. Its look is the `#homeTitle` rules in `src/brain/brain.css`.
 
+### Hub pages
+
+Inside Work, Teach and Build, and inside a level like SE|Design, the map is
+replaced by a page of big blob cards (`src/brain/HubPage.js`): one per thing
+inside, with its icon, tag, title and a quick description (a page's lede, or
+a level's narrator line). Smaller cards under "Go deeper" hold the pages in a
+`more` level and the pages that live under a page (Civilla's).
+
+- A card's icon is the node's `icon` in `content.js`, a path in `public/`.
+  Without one it shows [Icon: name].
+- `HUB_PAGES = false` in `content.js` brings the map's levels back.
+
 ### Home
 
 The top of the brain is Home: holes cut into the fabric, each a window onto
