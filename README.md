@@ -319,6 +319,9 @@ it. (The old on-screen resume page is parked, with its picture of the page,
 
 ### Pictures on pages
 
+After adding or changing pictures in `public/proof`, run `node scripts/picsizes.js`. It writes every picture's
+width and height to `src/brain/picsizes.js`, so pages hold each picture's space before it loads and do not jump.
+
 Put a picture in `public/proof/` and point a page at it with
 `image: '/proof/name.webp'`. Extra pictures for the "More" strip go in
 `more: [...]`. Pictures can sit in a folder per page (`/proof/krw/1.webp`).

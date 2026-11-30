@@ -60,6 +60,8 @@ Where each part of it lives:
 
 Settled by the doc: the splash is the name only; Contact has two doors; Home's holes carry card lines instead of narrator lines.
 
+Picture sizes: `src/brain/picsizes.js` holds every picture's width and height (made by `node scripts/picsizes.js`; run it again after adding pictures). The project pages use them to hold each picture's space before it loads. Without them, a jump into Just the work (a link to `/the-work/robear-detroit`) landed thousands of pixels off as pictures above loaded in.
+
 Not changed: Micro Money Management's tags (the doc has "[ ]"; the old tags stay so the Gallery's filters keep working), the picture captions (the doc asks for "[Image: caption]" per picture; the current captions stay until Scott writes his), the trials.
 
 ## The new direction (Nov 30)

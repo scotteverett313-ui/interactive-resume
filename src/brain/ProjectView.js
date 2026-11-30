@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { studyPictures } from './gallery';
 import { hubOrder } from './content';
+/* each picture's size, so its space is held before it loads (scripts/picsizes.js) */
+import { PIC_SIZES } from './picsizes';
 
 export { hubOrder };
 
@@ -246,7 +248,8 @@ export default function ProjectView({ n, title, H, titleId, titleRef, sectionId,
             <figure className="pj-pic" key={pc.src}>
               <button type="button" aria-label={'View larger: ' + (pc.caption || n.label) + ', picture ' + (i + 1) + ' of ' + pics.length}
                 onClick={function(e){ onOpenPic(i, e.currentTarget); }}>
-                <img src={pc.src} alt="" loading={i < 2 ? undefined : 'lazy'} />
+                <img src={pc.src} alt="" loading={i < 2 ? undefined : 'lazy'}
+                  width={PIC_SIZES[pc.src] ? PIC_SIZES[pc.src][0] : undefined} height={PIC_SIZES[pc.src] ? PIC_SIZES[pc.src][1] : undefined} />
               </button>
               {cap && <figcaption>{cap}</figcaption>}
             </figure>

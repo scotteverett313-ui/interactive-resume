@@ -79,11 +79,17 @@ function layout(W, H, items){
       y += R * 2 + labelH(it, W) + 40;
     });
     y += r - R + 6;
+    /* two to a row, or one on a very narrow screen, so the names and card lines never meet; each row is as tall as
+       its tallest label */
+    var perRow = W >= 380 ? 2 : 1, rowH = 0;
     items.small.forEach(function(it, i){
-      holes.push({ it:it, x:W * (i % 2 ? .72 : .28), y:y, R:r, seed:i + 7 });
-      if (i % 2) y += r * 2 + 92;
+      var col = i % perRow;
+      var x = perRow === 2 ? W * (col ? .72 : .28) : W * (i % 2 ? .6 : .4);
+      holes.push({ it:it, x:x, y:y, R:r, seed:i + 7 });
+      rowH = Math.max(rowH, labelH(it, W));
+      if (col === perRow - 1){ y += r * 2 + rowH + 26; rowH = 0; }
     });
-    if (items.small.length % 2) y += r * 2 + 92;
+    if (rowH) y += r * 2 + rowH + 26;
     h = Math.max(H, y - r + 40 + 110);
   }
   /* the big holes, joined by hand-drawn lines; each small hole linked by a faint one to its nearest neighbor */
