@@ -389,6 +389,88 @@ html.brain-route ::selection{background:var(--ink);color:var(--ground)}
 #page .proof{position:relative;min-height:320px;border-left:2px solid var(--ink);display:flex;align-items:flex-end;padding:24px;padding-right:max(64px,env(safe-area-inset-right,0px));
   background:repeating-linear-gradient(135deg,transparent 0 18px,color-mix(in srgb,var(--ink) 14%,transparent) 18px 20px),var(--ground)}
 /* ---- the case study layout (a page with `study` in content.js): one reading column, pictures at its full width ---- */
+/* the project page (NodePage.js): two columns on a computer, the words pinned on the left while the pictures
+   scroll on the right; everything stacked on a phone. After odama.io/work/karwa */
+#page .page-proj{display:grid;grid-template-columns:minmax(0,40fr) minmax(0,60fr);column-gap:clamp(32px,5vw,80px);align-items:start;
+  padding:0 max(72px,env(safe-area-inset-right,0px)) 80px max(28px,env(safe-area-inset-left,0px));min-height:100%;box-sizing:border-box}
+#page .pj-info{position:sticky;top:0;max-height:100vh;max-height:100dvh;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;
+  box-sizing:border-box;padding:calc(28px + env(safe-area-inset-top,0px)) 6px 32px 0;display:flex;flex-direction:column;gap:28px}
+#page .pj-back{align-self:flex-start;display:inline-flex;align-items:center;gap:14px;background:none;border:0;padding:6px 0;font-size:20px;cursor:pointer;color:var(--ink);min-height:44px}
+#page .pj-back span{font-size:30px;line-height:0;transform:translateY(-2px)}
+#page .pj-back:hover{text-decoration:underline;text-underline-offset:5px}
+#page .pj-title{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-top:-10px}
+#page .pj-title h1{font-size:clamp(44px,5.6vw,86px);line-height:.95;outline:none}
+#page .pj-live{color:var(--ink);flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;margin-top:4px}
+#page .pj-live:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}
+#page .pj-details{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start;margin-top:12px}
+#page .pj-details dl{display:grid;grid-template-columns:fit-content(45%) minmax(0,1fr);gap:26px 32px;margin:0}
+#page .pj-details dt{color:var(--muted);font-size:16px}
+#page .pj-details dd{margin:6px 0 0;font-size:18px;line-height:1.35}
+#page .pj-pill{border:1.5px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:12px;padding:9px 18px;font-size:17px;white-space:nowrap}
+#page .pj-acc{margin-top:18px}
+#page .pj-item{border-bottom:1.5px solid color-mix(in srgb,var(--ink) 16%,transparent)}
+#page .pj-acc h2{margin:0;font:inherit;letter-spacing:0;text-transform:none}
+#page .pj-acc h2 button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;background:none;border:0;padding:20px 0;
+  font-size:19px;color:var(--muted);cursor:pointer;text-align:left;min-height:44px}
+#page .pj-acc h2 button:hover,#page .pj-item.open h2 button{color:var(--ink)}
+#page .pj-acc h2 svg{flex:none;transition:transform .35s ease}
+#page .pj-item.open h2 svg{transform:rotate(180deg)}
+#page .pj-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.3,.7,.3,1)}
+#page .pj-item.open .pj-panel{grid-template-rows:1fr}
+#page .pj-panel-in{overflow:hidden;min-height:0}
+#page .pj-panel-in>*:last-child{margin-bottom:24px}
+#page .pj-panel-in p,#page .pj-panel-in li{font-size:17px;line-height:1.6;margin:0 0 14px;max-width:62ch}
+#page .pj-panel-in ul{margin:0 0 14px;padding-left:20px}
+#page .pj-panel-in li{margin:0 0 8px}
+#page .pj-panel-in h3{font-family:var(--display);font-weight:800;font-size:19px;margin:22px 0 8px}
+#page .pj-more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;margin:6px 0 0}
+#page .pj-more dt{color:var(--muted);font-size:14px}
+#page .pj-more dd{margin:4px 0 0;font-size:15px;line-height:1.4}
+#page .pj-more a{color:inherit}
+#page .pj-cta{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-top:6px}
+#page .pj-cta .chip-btn{font-size:16px;padding:12px 20px}
+#page .pj-links{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px}
+#page .pj-links a{color:var(--ink);text-underline-offset:4px}
+#page .pj-deeper h2{margin-bottom:10px}
+#page .pj-deeper div{display:flex;flex-wrap:wrap;gap:8px}
+#page .pj-deeper button{border:1.5px solid var(--ink);background:none;border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;min-height:40px}
+#page .pj-deeper button:hover{background:var(--ink);color:var(--paper)}
+#page .pj-turn{display:flex;justify-content:space-between;gap:16px;margin-top:22px}
+#page .pj-turn button{background:none;border:0;padding:6px 0;font-size:22px;color:var(--ink);cursor:pointer;
+  text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px;min-height:44px}
+#page .pj-turn button:hover{text-decoration-thickness:3px}
+#page .pj-turn-narrow{display:none}
+#page .pj-pics{display:flex;flex-direction:column;gap:16px;padding-top:calc(28px + env(safe-area-inset-top,0px))}
+#page .pj-pic{margin:0;opacity:0;transform:translateY(32px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+#page .pj-pic.in{opacity:1;transform:none}
+#page .pj-pic button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:18px;overflow:hidden}
+#page .pj-pic img{display:block;width:100%;height:auto;border-radius:18px;background:color-mix(in srgb,var(--ink) 8%,transparent)}
+#page .pj-pic figcaption{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--muted);margin:10px 4px 6px}
+#page .pj-slot{aspect-ratio:4/3;border-radius:18px;display:grid;place-items:center;padding:24px;text-align:center;box-sizing:border-box;
+  background:repeating-linear-gradient(135deg,transparent 0 12px,color-mix(in srgb,var(--ink) 7%,transparent) 12px 24px);border:1.5px dashed color-mix(in srgb,var(--ink) 30%,transparent)}
+@media (max-width:820px){
+  #page .page-proj{grid-template-columns:minmax(0,1fr);padding:0 max(16px,env(safe-area-inset-right,0px)) 96px max(16px,env(safe-area-inset-left,0px))}
+  #page .pj-info{position:static;max-height:none;overflow:visible;padding-right:0;gap:22px;padding-top:calc(16px + env(safe-area-inset-top,0px))}
+  #page .pj-title h1{font-size:clamp(40px,12vw,64px)}
+  #page .pj-details dd{font-size:17px}
+  #page .pj-pill{font-size:15px;padding:8px 14px}
+  #page .pj-pics{padding-top:28px;gap:12px}
+  #page .pj-pic button,#page .pj-pic img,#page .pj-slot{border-radius:14px}
+  #page .pj-turn-wide{display:none}
+  #page .pj-turn-narrow{display:block}
+  #page .pj-turn button{font-size:20px}
+}
+/* a narrow column: the pill gets its own row above the details */
+@media (max-width:600px),(min-width:821px) and (max-width:1100px){
+  #page .pj-details{grid-template-columns:minmax(0,1fr)}
+  #page .pj-details .pj-pill{justify-self:start;grid-row:1}
+}
+/* focus rings inside the buttons, so the left column's edge never cuts them off */
+#page .pj-acc h2 button:focus-visible,#page .pj-back:focus-visible,#page .pj-turn button:focus-visible{outline-offset:-3px}
+@media (prefers-reduced-motion:reduce){
+  #page .pj-pic{opacity:1;transform:none;transition:none}
+  #page .pj-panel,#page .pj-acc h2 svg{transition:none}
+}
 #page .page-study{max-width:880px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top,0px)) 72px 64px 24px;display:flex;flex-direction:column;gap:14px}
 /* the short part: a title, the picture, then rounded cards with a small inverted label */
 #page .s-title{display:flex;flex-direction:column;gap:12px;margin:6px 0 4px}

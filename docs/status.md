@@ -46,7 +46,7 @@ Scott's brief, in four parts. **Stop after each part, show Scott on phone and de
 | 1 | Tree and front door: the new tree, the splash name only, the Welcome hold and the Question beat | Done (this commit), waiting on Scott's OK |
 | 2 | The fabric background | Done (this commit): the study's "neural" drawing, ported exactly |
 | 3 | Home: holes in the fabric | Not started |
-| 4 | Hubs, project pages, Just the work | Not started: needs the odama.io/work/karwa screenshots and Scott's drawn icons |
+| 4 | Hubs, project pages, Just the work | Project pages done (this commit). Hub pages wait on Scott's drawn icons; Just the work's continuous scroll is next; trials: ask Scott |
 
 ### Narrative map
 
@@ -130,6 +130,21 @@ First version of the brief:
 - Phones: holes stack and still parallax on scroll; no mouse effect.
 
 ### Part 4, hubs, project pages, Just the work
+
+**Project pages (done).** Built from Scott's odama.io/work/karwa screenshots (Nov 30). Every page under a gravity point uses it (About, Can't Stop Thinking About, Garden, Podcasts and the resume keep their own layouts):
+- Computer: two columns, the words about 40% on the left, pinned while the pictures scroll, letting go at the end, and scrolling on their own when taller than the screen. Pictures about 60% on the right, large, rounded, small gaps, fading and rising in as they arrive; each opens the viewer.
+- Left column: "‹ Work" (the gravity point), the title with an arrow to the live site (hidden when there is none), Client / Role / Timeline / Location with the first tag as a pill, the accordion, the button, any other links, "Go deeper" (Civilla's pages), then Prev Project / Next Project.
+- Accordion: one open at a time, Overview open on arrival, smooth open and close, the chevron flips, `aria-expanded`, closed sections cannot be tabbed into. Overview = the study's intro, else the story, else the lede, then the other cards and facts. The challenge = the brief's question. What I did = the approach, the points, then the study's sections (words only). Outcome = the impact.
+- Details come from the brief's cards and the study's facts with those labels ("Year" counts as Timeline), or a page's own `details: { client, role, timeline, location }`. Missing ones show in [brackets].
+- The button: "Need something like this? Let's talk." opens Work with me. Wesson Art's is "Visit Wessonart.com".
+- Prev / Next Project: the gravity point's order (each page, then the pages under it). Opened from Just the work, they follow that list. The arrow keys and a swipe still turn the page.
+- Phone: stacked. The words, the pictures full width, then Prev / Next.
+- Captions show wherever a picture has its own (Civilla and Wesson Art all do).
+- Checks (`proj.js`, `justwork.js`): desktop, tablet, phone, 320px; light and dark; reduced motion; keyboard on the accordion; pinning; Prev / Next; the viewer; the back link.
+- The old stacked case study layout stays in NodePage.js (unused by hub pages now).
+
+**Waiting from Scott for project pages:** Client, Timeline and Location for most projects (they show as [Client], [Timeline], [Location]); Wesson Art's Role.
+
 
 - **Hub pages:** one big blob card per item (Scott's drawn icon, the title, a quick description); go-deeper items sit smaller below.
 - **Project pages** (match odama), desktop two columns:

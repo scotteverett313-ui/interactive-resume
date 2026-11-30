@@ -47,6 +47,76 @@ var EXPAND = (
   </svg>
 );
 
+/* ---- the project page (Nov 30, after odama.io/work/karwa) ----
+   Every page that lives under a gravity point is a project page: on a computer, two columns. On the left (about
+   40%), the words, pinned while the pictures scroll past and let go after the last one: the way back to the
+   gravity point, the title with an arrow to the live site, the details, an accordion (Overview, The challenge,
+   What I did, Outcome), one button, and Prev / Next Project. On the right (about 60%), every picture, large and
+   rounded, stacked. On a phone it all stacks: the words, the pictures, then Prev / Next.
+
+   Where the words come from (see THE CASE STUDY LAYOUT in content.js):
+     details    Client, Role, Timeline, Location: the brief's cards or the study's facts with those labels
+                ("Year" counts as Timeline), or the page's own `details` { client, role, timeline, location }.
+                Role falls back to the node's `role`. Anything missing shows in [brackets]. The pill is the first tag
+     Overview   who it was for: the study's intro, else the story, else the lede; then any other cards and facts
+     The challenge  what they needed: the brief's question
+     What I did the brief's approach and points, then the study's sections (their words; their pictures are on
+                the right)
+     Outcome    what changed: the brief's impact
+   The arrow next to the title opens the live site: the page's action, or the study's first ready link. The button
+   is "Need something like this? Let's talk." (Work with me), except Wesson Art's, which visits Wessonart.com. */
+
+var bracketed = function(t){ return typeof t === 'string' && /^\[.*\]$/.test(t); };
+var ready = function(url){ return !!url && !/\[/.test(url); };
+
+/* every page in a gravity point, in the order of the map: each page, then the pages under it */
+export function hubOrder(hub){
+  var out = [];
+  (function walk(n){
+    (n.kids || []).forEach(function(k){
+      if (k.kids && k.kids.length) walk(k);
+      else if (!k.go){ out.push(k); (k.subs || []).forEach(function(x){ out.push(x); }); }
+    });
+  })(hub);
+  return out;
+}
+
+/* the four details, and the cards and facts left over for the Overview */
+function detailsOf(n){
+  var p = n.page || {}, own = p.details || {}, rows = ((p.brief || {}).cards || []).concat((p.study || {}).facts || []);
+  var used = {}, find = function(labels){
+    for (var i = 0; i < rows.length; i++) if (labels.indexOf(String(rows[i][0]).toLowerCase()) >= 0){ used[i] = true; return rows[i][1]; }
+    return null;
+  };
+  var d = [
+    ['Client', own.client || find(['client'])],
+    ['Role', own.role || find(['role']) || n.role || null],
+    ['Timeline', own.timeline || find(['timeline', 'year'])],
+    ['Location', own.location || find(['location'])]
+  ].map(function(x){ return [x[0], x[1] || '[' + x[0] + ']']; });
+  /* the rest, once each (the brief's cards and the study's facts often say the same thing twice) */
+  var seen = {}, rest = rows.filter(function(r, i){
+    var k = String(r[0]).toLowerCase();
+    if (used[i] || seen[k] || ['client', 'role', 'timeline', 'year', 'location'].indexOf(k) >= 0) return false;
+    seen[k] = true; return true;
+  });
+  return { rows:d, rest:rest };
+}
+
+/* the live site: the page's own link, or the study's first link that is ready */
+function liveOf(n){
+  var p = n.page || {}, st = p.study || {};
+  if (p.action && ready(p.action.url)) return p.action;
+  return (st.actions || []).filter(function(a){ return ready(a.url); })[0] || null;
+}
+
+var CHEVRON = (
+  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6" /></svg>
+);
+var ARROW_OUT = (
+  <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17L17 7M8 7h9v9" /></svg>
+);
+
 /* The "Main" page layout from the sketch. It stays mounted and hides itself,
    so it can fade out after the node it was showing is already gone.
 
@@ -85,6 +155,20 @@ export default function NodePage({ node, instant, seq, anchor, stack, reduce, on
   }
   /* leaving the page (Back, a link, the browser's Back) closes the viewer with it */
   useEffect(function(){ setView(null); }, [node]);
+  /* the project page's accordion: which section is open (one at a time, the first on arrival) */
+  var [openSec, setOpenSec] = useState(0);
+  useEffect(function(){ setOpenSec(0); }, [shown]);
+  /* the project page's pictures fade and rise in as they come into view (all at once with reduced motion) */
+  useEffect(function(){
+    var page = pageRef.current; if (!page || !shown) return;
+    var pics = page.querySelectorAll('.pj-pic');
+    if (reduce || !('IntersectionObserver' in window)){ pics.forEach(function(e){ e.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { root:page, rootMargin:'0px 0px -6% 0px', threshold:.08 });
+    pics.forEach(function(e){ io.observe(e); });
+    return function(){ io.disconnect(); };
+  }, [shown, reduce]);
 
   /* open: reveal and fade in if we were hidden; change: just swap content. close: fade then hide. */
   useLayoutEffect(function(){
@@ -130,8 +214,10 @@ export default function NodePage({ node, instant, seq, anchor, stack, reduce, on
   if (shown){
     /* a page that lives under a page steps through its fellow sub-pages */
     var home = shown.parent && shown.parent.subs && shown.parent.subs.indexOf(shown) >= 0 ? shown.parent.subs : shown.parent && shown.parent.kids;
-    var near = (home || [])
-      .filter(function(k){ return !(k.kids && k.kids.length) && !k.go; })
+    /* a project page (one under a gravity point) steps through its whole gravity point, in the map's order */
+    var isProject = !shown.curio && !shown.outside && !(shown.page && shown.page.doc) && shown.hub;
+    var near = (isProject ? hubOrder(shown.hub) : (home || [])
+      .filter(function(k){ return !(k.kids && k.kids.length) && !k.go; }))
       .map(function(k){ return { node:k, name:k.label }; });
     /* the list it was opened from wins when it has somewhere to go. A soft list (a level's single previews
        gathered together) only steps in for a page that has no neighbors of its own */
@@ -278,9 +364,137 @@ export default function NodePage({ node, instant, seq, anchor, stack, reduce, on
     };
     var moreSrcs = (p.more || []).map(function(m){ return typeof m === 'string' ? m : m.src; });
 
+    /* a project page: see the note at the top of this file */
+    if (isProject){
+      var pst = p.study || {}, pbr = p.brief || {}, det = detailsOf(n), live = liveOf(n);
+      var textBlock = function(b, i){
+        if (typeof b === 'string') return <p key={i}><Ph text={b} /></p>;
+        if (b.list) return (
+          <ul key={i}>{b.list.map(function(li, j){
+            return typeof li === 'string' ? <li key={j}><Ph text={li} /></li> : <li key={j}><b>{li[0]}</b> <Ph text={li[1]} /></li>;
+          })}</ul>
+        );
+        return null;
+      };
+      /* the study's sections, words only, with fold:true sections showing only what is written */
+      var secs = (pst.sections || []).map(function(sec, i){
+        var bd = (sec.body || []).filter(function(b){ return typeof b === 'string' || b.list; });
+        if (sec.fold) bd = bd.map(function(b){
+          if (typeof b === 'string') return /\[/.test(b) ? null : b;
+          var l = b.list.filter(function(li){ return !/\[/.test(typeof li === 'string' ? li : li.join(' ')); }); return l.length ? { list:l } : null;
+        }).filter(Boolean);
+        if (!bd.length) return null;
+        return <div className="pj-sec" key={'s' + i} id={sec.id ? 'sec-' + sec.id : undefined}>{sec.title && <h3>{sec.title}</h3>}{bd.map(textBlock)}</div>;
+      }).filter(Boolean);
+      var overview = (pst.intro && pst.intro.length ? pst.intro : [p.story || p.lede || '[Overview: who it was for]']);
+      var accordion = [
+        { key:'overview', title:'Overview', body:<>
+            {overview.map(function(t, i){ return <p key={i}><Ph text={t} /></p>; })}
+            {det.rest.length > 0 && (
+              <dl className="pj-more">{det.rest.map(function(f){
+                var v = f[1];
+                return <div key={f[0]}><dt>{f[0]}</dt><dd>{v && v.url ? <a href={v.url} target="_blank" rel="noopener noreferrer">{v.text || v.url}</a> : <Ph text={v} />}</dd></div>;
+              })}</dl>
+            )}
+          </> },
+        { key:'challenge', title:'The challenge', body:<p><Ph text={pbr.question || '[The challenge: what they needed]'} /></p> },
+        { key:'did', title:'What I did', body:<>
+            {pbr.approach ? <p><Ph text={pbr.approach} /></p> : (!secs.length && !(pbr.points || []).length && <p><Ph text="[What I did]" /></p>)}
+            {(pbr.points || []).length > 0 && <ul>{pbr.points.map(function(t, i){ return <li key={i}><Ph text={t} /></li>; })}</ul>}
+            {secs}
+          </> },
+        { key:'outcome', title:'Outcome', body:<p><Ph text={pbr.impact || '[Outcome: what changed]'} /></p> }
+      ];
+      /* the right column: every picture, then any picture still to come */
+      var slots = [];
+      (pst.sections || []).forEach(function(sec){ (sec.body || []).forEach(function(b){ if (b && bracketed(b.image)) slots.push(b.image); }); });
+      if (bracketed(pst.hero)) slots.unshift(pst.hero);
+      var visit = n.id === 'wesson' && live;
+      var others = (pst.actions || []).concat(p.action ? [p.action] : []).filter(function(a){ return !(live && a.url === live.url) && !a.go; });
+      var turns = many && (
+        <nav className="pj-turn" aria-label={'More ' + hub.label}>
+          <button type="button" aria-label={'Previous project: ' + prev.name} onClick={function(){ turn(-1); }}>Prev Project</button>
+          <button type="button" aria-label={'Next project: ' + next.name} onClick={function(){ turn(1); }}>Next Project</button>
+        </nav>
+      );
+      body = (
+        <div className={'page-proj' + hubClass}>
+          <div className="pj-info">
+            <button type="button" className="pj-back" id="pBack" onClick={function(){ onGoToNode(hub); }}>
+              <span aria-hidden="true">‹</span> {hub.label}
+            </button>
+            <div className="pj-title">
+              <h1 id="pTitle" tabIndex={-1} ref={titleRef}>{(inSeq && list[at].name) || n.label}</h1>
+              {live && <a className="pj-live" href={live.url} target="_blank" rel="noopener noreferrer" aria-label={'Visit the live site: ' + live.label}>{ARROW_OUT}</a>}
+            </div>
+            <div className="pj-details">
+              <dl>
+                {det.rows.map(function(r){ return <div key={r[0]}><dt>{r[0]}:</dt><dd><Ph text={r[1]} /></dd></div>; })}
+              </dl>
+              {p.tags && p.tags[0] && <span className="pj-pill">{p.tags[0]}</span>}
+            </div>
+            <div className="pj-acc">
+              {accordion.map(function(a, i){
+                var on = openSec === i, id = 'pj-' + a.key;
+                return (
+                  <div className={'pj-item' + (on ? ' open' : '')} key={a.key}>
+                    <h2>
+                      <button type="button" aria-expanded={on} aria-controls={id} id={id + '-h'} onClick={function(){ setOpenSec(on ? -1 : i); }}>
+                        <span>{a.title}</span>{CHEVRON}
+                      </button>
+                    </h2>
+                    <div className="pj-panel" id={id} role="region" aria-labelledby={id + '-h'} aria-hidden={!on}>
+                      <div className="pj-panel-in" inert={on ? undefined : ''}>{a.body}</div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+            <div className="pj-cta">
+              {visit
+                ? <a className="chip-btn solid" href={live.url} target="_blank" rel="noopener noreferrer">Visit Wessonart.com ↗</a>
+                : <button type="button" className="chip-btn solid" onClick={function(){ onAction({ go:'studio' }); }}>Need something like this? Let’s talk.</button>}
+              {others.length > 0 && (
+                <div className="pj-links">
+                  {others.map(function(a){
+                    return ready(a.url)
+                      ? <a key={a.label} href={a.url} target="_blank" rel="noopener noreferrer">{a.label} ↗</a>
+                      : <span key={a.label} className="ph" title={a.url || ''}>{a.label} {a.url ? a.url : ''}</span>;
+                  })}
+                </div>
+              )}
+            </div>
+            {subs.length > 0 && (
+              <div className="pj-deeper">
+                <h2>Go deeper</h2>
+                <div>{subs.map(function(x){ return <button type="button" key={x.id} onClick={function(){ onGoToNode(x); }}>{x.label} →</button>; })}</div>
+              </div>
+            )}
+            <div className="pj-turn-wide">{turns}</div>
+          </div>
+          <div className="pj-pics">
+            {pics.map(function(pc, i){
+              var cap = pc.caption && pc.caption !== n.label ? pc.caption : null;
+              return (
+                <figure className="pj-pic" key={pc.src}>
+                  <button type="button" aria-label={'View larger: ' + (pc.caption || n.label) + ', picture ' + (i + 1) + ' of ' + pics.length}
+                    onClick={function(e){ openPic(i, e.currentTarget); }}>
+                    <img src={pc.src} alt="" loading={i < 2 ? undefined : 'lazy'} />
+                  </button>
+                  {cap && <figcaption>{cap}</figcaption>}
+                </figure>
+              );
+            })}
+            {slots.map(function(t){ return <div className="pj-pic pj-slot" key={t}><span className="ph">{t}</span></div>; })}
+            {!pics.length && !slots.length && <div className="pj-pic pj-slot"><span className="ph">[Images: the project's pictures]</span></div>}
+          </div>
+          <div className="pj-turn-narrow">{turns}</div>
+        </div>
+      );
+    }
     /* a case study: a stack of rounded cards and pictures, short at the top with the full story underneath.
        Every case study shares it (see THE CASE STUDY LAYOUT in content.js) */
-    if (p.study || p.brief){
+    else if (p.study || p.brief){
       var st = p.study || {}, br = p.brief || {};
       var bracket = function(t){ return typeof t === 'string' && /^\[.*\]$/.test(t); };
       var pic = function(x, cls){

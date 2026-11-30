@@ -202,11 +202,24 @@ Pictures that belong to no page (the logos, the Daily UI shots) are
 caption: '...' }`. They show under Work. Pictures on parked pages, and on pages
 held back in More, stay off the wall.
 
+### Project pages
+
+Every page that lives under Work, Teach or Build is a project page: on a
+computer, the words on the left (pinned while the pictures scroll on the
+right), and on a phone everything stacked. The left column is the way back,
+the title with an arrow to the live site, the details (Client, Role,
+Timeline, Location, and the first tag as a pill), an accordion (Overview,
+The challenge, What I did, Outcome), one button, and Prev / Next Project.
+See the note at the top of `src/brain/NodePage.js` for exactly which field
+feeds which part. To fill in the details, give a page
+`details: { client, role, timeline, location }`, or a card or fact with
+that label.
+
 ### Case studies
 
-A page with a `brief` or a `study` in `content.js` is laid out as a case
-study instead of the usual two-panel page: a stack of rounded cards and
-pictures, short at the top, with the full story underneath.
+A page with a `brief` or a `study` in `content.js` carries the words the
+project page uses. (Before Nov 30 these pages were laid out as a stack of
+rounded cards and pictures; that layout is still in NodePage.js.)
 
 - **`brief`** is the short part: two or three fact cards (`cards`, such as
   Client, Services, Year), then `question`, `approach` and `impact`, each on
