@@ -317,7 +317,7 @@ export const HUB_PAGES = true;
 export const HOME = {
   big: [
     { to:'work', image:'/proof/aadl-bicentennial.webp', line:'Studio clients, design research for the state, and art.' },
-    { to:'teach', image:'[Image: teaching]', line:'Seven courses at UofM Flint, and guides you can use.' },
+    { to:'teach', image:'/proof/teach/teach-whiteboard.webp', line:'Seven courses at UofM Flint, and guides you can use.' },
     { to:'build', image:'/proof/first-fire/study/02-camp-night.webp', line:'My own projects, from First Fire to Dirt Rich.' }
   ],
   small: [
@@ -341,13 +341,13 @@ export const TEACH = {
   splash:{ title:'Teach', line:'Seven courses at UofM Flint, workshops, and guides you can use on your own.' },
   guides:{ id:'guides', label:'Digital guides', line:'[What they are, in a few words]', image:'[Image: teach-guides-cover.jpg]', url:'[link TBD]' },
   courses:[
-    { name:'Design Thinking', image:'[Image: course-design-thinking.png]', line:'How to understand a problem before you solve it.' },
-    { name:'Info + Experience Design', image:'[Image: course-info-experience.png]', line:'Organizing information so people can find their way.' },
-    { name:'App Design', image:'[Image: course-app-design.png]', line:'Designing mobile apps from first sketch to clickable prototype.' },
-    { name:'Storytelling', image:'[Image: course-storytelling.png]', line:'Using words, pictures, and sequence to make people care.' },
-    { name:'Digital Media', image:'[Image: course-digital-media.png]', line:'Making images, motion, and media with digital tools.' },
-    { name:'Interaction Design I + II', image:'[Image: course-interaction.png]', line:'How screens respond to people, and how to test it.' },
-    { name:'Web Design', image:'[Image: course-web-design.png]', line:'Planning, designing, and building websites that work.' }
+    { name:'Design Thinking', image:'/proof/teach/course-design-thinking.webp', line:'How to understand a problem before you solve it.' },
+    { name:'Info + Experience Design', image:'/proof/teach/course-info-experience.webp', line:'Organizing information so people can find their way.' },
+    { name:'App Design', image:'/proof/teach/course-app-design.webp', line:'Designing mobile apps from first sketch to clickable prototype.' },
+    { name:'Storytelling', image:'/proof/teach/course-storytelling.webp', line:'Using words, pictures, and sequence to make people care.' },
+    { name:'Digital Media', image:'/proof/teach/course-digital-media.webp', line:'Making images, motion, and media with digital tools.' },
+    { name:'Interaction Design I + II', image:'/proof/teach/course-interaction.webp', line:'How screens respond to people, and how to test it.' },
+    { name:'Web Design', image:'/proof/teach/course-web-design.webp', line:'Planning, designing, and building websites that work.' }
   ],
   number:{ big:'7', line:'courses designed and taught', color:'teal' },
   quote:{ text:'I teach the way I learned, by making.', credit:'Scott Everett', color:'salmon' }
@@ -675,7 +675,7 @@ export const ROOT = { id:'root', label:'Brain', kids:[
     splash:TEACH.splash, extras:[TEACH.guides], kids:[
   { id:'umf', label:'UofM Flint',
     /* its card on the Teach hub page */
-    card:{ image:'[Image: teach-whiteboard.jpg]', line:'I teach the way I learned, by making.' },
+    card:{ image:'/proof/teach/teach-whiteboard.webp', line:'I teach the way I learned, by making.' },
     page:{
         /* Scott's Teach brief (Dec 1): these win over the older fields below, which stay as they were */
         details:{ client:'University of Michigan-Flint', role:'[title]', timeline:'[years]', location:'Flint, MI' },
@@ -688,13 +688,13 @@ export const ROOT = { id:'root', label:'Brain', kids:[
         buttons:[{ label:'Get the digital guides', url:TEACH.guides.url }, { label:'Book a workshop or talk', go:'studio' }],
         /* the right column, top to bottom: pictures, panels built from text, and course cards */
         column:[
-          { image:'[Image: teach-whiteboard.jpg]', ratio:'1 / 1' },
+          { image:'/proof/teach/teach-whiteboard.webp', ratio:'1 / 1' },
           { number:TEACH.number },
           { cards:TEACH.courses.slice(0, 4) },
-          { image:'[Image: teach-critique.jpg]', ratio:'16 / 9' },
+          { image:'/proof/teach/teach-critique.webp', ratio:'16 / 9' },
           { cards:TEACH.courses.slice(4), guides:true },
           { quote:TEACH.quote },
-          { image:'[Image: teach-sketching.jpg]', ratio:'1 / 1' },
+          { image:'/proof/teach/teach-sketching.webp', ratio:'1 / 1' },
           { image:'[Image: teach-guides-cover.jpg]', ratio:'4 / 5' }
         ],
         lede:'I teach the way I learned, by making.',

@@ -135,7 +135,8 @@ function Block({ c, n, pics, onOpenPic }){
         {c.cards.map(function(cc){
           return (
             <li className="pj-course" key={cc.name}>
-              <span className="pj-course-pic">{bracketed(cc.image) ? <span className="ph">{cc.image}</span> : <img src={cc.image} alt="" loading="lazy" />}</span>
+              <span className={'pj-course-pic' + (bracketed(cc.image) ? '' : ' has-img')}>{bracketed(cc.image) ? <span className="ph">{cc.image}</span>
+                : <img src={cc.image} alt="" loading="lazy" width={PIC_SIZES[cc.image] ? PIC_SIZES[cc.image][0] : undefined} height={PIC_SIZES[cc.image] ? PIC_SIZES[cc.image][1] : undefined} />}</span>
               <b>{cc.name}</b>
               <span>{cc.line}</span>
             </li>
@@ -156,7 +157,7 @@ function Block({ c, n, pics, onOpenPic }){
 function GuideInside({ g }){
   return (
     <>
-      <span className="pj-course-pic">{bracketed(g.image) ? <span className="ph">{g.image}</span> : <img src={g.image} alt="" loading="lazy" />}</span>
+      <span className={'pj-course-pic' + (bracketed(g.image) ? '' : ' has-img')}>{bracketed(g.image) ? <span className="ph">{g.image}</span> : <img src={g.image} alt="" loading="lazy" />}</span>
       <b>{g.label}</b>
       <span><Ph text={g.line} /></span>
     </>

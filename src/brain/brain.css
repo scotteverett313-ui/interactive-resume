@@ -610,6 +610,9 @@ html.brain-route ::selection{background:var(--ink);color:var(--ground)}
 :is(#page,#workScroll) .pj-course-pic{display:grid;place-items:center;aspect-ratio:1 / 1;border-radius:12px;margin-bottom:6px;overflow:hidden;
   background:repeating-linear-gradient(135deg,transparent 0 12px,color-mix(in srgb,var(--ink) 7%,transparent) 12px 24px)}
 :is(#page,#workScroll) .pj-course-pic img{width:82%;height:82%;object-fit:contain;background:none;border-radius:0}
+/* a clay object picture fills its square (each comes on its own cream ground) */
+:is(#page,#workScroll) .pj-course-pic.has-img{background:none}
+:is(#page,#workScroll) .pj-course-pic.has-img img{width:100%;height:100%;object-fit:cover;border-radius:12px}
 :is(#page,#workScroll) .pj-course-pic .ph{font-family:var(--mono);font-size:11px;line-height:1.3;padding:10px;text-align:center;word-break:break-word}
 :is(#page,#workScroll) .pj-course b{font-family:var(--display);font-weight:800;font-size:clamp(17px,1.6vw,22px);line-height:1.1}
 :is(#page,#workScroll) .pj-course span:not(.pj-course-pic):not(.ph){font-size:15px;line-height:1.45;color:var(--muted)}
