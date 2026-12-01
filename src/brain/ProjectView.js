@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { studyPictures } from './gallery';
-import { hubOrder } from './content';
+import { hubOrder, TEACH } from './content';
 /* each picture's size, so its space is held before it loads (scripts/picsizes.js) */
 import { PIC_SIZES } from './picsizes';
 
@@ -75,6 +75,8 @@ export function picsOf(n){
   /* a case study's own pictures come first, in reading order */
   studyPictures(p.study).forEach(function(sp){ out.push({ src:sp.src, caption:sp.caption || n.label }); });
   var has = function(src){ return out.some(function(x){ return x.src === src; }); };
+  /* a page with its own right column (UofM Flint): its pictures that are in, in the column's order */
+  (p.column || []).forEach(function(c){ if (c.image && !bracketed(c.image) && !has(c.image)) out.push({ src:c.image, caption:c.caption || n.label }); });
   if (p.image && !has(p.image)) out.push({ src:p.image, caption:p.proof || n.label });
   (p.more || []).forEach(function(m){
     out.push(typeof m === 'string' ? { src:m, caption:n.label } : { src:m.src, caption:m.caption || n.label });
@@ -88,6 +90,75 @@ function Ph({ text }){
       {String(text).split(/(\[[^\]]*\])/).map(function(s, i){
         return /^\[.*\]$/.test(s) ? <span className="ph" key={i}>{s}</span> : s;
       })}
+    </>
+  );
+}
+
+/* One block of a page's own right column (`column` in content.js; UofM Flint's, Dec 1):
+     { image, ratio }          a picture at that shape ('1 / 1', '16 / 9', '4 / 5'), or stripes and its file name while
+                               it is still in [brackets]
+     { number:{ big, line, color } }   a panel built from text: the number huge, the line under it
+     { quote:{ text, credit, color } } a panel built from text: the quote, then its credit
+     { cards:[{ name, image, line }], guides }   course cards, two across; guides:true adds the Digital guides card
+   Panel colors are 'teal' or 'salmon' (the palette's panel colors). */
+function Block({ c, n, pics, onOpenPic }){
+  if (c.image){
+    var at = -1; pics.forEach(function(pc, i){ if (pc.src === c.image) at = i; });
+    if (bracketed(c.image) || at < 0) return <div className="pj-pic pj-slot" style={{ aspectRatio:c.ratio || '4 / 3' }}><span className="ph">{c.image}</span></div>;
+    return (
+      <figure className="pj-pic">
+        <button type="button" aria-label={'View larger: ' + (c.caption || n.label) + ', picture ' + (at + 1) + ' of ' + pics.length}
+          onClick={function(e){ onOpenPic(at, e.currentTarget); }}>
+          <img src={c.image} alt="" loading="lazy" style={{ aspectRatio:c.ratio || undefined, objectFit:'cover' }}
+            width={PIC_SIZES[c.image] ? PIC_SIZES[c.image][0] : undefined} height={PIC_SIZES[c.image] ? PIC_SIZES[c.image][1] : undefined} />
+        </button>
+        {c.caption && <figcaption>{c.caption}</figcaption>}
+      </figure>
+    );
+  }
+  if (c.number) return (
+    <div className={'pj-pic pj-panel-txt pj-number is-' + (c.number.color || 'teal')}>
+      <span className="pj-big" aria-hidden="true">{c.number.big}</span>
+      <span className="pj-big-line"><span className="sr-only">{c.number.big} </span>{c.number.line}</span>
+    </div>
+  );
+  if (c.quote) return (
+    <figure className={'pj-pic pj-panel-txt pj-quote is-' + (c.quote.color || 'salmon')}>
+      <blockquote><p>“{c.quote.text}”</p></blockquote>
+      <figcaption>{c.quote.credit}</figcaption>
+    </figure>
+  );
+  if (c.cards){
+    var g = TEACH.guides, guideReady = ready(g.url);
+    return (
+      <ul className="pj-pic pj-courses">
+        {c.cards.map(function(cc){
+          return (
+            <li className="pj-course" key={cc.name}>
+              <span className="pj-course-pic">{bracketed(cc.image) ? <span className="ph">{cc.image}</span> : <img src={cc.image} alt="" loading="lazy" />}</span>
+              <b>{cc.name}</b>
+              <span>{cc.line}</span>
+            </li>
+          );
+        })}
+        {c.guides && (
+          <li className={'pj-course pj-course-guides' + (guideReady ? '' : ' soon')} key="guides">
+            {guideReady
+              ? <a href={g.url} target="_blank" rel="noopener noreferrer"><GuideInside g={g} /><em>Open ↗</em></a>
+              : <div><GuideInside g={g} /><em>Coming soon</em></div>}
+          </li>
+        )}
+      </ul>
+    );
+  }
+  return null;
+}
+function GuideInside({ g }){
+  return (
+    <>
+      <span className="pj-course-pic">{bracketed(g.image) ? <span className="ph">{g.image}</span> : <img src={g.image} alt="" loading="lazy" />}</span>
+      <b>{g.label}</b>
+      <span><Ph text={g.line} /></span>
     </>
   );
 }
@@ -177,12 +248,23 @@ export default function ProjectView({ n, title, H, titleId, titleRef, sectionId,
           </> },
         { key:'outcome', title:'Outcome', body:<>{many_(parts.outcome || pbr.impact || '[Outcome: what changed]').map(textBlock)}</> }
       ];
+      /* a page's own `accordion` [{ title, body:[lines and { list }] }] replaces the four sections (UofM Flint) */
+      if (p.accordion) accordion = p.accordion.map(function(a, i){
+        return { key:'a' + i, title:a.title, body:<>{many_(a.body).map(textBlock)}</> };
+      });
       /* the right column: every picture, then any picture still to come */
       var slots = [];
       (pst.sections || []).forEach(function(sec){ (sec.body || []).forEach(function(b){ if (b && bracketed(b.image)) slots.push(b.image); }); });
       if (bracketed(pst.hero)) slots.unshift(pst.hero);
       var visit = n.id === 'wesson' && live;
-      var others = (pst.actions || []).concat(p.action ? [p.action] : []).filter(function(a){ return !(live && a.url === live.url) && !a.go; });
+      var others = p.buttons ? [] : (pst.actions || []).concat(p.action ? [p.action] : []).filter(function(a){ return !(live && a.url === live.url) && !a.go; });
+      /* a page's own buttons (UofM Flint): a link opens in a new tab, `go` opens a place on the site, and a link that is
+         not in yet says "Coming soon" and does nothing */
+      var button = function(b){
+        if (b.go) return <button type="button" key={b.label} className="chip-btn solid" onClick={function(){ onAction({ go:b.go }); }}>{b.label}</button>;
+        if (ready(b.url)) return <a key={b.label} className="chip-btn solid" href={b.url} target="_blank" rel="noopener noreferrer">{b.label} ↗</a>;
+        return <span key={b.label} className="chip-btn pj-soon" aria-disabled="true">{b.label} <em>Coming soon</em></span>;
+      };
 
   return (
     <div className={'page-proj in-' + hub.id + (className ? ' ' + className : '')} id={sectionId} ref={rootRef}>
@@ -220,7 +302,7 @@ export default function ProjectView({ n, title, H, titleId, titleRef, sectionId,
         <div className="pj-cta">
           {/* the way in, in Scott's words, when the page has one (First Fire, Dirt Rich) */}
           {p.wayIn && <p className="pj-way"><Ph text={p.wayIn} /></p>}
-          {visit
+          {p.buttons ? <div className="pj-buttons">{p.buttons.map(button)}</div> : visit
             ? <a className="chip-btn solid" href={live.url} target="_blank" rel="noopener noreferrer">Visit Wessonart.com ↗</a>
             : <button type="button" className="chip-btn solid" onClick={function(){ onAction({ go:'studio' }); }}>Need something like this? Let’s talk.</button>}
           {others.length > 0 && (
@@ -241,8 +323,9 @@ export default function ProjectView({ n, title, H, titleId, titleRef, sectionId,
         )}
         {turns && <div className="pj-turn-wide">{turns}</div>}
       </div>
-      <div className="pj-pics">
-        {pics.map(function(pc, i){
+      <div className={'pj-pics' + (p.column ? ' pj-column' : '')}>
+        {p.column && p.column.map(function(c, k){ return <Block key={k} c={c} n={n} pics={pics} onOpenPic={onOpenPic} />; })}
+        {!p.column && pics.map(function(pc, i){
           var cap = pc.caption && pc.caption !== n.label ? pc.caption : null;
           return (
             <figure className="pj-pic" key={pc.src}>
@@ -255,8 +338,8 @@ export default function ProjectView({ n, title, H, titleId, titleRef, sectionId,
             </figure>
           );
         })}
-        {slots.map(function(t){ return <div className="pj-pic pj-slot" key={t}><span className="ph">{t}</span></div>; })}
-        {!pics.length && !slots.length && <div className="pj-pic pj-slot"><span className="ph">[Images: the project's pictures]</span></div>}
+        {!p.column && slots.map(function(t){ return <div className="pj-pic pj-slot" key={t}><span className="ph">{t}</span></div>; })}
+        {!p.column && !pics.length && !slots.length && <div className="pj-pic pj-slot"><span className="ph">[Images: the project's pictures]</span></div>}
       </div>
       {turns && <div className="pj-turn-narrow">{turns}</div>}
     </div>

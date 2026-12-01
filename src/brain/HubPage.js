@@ -36,6 +36,8 @@ function Ph({ text }){
 
 /* the line under a card's title */
 function lineOf(n){
+  if (n.card && n.card.line) return n.card.line;
+  if (n.extra) return n.line || '[Quick description]';
   if (n.kids && n.kids.length) return n.says || n.blurb || '[Quick description]';
   var p = n.page || {};
   return p.lede || (p.study && p.study.sub) || '[Quick description]';
@@ -48,9 +50,11 @@ export function cardsOf(level){
   var big = [], small = [];
   (level.kids || []).forEach(function(k){
     if (k.more){ (k.kids || []).forEach(function(x){ small.push(through(x)); }); return; }
-    big.push(k.kids && k.kids.length === 1 ? through(k) : k);
+    big.push(only(k) ? through(k) : k);
   });
   big.forEach(function(k){ (k.subs || []).forEach(function(x){ small.push(x); }); });
+  /* cards for things off the site (Teach's Digital guides) */
+  (level.extras || []).forEach(function(x){ small.push(Object.assign({ extra:true, hub:level.hub || level }, x)); });
   return { big:big, small:small };
 }
 
@@ -62,25 +66,41 @@ var SHAPES = [
   '44% 56% 50% 50% / 60% 40% 56% 44%'
 ];
 
+var ready = function(url){ return !!url && !/\[/.test(url); };
+
 function Card({ n, i, small, onOpen }){
   var icon = n.icon || (n.page && n.page.icon);
+  /* a picture instead of the icon: a node's card picture, or an extra's own (UofM Flint, the Digital guides) */
+  var pic = (n.card && n.card.image) || (n.extra && n.image) || null;
   var tag = n.role || n.sub;
   var line = lineOf(n);
   var level = !!(n.kids && n.kids.length);
+  /* an extra opens its link in a new tab; until the link is in it says "Coming soon" and is not a button at all */
+  var soon = n.extra && !ready(n.url);
+  var inside = (
+    <>
+      <span className={'hc-icon' + (pic ? ' pic' : '')} aria-hidden="true">
+        {pic
+          ? (bracketed(pic) ? <span className="hc-ph"><span className="ph">{pic}</span></span> : <img src={pic} alt="" />)
+          : /* Scott's drawing when it is in; until then a placeholder icon (icons.js) */
+            (icon && !bracketed(icon) ? <img src={icon} alt="" /> : <PlaceholderIcon id={n.alias || n.id} />)}
+      </span>
+      <span className="hc-words">
+        {tag && <span className="hc-tag">{tag}</span>}
+        <span className="hc-title">{n.label}</span>
+        {(!small || n.extra) && <span className="hc-line"><Ph text={line} /></span>}
+        {soon && <span className="hc-soon">Coming soon</span>}
+      </span>
+      {!soon && <span className="hc-go" aria-hidden="true">{n.extra ? '↗' : level ? '↘' : '→'}</span>}
+    </>
+  );
   return (
-    <li className={'hub-card' + (small ? ' small' : ' big') + ' in-' + (n.hub ? n.hub.id : n.id)} style={{ '--i':i, '--shape':SHAPES[i % SHAPES.length] }}>
-      <button type="button" onClick={function(){ onOpen(n); }} aria-label={n.label + (tag ? ', ' + tag : '') + (level ? ', go deeper' : ', open page')}>
-        <span className="hc-icon" aria-hidden="true">
-          {/* Scott's drawing when it is in; until then a placeholder icon (icons.js) */}
-          {icon && !bracketed(icon) ? <img src={icon} alt="" /> : <PlaceholderIcon id={n.alias || n.id} />}
-        </span>
-        <span className="hc-words">
-          {tag && <span className="hc-tag">{tag}</span>}
-          <span className="hc-title">{n.label}</span>
-          {!small && <span className="hc-line"><Ph text={line} /></span>}
-        </span>
-        <span className="hc-go" aria-hidden="true">{level ? '↘' : '→'}</span>
-      </button>
+    <li className={'hub-card' + (small ? ' small' : ' big') + (soon ? ' soon' : '') + (pic ? ' has-pic' : '') + ' in-' + (n.hub ? n.hub.id : n.id)} style={{ '--i':i, '--shape':SHAPES[i % SHAPES.length] }}>
+      {soon
+        ? <div className="hc-box">{inside}</div>
+        : n.extra
+          ? <a className="hc-box" href={n.url} target="_blank" rel="noopener noreferrer" aria-label={n.label + ', opens in a new tab'}>{inside}</a>
+          : <button type="button" className="hc-box" onClick={function(){ onOpen(n); }} aria-label={n.label + (tag ? ', ' + tag : '') + (level ? ', go deeper' : ', open page')}>{inside}</button>}
     </li>
   );
 }
@@ -113,7 +133,7 @@ export default function HubPage({ node, active, reduce, onOpen }){
         {/* the level's blurb (site-content.md). Without a narrator line of its own the bubble above already says the
             blurb, so it shows here only when the bubble says something else (Work) */}
         {node.blurb && node.says && !bracketed(node.blurb) && node.blurb !== node.says && <p className="hp-blurb">{node.blurb}</p>}
-        <ul className="hp-big">
+        <ul className={'hp-big' + (c.big.length === 1 ? ' one' : '')}>
           {c.big.map(function(n, i){ return <Card key={n.id} n={n} i={i} onOpen={onOpen} />; })}
         </ul>
         {c.small.length > 0 && (

@@ -14,6 +14,8 @@
      muted      secondary text
      hubs       the three gravity points (work, teach, build), each { fill, text }
                 fill is the blob, text is the label that sits on it
+     panels     the two text panels on the UofM Flint page (Teach brief, Dec 1): teal behind the big number,
+                salmon behind the quote, with dark type on both in either mode
      spark      the fill of the stickers on the opening screen
                 (the lightning bolt, the sound marks by the ear)
 
@@ -51,6 +53,7 @@ export const PALETTES = {
     muted: '#525A57',
     /* the blacks: the ink itself, a deeper one, and a slate */
     spark: '#3F4A4A',
+    panels: { teal: '#4FBBBC', salmon: '#F49885', text: '#222A2A' },
     hubs: {
       work:  { fill: '#222A2A', text: '#E2DAC2' },
       teach: { fill: '#111616', text: '#E2DAC2' },
@@ -78,6 +81,7 @@ export const PALETTES = {
     muted: '#B8B19C',
     /* the blacks: two lifted from the ground so they show on it, and one deeper than it */
     spark: '#5A6767',
+    panels: { teal: '#4FBBBC', salmon: '#F49885', text: '#222A2A' },
     hubs: {
       work:  { fill: '#3A4545', text: '#E2DAC2' },
       teach: { fill: '#121717', text: '#E2DAC2' },
@@ -105,6 +109,7 @@ export function paletteVars(p){
     '--ink': p.ink,
     '--muted': p.muted,
     '--spark': p.spark,
+    '--panel-teal': p.panels.teal, '--panel-salmon': p.panels.salmon, '--panel-text': p.panels.text,
     '--work': p.hubs.work.fill, '--work-text': p.hubs.work.text,
     '--teach': p.hubs.teach.fill, '--teach-text': p.hubs.teach.text,
     '--build': p.hubs.build.fill, '--build-text': p.hubs.build.text

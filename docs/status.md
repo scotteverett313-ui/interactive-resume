@@ -1,6 +1,6 @@
 # Inside Scott's Brain: status
 
-As of Dec 1, 2026: spot colors off (blacks), placeholder icons, static behind the hub pages. Before that, Nov 30: the new direction. Parts 1, 2 and 3 done (Home's pictures are stand-ins); Part 4 done (hub pages show [Icon] placeholders until Scott's drawings arrive). Paste this into a new chat session to pick up where we left off.
+As of Dec 1, 2026: the Teach pages (splash, hub page, UofM Flint); before that, spot colors off (blacks), placeholder icons, static behind the hub pages. Before that, Nov 30: the new direction. Parts 1, 2 and 3 done (Home's pictures are stand-ins); Part 4 done (hub pages show [Icon] placeholders until Scott's drawings arrive). Paste this into a new chat session to pick up where we left off.
 
 ## The project
 
@@ -36,6 +36,22 @@ The site went from about 45 pages and three ways to browse to a small site where
 | 4 | Fewer doors: menu, front door, stickers, Just the work, featured | `4cf3b069` |
 | 5 | Redirects for all 56 moved or parked addresses | `77cc5a43` |
 | 6 | Checks at three sizes (and a pager fix for 320px phones), docs brought up to date | (this commit) |
+
+## Teach (Dec 1)
+
+Scott's Teach brief: a splash for Teach, a Teach hub page, and the UofM Flint page in the two-column layout. Placeholder pictures until Scott's files arrive.
+
+- **Where it lives:** `TEACH` in content.js (the splash, the Digital guides, the seven courses, the number panel, the quote); the `teach` and `umf` nodes use it. New: `HubSplash.js`; the hub page, project page and palette grew a little (below).
+- **Splash** (`HubSplash.js`): arriving in Teach, "Teach" and its blurb fill the screen for 1.5s, then slide away up. A press or any key sends it sooner. Once per visit: into UofM Flint and back out does not show it again; Home and back does. Not over the site's own splash or the intro. Reduced motion: none. Any gravity point gets one by adding `splash:{ title, line }`.
+- **Teach hub page:** one big card, UofM Flint (its picture and "I teach the way I learned, by making."), and one small, Digital guides (its picture, "[What they are, in a few words]"). A level's `extras` are cards for things off the site; a level with extras is a hub page even with one page in it (`only()` in content.js), so Teach no longer passes straight through to UofM Flint. Until `TEACH.guides.url` is a real link the guides card says "Coming soon" and is not a link or button at all. A node's `card` { image, line } puts a picture in its card instead of the icon.
+- **Background:** the brief says "on the fabric background"; the Teach hub page has the still static, like Work's and Build's, since Scott's Dec 1 call put the static on that level. [Scott: say if Teach should keep the neural fabric instead]
+- **UofM Flint page:** `page.details`, `page.accordion` (Overview open on arrival; The courses, the seven names and lines; How I teach; What students made), `page.buttons` ("Get the digital guides", Coming soon until the link is in; "Book a workshop or talk", Work with me), `page.column` (the right column in the brief's order: whiteboard square, the 7 panel on teal, courses 1 to 4, critique 16:9, courses 5 to 7 and the Digital guides card, the quote on salmon, sketching square, guides cover 4:5). The arrow by the title is the Digital guides link, hidden until it is in. Course cards are two across on every screen.
+- **Colors:** the brief asks for teal and salmon panels. Those are the old spot colors, which Scott took off on Dec 1, so they are their own pair in palettes.js (`panels`), used only here, dark type on both in either mode. [Scott: keep teal and salmon here, or make them blacks like the rest]
+- **Prev / Next:** Teach has one project, so UofM Flint's Prev / Next step through every project in Just the work's order (a gravity point with one project does this now).
+- **Pictures** still to come (each shows stripes and its file name until it is in; put the file in public/proof/teach/, set its path in `TEACH` or the `umf` node, run `node scripts/picsizes.js`): teach-whiteboard.jpg, teach-critique.jpg, teach-sketching.jpg, teach-guides-cover.jpg, and the seven clay objects course-design-thinking.png, course-info-experience.png, course-app-design.png, course-storytelling.png, course-digital-media.png, course-interaction.png, course-web-design.png.
+- **Still in [brackets]:** Role [title], Timeline [years], the How I teach lines, What students made, the Digital guides line and link. The quote and credit (`TEACH.quote`) are Scott's own line until a student quote replaces it.
+- **Kept, not used:** UofM Flint's older fields (story, list, the study's longer course lines, links) stay in content.js; the brief's fields win over them.
+- Checks: `teach.js` (desktop light and dark, tablet, phone light and dark, 320px, reduced motion: the splash and its timing, the hub cards, Coming soon not clickable, every left-column part, the column order and picture shapes, two across, Prev / Next, keyboard on the cards and the accordion, Book a workshop, Escape back up with no splash, no sideways scroll).
 
 ## Blacks, icons and static (Dec 1)
 
@@ -101,7 +117,7 @@ Scott's brief, in four parts. **Stop after each part, show Scott on phone and de
   - Civilla (Design Researcher). Go deeper: Secretary of State, Project Cohere, MDHHS.
   - SE|Design (Community Partnerships): Miss G, Martez Hurd, Robear Detroit, Micro Money Management. More: KRW Branding.
   - Wesson Art (button to Wessonart.com).
-- **Teach:** UofM Flint (seven courses, a line each; Digital guides button [link TBD]).
+- **Teach:** UofM Flint (seven courses, a line each; Digital guides button [link TBD]). Since Dec 1 a hub page with a splash; see "Teach (Dec 1)".
 - **Build:** First Fire, Dirt Rich. Go deeper: VaultMark, Community Websites [Scott: what goes in it].
 - **Connections** (small holes on Home): Garden (gallery), Podcasts (list with cover images), Can't Stop Thinking About (blog style), Gallery.
 - **Menu:** Work (Just the work), About, Gallery, Contact.
@@ -203,7 +219,7 @@ Scott's brief:
 **Hub pages (done, icons to come).** Inside Work, Teach and Build (and a level inside one, like SE|Design), a page of big blob cards (`HubPage.js`, "a hub page" in brain.css) instead of the map:
 - One big blob card per thing inside, in the gravity point's color, with a drawn edge and a hard shadow: the icon, the tag (Design Researcher, Community Partnerships), the title, and a quick description (a page's lede, or a level's narrator line or blurb). A page card opens its project page; a level card opens that level's hub page.
 - Smaller cards below under "Go deeper": the pages in a `more` level (Build's Go deeper: VaultMark) and the pages under a page (Civilla's: Secretary of State, Project Cohere).
-- Work: Civilla, SE|Design, Wesson Art; Go deeper: Secretary of State, Project Cohere. SE|Design: Robear Detroit, Micro Money Management. Build: First Fire, Dirt Rich; Go deeper: VaultMark. Teach has one page, so it still opens UofM Flint directly.
+- Work: Civilla, SE|Design, Wesson Art; Go deeper: Secretary of State, Project Cohere. SE|Design: Robear Detroit, Micro Money Management. Build: First Fire, Dirt Rich; Go deeper: VaultMark. Teach (Dec 1): UofM Flint; small: Digital guides (Coming soon).
 - The bar of crumbs and the narrator line stay at the top; the cards scroll below it (a soft fade at the top edge), never under it.
 - Icons: a node's `icon` (a path in public/). Until Scott's drawings arrive each shows [Icon: name] in a dashed circle.
 - `HUB_PAGES = false` in content.js brings the map's levels back; they are parked behind the hub pages, not deleted. A Work trial switched on (A1, A2, A3) still shows instead of the hub page.
@@ -308,7 +324,7 @@ Next/Previous step through Build's pages. If that ever feels confusing, drop one
 | Gravity point | Blobs |
 |---|---|
 | Work | Civilla (featured; Secretary of State, Project Cohere under it), SE\|Design (Robear Detroit, Micro Money Management; its More is hidden, nothing ready), Wesson Art. |
-| Teach | One page, UofM Flint, with the seven courses a line each. Pressing Teach opens it. |
+| Teach | A hub page (Dec 1): UofM Flint, and the Digital guides card (Coming soon). |
 | Build | First Fire (featured), Dirt Rich, Go deeper (VaultMark; Community Websites waits). Build's Miss G door is parked. |
 
 - **Pictures:** every project is a picture blob. More is the small blob.

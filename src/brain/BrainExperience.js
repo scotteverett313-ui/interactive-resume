@@ -24,6 +24,7 @@ import ThemeToggle, { readThemeChoice, saveThemeChoice } from './ThemeToggle';
 import { STATUS } from './studio';
 import Fabric, { FABRIC } from './Fabric';
 import Static from './Static';
+import HubSplash from './HubSplash';
 import Home from './Home';
 import HubPage from './HubPage';
 import './brain.css';
@@ -313,6 +314,8 @@ export default function BrainExperience(){
               strength={FABRIC.strength[palette.scheme] || FABRIC.strength.dark} onOpen={openFromHome} />
             <HubPage node={hubOn ? stack[stack.length - 1] : null} active={hubOn && !page.node && !sheet} reduce={reduce} onOpen={goToNode} />
           </BrainMap>
+          {/* a gravity point's opening title (Teach) */}
+          <HubSplash hub={hubOn ? stack[1] : null} active={hubOn && !page.node && !sheet} blocked={splash || !done} reduce={reduce} />
           {listOn && <HubList node={stack[1]} reduce={reduce} onOpen={function(n){ openPage(n); }} onBack={function(){ goTo(1); }}
             from={window.innerWidth < window.innerHeight * .8 ? [.32, .3] : [.27, .37]} />}
           {deckOn && <HubDeck node={stack[1]} reduce={reduce} onOpen={function(n){ openPage(n); }} />}

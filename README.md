@@ -119,7 +119,8 @@ under "The map".
   Hurd, Robear Detroit, Micro Money Management, and More: KRW, iRule), and
   Wesson Art.
 - **Teach:** one page, UofM Flint, with the seven courses a line each and a
-  Digital guides button. Teach has one page inside, so pressing Teach opens it.
+  Digital guides button. Since Dec 1 Teach is a hub page (UofM Flint, and the Digital
+  guides card), with a splash; the page's words, courses and right column are `TEACH` in `content.js`.
 - **Build:** First Fire, Dirt Rich, VaultMark, and Miss G (no More).
 - **About** (`/about`, `ABOUT` in `content.js`) and **Can't Stop Thinking
   About** (`/orbit`, `CURIO_ROOT`) are single pages outside the three
@@ -481,7 +482,7 @@ Before the head opens, the intro has a second beat. Scrolling past the
 opening screen pushes the camera in on the head until it sits cropped off the
 bottom right corner, and the speech bubble grows into a bigger one asking
 "What are you looking for?" with a button for each gravity point. Pressing
-one goes straight to it (Teach has one page, so TEACH opens UofM Flint).
+one goes straight to it (TEACH opens the Teach hub page).
 Scrolling on pulls the camera back out and the head opens as before; scrolling
 back plays it all in reverse.
 

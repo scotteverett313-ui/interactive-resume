@@ -1,6 +1,6 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
-import { HOME, ROOT, BYID, CURIO_ROOT, OUTSIDE } from './content';
+import { HOME, ROOT, BYID, CURIO_ROOT, OUTSIDE, only } from './content';
 import { blobPath, rng, clamp } from './blob';
 import { PICTURES, thumbOf } from './gallery';
 import { useFabricURL } from './Fabric';
@@ -368,7 +368,7 @@ export default function Home({ active, reduce, arrivalRef, strength, onOpen }){
             return (
               <button type="button" key={it.key} className={'home-hole' + (it.big ? ' big' : ' small')} tabIndex={active ? 0 : -1}
                 style={{ left:o.x - Math.max(o.R, 90), top:o.y - o.R, width:Math.max(o.R, 90) * 2, '--hole':o.R * 2 + 'px' }}
-                aria-label={it.name + (it.big ? (it.node && it.node.kids && it.node.kids.length === 1 ? ', open page' : ', go deeper') : ', open')}
+                aria-label={it.name + (it.big ? (it.node && only(it.node) ? ', open page' : ', go deeper') : ', open')}
                 onClick={function(e){ press(i, e); }}>
                 <span className="home-ring" aria-hidden="true">{still && <span className="ph">{it.image}</span>}</span>
                 <span className="home-name">{it.name}</span>

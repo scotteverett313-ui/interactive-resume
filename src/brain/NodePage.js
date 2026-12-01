@@ -1,6 +1,6 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
-import { CURIO_ROOT, BYID, PH_LEDE, PH_STORY, hubName } from './content';
+import { CURIO_ROOT, BYID, PH_LEDE, PH_STORY, hubName, WORK_SCROLL } from './content';
 import PictureViewer from './PictureViewer';
 import ProjectView, { picsOf, hubOrder } from './ProjectView';
 import { thumbOf, fullOnError } from './gallery';
@@ -121,7 +121,10 @@ export default function NodePage({ node, instant, seq, anchor, stack, reduce, on
     var home = shown.parent && shown.parent.subs && shown.parent.subs.indexOf(shown) >= 0 ? shown.parent.subs : shown.parent && shown.parent.kids;
     /* a project page (one under a gravity point) steps through its whole gravity point, in the map's order */
     var isProject = !shown.curio && !shown.outside && !(shown.page && shown.page.doc) && shown.hub;
-    var near = (isProject ? hubOrder(shown.hub) : (home || [])
+    /* a gravity point with one project (Teach) steps through every project, in Just the work's order, instead */
+    var mates = isProject ? hubOrder(shown.hub) : null;
+    if (mates && mates.length < 2) mates = WORK_SCROLL;
+    var near = (isProject ? mates : (home || [])
       .filter(function(k){ return !(k.kids && k.kids.length) && !k.go; }))
       .map(function(k){ return { node:k, name:k.label }; });
     /* the list it was opened from wins when it has somewhere to go. A soft list (a level's single previews

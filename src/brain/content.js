@@ -309,8 +309,9 @@ export const INDEX = {
    [Scott: these pictures are stand-ins from the site until your featured images arrive] */
 /* HUB_PAGES (Nov 30, Part 4): inside Work, Teach and Build, a page of big blob cards (HubPage.js) instead of the
    map. false brings the map's levels back (they are parked behind it, not deleted). A trial switched on for Work
-   (A1, A2, A3) still shows instead, but only when the address asks for it (?try=a2); see tries.js. A card's icon is the node's `icon`, a path in public/ ([Icon: name] until
-   Scott's drawings arrive) */
+   (A1, A2, A3) still shows instead, but only when the address asks for it (?try=a2); see tries.js. A card's icon is the node's `icon`, a path in public/ (a placeholder
+   line icon from icons.js until Scott's drawings arrive); a node's `card` { image, line } gives it a picture and its
+   own line instead (UofM Flint) */
 export const HUB_PAGES = true;
 
 export const HOME = {
@@ -325,6 +326,31 @@ export const HOME = {
     { to:'curio', image:'coffee', line:'Notes on what’s on my mind.' },
     { to:'gallery', image:'gallery', line:'Every picture on the site, in one place.' }
   ]
+};
+
+/* TEACH (Dec 1): Scott's Teach brief. Everything the Teach hub and the UofM Flint page show that is not a page of its own.
+   splash   the hub's opening title: shows about 1.5s when you arrive in Teach, then slides away
+   guides   the Digital guides: a small card on the hub, the 8th course slot, a button and the arrow by the title.
+            Until `url` is a real link it shows as "Coming soon" and does nothing
+   courses  the seven courses: the clay object's picture, the name, one line
+   number   the big-number panel on the UofM Flint page
+   quote    the quote panel. [Scott: swap in a student quote and its credit here]
+   Pictures in [brackets] are still to come: each becomes a path in public/ when Scott's file is in
+   (e.g. '/proof/teach/teach-whiteboard.webp'; run node scripts/picsizes.js after adding it). */
+export const TEACH = {
+  splash:{ title:'Teach', line:'Seven courses at UofM Flint, workshops, and guides you can use on your own.' },
+  guides:{ id:'guides', label:'Digital guides', line:'[What they are, in a few words]', image:'[Image: teach-guides-cover.jpg]', url:'[link TBD]' },
+  courses:[
+    { name:'Design Thinking', image:'[Image: course-design-thinking.png]', line:'How to understand a problem before you solve it.' },
+    { name:'Info + Experience Design', image:'[Image: course-info-experience.png]', line:'Organizing information so people can find their way.' },
+    { name:'App Design', image:'[Image: course-app-design.png]', line:'Designing mobile apps from first sketch to clickable prototype.' },
+    { name:'Storytelling', image:'[Image: course-storytelling.png]', line:'Using words, pictures, and sequence to make people care.' },
+    { name:'Digital Media', image:'[Image: course-digital-media.png]', line:'Making images, motion, and media with digital tools.' },
+    { name:'Interaction Design I + II', image:'[Image: course-interaction.png]', line:'How screens respond to people, and how to test it.' },
+    { name:'Web Design', image:'[Image: course-web-design.png]', line:'Planning, designing, and building websites that work.' }
+  ],
+  number:{ big:'7', line:'courses designed and taught', color:'teal' },
+  quote:{ text:'I teach the way I learned, by making.', credit:'Scott Everett', color:'salmon' }
 };
 
 /* Shown on a page when that field is still blank. */
@@ -643,8 +669,34 @@ export const ROOT = { id:'root', label:'Brain', kids:[
               image:'/proof/saci/1.webp',
               more:[{ src:'/proof/saci/2.webp', caption:'Carved marble, Italy' },{ src:'/proof/saci/3.webp', caption:'SACI, Studio Art Center International Florence' }],
               links:[{ to:'ccs', why:'Part of my time at CCS.' }] }} ]} ]},
-  { id:'teach', label:'Teach', blurb:'Seven courses at UofM Flint, workshops, and guides you can use on your own.', kids:[
-  { id:'umf', label:'UofM Flint', page:{
+  /* extras: cards on the hub page for things that live off the site (the Digital guides). A level with extras is a
+     hub page even when it holds one page (see only() below) */
+  { id:'teach', label:'Teach', blurb:'Seven courses at UofM Flint, workshops, and guides you can use on your own.',
+    splash:TEACH.splash, extras:[TEACH.guides], kids:[
+  { id:'umf', label:'UofM Flint',
+    /* its card on the Teach hub page */
+    card:{ image:'[Image: teach-whiteboard.jpg]', line:'I teach the way I learned, by making.' },
+    page:{
+        /* Scott's Teach brief (Dec 1): these win over the older fields below, which stay as they were */
+        details:{ client:'University of Michigan-Flint', role:'[title]', timeline:'[years]', location:'Flint, MI' },
+        accordion:[
+          { title:'Overview', body:['I started teaching at the University of Michigan-Flint, where I designed and taught seven courses and managed and facilitated workshops.'] },
+          { title:'The courses', body:[{ list:TEACH.courses.map(function(c){ return [c.name, c.line]; }) }] },
+          { title:'How I teach', body:['I teach the way I learned, by making. [Two or three lines on how a class runs]'] },
+          { title:'What students made', body:['[One or two lines on the work students finish with]'] }
+        ],
+        buttons:[{ label:'Get the digital guides', url:TEACH.guides.url }, { label:'Book a workshop or talk', go:'studio' }],
+        /* the right column, top to bottom: pictures, panels built from text, and course cards */
+        column:[
+          { image:'[Image: teach-whiteboard.jpg]', ratio:'1 / 1' },
+          { number:TEACH.number },
+          { cards:TEACH.courses.slice(0, 4) },
+          { image:'[Image: teach-critique.jpg]', ratio:'16 / 9' },
+          { cards:TEACH.courses.slice(4), guides:true },
+          { quote:TEACH.quote },
+          { image:'[Image: teach-sketching.jpg]', ratio:'1 / 1' },
+          { image:'[Image: teach-guides-cover.jpg]', ratio:'4 / 5' }
+        ],
         lede:'I teach the way I learned, by making.',
         story:'I started teaching at the University of Michigan-Flint, where I designed and taught seven courses and managed and facilitated workshops.',
         list:['Designed and taught seven courses','Managed and facilitated workshops'],
@@ -662,7 +714,8 @@ export const ROOT = { id:'root', label:'Brain', kids:[
                     'Web Design' ] }] }
           ] },
         tags:['Teaching','Curriculum Design','Workshops'],
-      action:{ label:'Digital guides: [what they are, in a few words].', url:'[Link]' },
+      /* the arrow by the title: the Digital guides, hidden until the link is in */
+      action:{ label:'Digital guides', url:TEACH.guides.url },
         proof:'[Syllabi, student work, workshop photos]',
         links:[{ to:'curric', why:'The seven courses I designed and taught.' },{ to:'civilla', why:'I teach the design thinking I practiced in the field.' }] }},
   { id:'curric', label:'Curriculum', parked:true, blurb:'[Short blurb]', kids:[
@@ -1207,7 +1260,9 @@ CURIO_ROOT.kids = CURIO_ROOT.kids.filter(function(k){ if (k.parked) PARKED_BYID[
 CURIO_ROOT.kids.forEach(function(k){ k.parent = CURIO_ROOT; k.curio = true; CURIO_BY_ID[k.id] = k; });
 
 /* A level with exactly one thing inside is passed straight through. This is that one thing, or null. */
-export function only(n){ return n && n.kids && n.kids.length === 1 ? n.kids[0] : null; }
+/* a level holding one thing passes straight through to it, unless it also has cards of its own (extras, like Teach's
+   Digital guides), which makes it a hub page */
+export function only(n){ return n && n.kids && n.kids.length === 1 && !(n.extras && n.extras.length) ? n.kids[0] : null; }
 
 /* The deepest the map goes: how many levels a stack can hold, counting the brain itself. The depth dots use it. */
 export const MAX_DEPTH = (function deepest(n){
