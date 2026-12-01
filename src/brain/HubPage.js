@@ -1,5 +1,6 @@
 import React, { useEffect, useLayoutEffect, useRef } from 'react';
 import { only } from './content';
+import PlaceholderIcon from './icons';
 
 /* A hub page (Nov 30, Part 4): what Work, Teach and Build (and a level inside one, like SE|Design) look like
    instead of the map. One big blob card per thing inside: Scott's drawn icon, the title, a quick description.
@@ -13,7 +14,7 @@ import { only } from './content';
      onOpen(n)  a card was pressed
 
    Where the words come from:
-     icon         the node's `icon` (a path in public/); [Icon: name] until Scott's drawing arrives
+     icon         the node's `icon` (a path in public/); a placeholder icon from icons.js until Scott's drawing arrives
      title        the node's label
      the line     a page: its lede (or its study's line); a level: what it says, else its blurb
      the tag      the node's `role` or `sub` (Design Researcher, Community Partnerships)
@@ -70,7 +71,8 @@ function Card({ n, i, small, onOpen }){
     <li className={'hub-card' + (small ? ' small' : ' big') + ' in-' + (n.hub ? n.hub.id : n.id)} style={{ '--i':i, '--shape':SHAPES[i % SHAPES.length] }}>
       <button type="button" onClick={function(){ onOpen(n); }} aria-label={n.label + (tag ? ', ' + tag : '') + (level ? ', go deeper' : ', open page')}>
         <span className="hc-icon" aria-hidden="true">
-          {icon && !bracketed(icon) ? <img src={icon} alt="" /> : <span className="ph">{icon || '[Icon: ' + n.label + ']'}</span>}
+          {/* Scott's drawing when it is in; until then a placeholder icon (icons.js) */}
+          {icon && !bracketed(icon) ? <img src={icon} alt="" /> : <PlaceholderIcon id={n.alias || n.id} />}
         </span>
         <span className="hc-words">
           {tag && <span className="hc-tag">{tag}</span>}

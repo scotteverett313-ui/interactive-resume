@@ -14,7 +14,7 @@
      muted      secondary text
      hubs       the three gravity points (work, teach, build), each { fill, text }
                 fill is the blob, text is the label that sits on it
-     spark      the bright fill of the stickers on the opening screen
+     spark      the fill of the stickers on the opening screen
                 (the lightning bolt, the sound marks by the ear)
 
    On the map, a node that only opens a page takes its hub's fill.
@@ -27,8 +27,17 @@
    scheme tells the browser whether the palette is light or dark,
    so native bits such as scrollbars match.
 
+   SPOT COLORS (Dec 1): Scott took the spot colors off. The hubs
+   and the spark are now variations of the black: in light mode
+   three blacks on the cream; in dark mode a black deeper than the
+   ground and two lifted from it, so each still shows. The spot
+   colors are parked under `spot` in each palette, not deleted:
+   SPOT_COLORS = true brings them back.
+
    TO CHANGE A COLOR edit the value here.
    ============================================================ */
+
+export const SPOT_COLORS = false;
 
 export const PALETTES = {
   /* Light mode. Complementary: Aqua against Rust, its near-opposite on the color wheel */
@@ -40,11 +49,21 @@ export const PALETTES = {
     paper: '#E2DAC2',
     ink: '#222A2A',
     muted: '#525A57',
-    spark: '#F39120',
+    /* the blacks: the ink itself, a deeper one, and a slate */
+    spark: '#3F4A4A',
     hubs: {
-      work:  { fill: '#4FBBBC', text: '#222A2A' },
-      teach: { fill: '#EC4624', text: '#222A2A' },
-      build: { fill: '#F49885', text: '#222A2A' }
+      work:  { fill: '#222A2A', text: '#E2DAC2' },
+      teach: { fill: '#111616', text: '#E2DAC2' },
+      build: { fill: '#3F4A4A', text: '#E2DAC2' }
+    },
+    /* parked: the spot colors */
+    spot: {
+      spark: '#F39120',
+      hubs: {
+        work:  { fill: '#4FBBBC', text: '#222A2A' },
+        teach: { fill: '#EC4624', text: '#222A2A' },
+        build: { fill: '#F49885', text: '#222A2A' }
+      }
     }
   },
 
@@ -57,17 +76,28 @@ export const PALETTES = {
     paper: '#222A2A',
     ink: '#E2DAC2',
     muted: '#B8B19C',
-    spark: '#F39120',
+    /* the blacks: two lifted from the ground so they show on it, and one deeper than it */
+    spark: '#5A6767',
     hubs: {
-      work:  { fill: '#4FBBBC', text: '#222A2A' },
-      teach: { fill: '#F39120', text: '#222A2A' },
-      build: { fill: '#6764C4', text: '#FFFFFF' }
+      work:  { fill: '#3A4545', text: '#E2DAC2' },
+      teach: { fill: '#121717', text: '#E2DAC2' },
+      build: { fill: '#4C5858', text: '#E2DAC2' }
+    },
+    /* parked: the spot colors */
+    spot: {
+      spark: '#F39120',
+      hubs: {
+        work:  { fill: '#4FBBBC', text: '#222A2A' },
+        teach: { fill: '#F39120', text: '#222A2A' },
+        build: { fill: '#6764C4', text: '#FFFFFF' }
+      }
     }
   }
 };
 
 /* The palette as CSS custom properties, ready to spread onto the brain root's style. */
 export function paletteVars(p){
+  if (SPOT_COLORS && p.spot) p = Object.assign({}, p, p.spot);
   return {
     '--ground': p.ground,
     '--map-ground': p.mapGround,

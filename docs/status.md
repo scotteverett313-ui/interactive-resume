@@ -1,6 +1,6 @@
 # Inside Scott's Brain: status
 
-As of Nov 30, 2026: the new direction. Parts 1, 2 and 3 done (Home's pictures are stand-ins); Part 4 done (hub pages show [Icon] placeholders until Scott's drawings arrive). Paste this into a new chat session to pick up where we left off.
+As of Dec 1, 2026: spot colors off (blacks), placeholder icons, static behind the hub pages. Before that, Nov 30: the new direction. Parts 1, 2 and 3 done (Home's pictures are stand-ins); Part 4 done (hub pages show [Icon] placeholders until Scott's drawings arrive). Paste this into a new chat session to pick up where we left off.
 
 ## The project
 
@@ -36,6 +36,15 @@ The site went from about 45 pages and three ways to browse to a small site where
 | 4 | Fewer doors: menu, front door, stickers, Just the work, featured | `4cf3b069` |
 | 5 | Redirects for all 56 moved or parked addresses | `77cc5a43` |
 | 6 | Checks at three sizes (and a pager fix for 320px phones), docs brought up to date | (this commit) |
+
+## Blacks, icons and static (Dec 1)
+
+Scott, Dec 1: "Remove the spot colors and use variations of the black. Make some placeholder icons where needed, and on the background of the 4th level a dark static instead of the neurons, so it blends better into the next level, which is more static."
+
+- **Spot colors off.** The hub colors and the sticker color are now blacks (`palettes.js`). Light mode: Work the ink, Teach a deeper black, Build a slate, all with cream type. Dark mode: Work and Build lifted from the ground, Teach deeper than it, so each still shows. The spot colors are parked under `spot` in each palette; `SPOT_COLORS = true` brings them back. The "Open for work" dot is ink. Small swatch dots carry a thin ink ring, so a black swatch still shows on the dark ground. Go deeper cards are a light wash of their black.
+- **Placeholder icons** (`icons.js`): a simple line icon on every hub card (magnifier for Civilla, building for Secretary of State, people for Cohere and SE|Design, brush for Wesson Art, bear for Robear, coins for Micro Money Management, flame for First Fire, sprout for Dirt Rich, shield for VaultMark, and ones for the waiting pages). A node's own `icon` still wins, so Scott's drawings replace them with one line each. [Scott: your drawn icons]
+- **The static** (`Static.js`): the 4th dot on the depth bar (Intro, Question, Brain, then Work / Teach / Build) is the hub page. There, and on a level inside one (SE|Design), the neural fabric fades out and a still static of ink specks fades in; the fabric's loops pause while it is hidden. Drawn once as a small tile, so it costs nothing while it shows. Its numbers are `STATIC` (strength light .42, dark .3). Home and the front door keep the fabric.
+- Checks: `blacks.js` (desktop and phone, light and dark: the fabric on Home, the static on hub pages, an icon on every card, no errors), plus hubs, home, question, proj, workscroll, words, tree.
 
 ## Scott's words (Nov 30)
 

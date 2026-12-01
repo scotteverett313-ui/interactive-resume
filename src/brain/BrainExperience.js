@@ -23,6 +23,7 @@ import { PALETTES, paletteVars } from './palettes';
 import ThemeToggle, { readThemeChoice, saveThemeChoice } from './ThemeToggle';
 import { STATUS } from './studio';
 import Fabric, { FABRIC } from './Fabric';
+import Static from './Static';
 import Home from './Home';
 import HubPage from './HubPage';
 import './brain.css';
@@ -299,6 +300,8 @@ export default function BrainExperience(){
       <section id="intro" ref={sectionRef} className={done ? 'done' : undefined} aria-label="Intro">
         <div className={'stage' + (done ? ' is-done' : '') + (wantCards && cardsOn ? ' cards-on' : '') + (menuBubble ? ' menu-bubble' : '') + (splash ? ' splashing' : '') + (done && stack.length === 1 && !page.node ? ' at-root' : '') + (listOn ? ' try-list' : '') + (deckOn ? ' try-deck' : '') + (tries.on.a3 && onWork ? ' try-tags' : '') + (FABRIC.constellations ? '' : ' no-net') + (stack.length === 1 ? ' home-on' : '') + (hubOn ? ' hub-on' : '')} id="stage" ref={stageRef}>
           <Fabric ink={palette.ink} scheme={palette.scheme} reduce={reduce} />
+          {/* the hub pages' background: a dark, still static in place of the fabric (Dec 1) */}
+          <Static ink={palette.ink} scheme={palette.scheme} />
           <div className="grain" aria-hidden="true" />
           {splash && <Splash onDone={endSplash} />}
           <Intro ref={introRef} stageRef={stageRef} sectionRef={sectionRef} mapLayerRef={mapLayerRef} dotTagRef={dotTagRef}

@@ -437,7 +437,7 @@ a level's narrator line). Smaller cards under "Go deeper" hold the pages in a
 `more` level and the pages that live under a page (Civilla's).
 
 - A card's icon is the node's `icon` in `content.js`, a path in `public/`.
-  Without one it shows [Icon: name].
+  Without one it shows a placeholder line icon from `src/brain/icons.js`.
 - `HUB_PAGES = false` in `content.js` brings the map's levels back.
 
 ### Home
