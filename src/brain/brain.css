@@ -36,7 +36,7 @@ html.brain-route ::-webkit-scrollbar-thumb,html.brain-route ::-webkit-scrollbar-
 html.brain-route ::selection{background:var(--ink);color:var(--ground)}
 
 /* the intro's scroll length: taller means more scrolling to get through it */
-#intro{position:relative;height:500vh}
+#intro{position:relative;height:320vh}
 #intro.done{height:100vh;height:100dvh}
 .brain .stage{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;background:var(--ground)}
 

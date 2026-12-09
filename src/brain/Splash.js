@@ -44,7 +44,7 @@ export default function Splash({ onDone }){
     var root = rootRef.current, q = function(s){ return root.querySelectorAll(s); };
     var tl = gsap.timeline({ onComplete:function(){ onDoneRef.current(); } });
     tl.fromTo(q('.ch'), { yPercent:115, rotate:6 }, { yPercent:0, rotate:0, duration:.7, ease:'power3.out', stagger:.035, clearProps:'transform' }, .15)
-      .addLabel('leave', 1.7)
+      .addLabel('leave', 1.3) /* Dec 9: holds a little less (was 1.7) */
       .to(root, { yPercent:-100, duration:.75, ease:'power3.inOut' }, 'leave');
     tlRef.current = tl;
     return function(){ tl.kill(); };
