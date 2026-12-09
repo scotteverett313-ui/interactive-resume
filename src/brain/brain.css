@@ -98,6 +98,9 @@ html.brain-route ::selection{background:var(--ink);color:var(--ground)}
 #home .hole-stripe-b{fill:color-mix(in srgb,var(--ink) 16%,var(--ground))}
 #home .hole-shade{fill:#000}
 #home .hole-rim{pointer-events:none}
+/* the picture reveal (Dec 9): the cover lifts on hover, focus or a first tap, and while a pressed hole grows */
+#home .hole-cover{opacity:1;transition:opacity .4s ease}
+#home .hole.lit .hole-cover,#home .hole.chosen .hole-cover{opacity:0}
 /* while a hole grows past its patch of the screen, its strip of fabric steps aside */
 #home.growing .hole-rim{visibility:hidden}
 /* a hole was pressed: everything else fades while it grows */
@@ -105,21 +108,31 @@ html.brain-route ::selection{background:var(--ink);color:var(--ground)}
 #home .home-hole{position:absolute;display:flex;flex-direction:column;align-items:center;background:none;border:0;padding:0;margin:0;
   cursor:pointer;color:var(--ink);-webkit-tap-highlight-color:transparent;transition:opacity .25s ease;touch-action:pan-y}
 #home .home-ring{width:var(--hole);height:var(--hole);border-radius:50%;flex:none;display:grid;place-items:center}
+/* a still-to-come picture's note shows only once the cover is off */
+#home .home-ring .ph{opacity:0;transition:opacity .3s ease}
+#home .home-hole.lit .home-ring .ph{opacity:1}
+#home .home-hole.big .home-ring .ph{align-self:end;margin-bottom:14%}
 #home .home-hole:focus-visible{outline:none}
 #home .home-hole:focus-visible .home-ring{outline:3px solid var(--ink);outline-offset:8px}
 #home .home-ring .ph{font-family:var(--mono);font-size:12px;line-height:1.3;max-width:80%;text-align:center;background:var(--paper);
   border:1.5px solid var(--ink);border-radius:8px;padding:6px 8px;color:var(--ink);text-decoration:none}
 #home .home-name{font-family:var(--display);font-weight:800;letter-spacing:-.02em;line-height:1;margin-top:14px;white-space:nowrap;
   text-shadow:0 0 2px var(--ground),0 0 5px var(--ground),0 0 10px var(--ground)}
-#home .home-hole.big .home-name{font-size:clamp(26px,2.8vw,40px)}
+/* a big hole's name sits inside it: cream on the blob, then on a cream label once the picture shows */
+#home .home-hole.big .home-ring > *{grid-area:1/1}
+#home .home-hole.big .home-name{grid-area:1/1;margin:0;font-size:clamp(22px,calc(var(--hole) * .15),44px);color:var(--name-ink);
+  text-shadow:none;padding:.14em .38em .18em;border:2.5px solid transparent;border-radius:999px;
+  transition:background-color .3s ease,color .3s ease,border-color .3s ease}
+#home .home-hole.big.lit .home-name{background:var(--paper);color:var(--ink);border-color:var(--ink)}
+#home .home-hole.big .home-says{margin-top:12px}
 #home .home-hole.small .home-name{font-size:15px;margin-top:10px;white-space:normal;max-width:16ch;text-align:center;line-height:1.1}
 #home .home-says{font-family:var(--mono);font-size:12px;line-height:1.45;letter-spacing:.02em;width:max-content;max-width:min(32ch,86vw);text-align:center;margin-top:8px;
   text-shadow:0 0 2px var(--ground),0 0 5px var(--ground),0 0 9px var(--ground)}
 #home .home-hole.small .home-says{font-size:11px;max-width:min(22ch,40vw);margin-top:5px;line-height:1.35}
 #home .home-says.ph{color:var(--muted);text-decoration:underline dashed 1.5px;text-underline-offset:4px}
-@media (hover:hover){ #home .home-hole:hover .home-name{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px} }
+@media (hover:hover){ #home .home-hole.small:hover .home-name{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px} }
 @media (prefers-reduced-motion:reduce){
-  #home,#home .hole,#home .home-lines,#home .home-hole,#mapSvg{transition:none}
+  #home,#home .hole,#home .home-lines,#home .home-hole,#mapSvg,#home .hole-cover,#home .home-ring .ph,#home .home-hole.big .home-name{transition:none}
 }
 
 /* a hub page (HubPage.js): inside Work, Teach and Build, big blob cards on the fabric instead of the map. It
