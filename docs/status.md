@@ -37,6 +37,16 @@ The site went from about 45 pages and three ways to browse to a small site where
 | 5 | Redirects for all 56 moved or parked addresses | `77cc5a43` |
 | 6 | Checks at three sizes (and a pager fix for 320px phones), docs brought up to date | (this commit) |
 
+## Smoother flow (Dec 9)
+
+Scott, Dec 9: "the whole flow should be smoother", then "All of it, go" on the three fixes below. Built on the `flow-smoother` branch for review; `brain` and `main` untouched until he says merge.
+
+- **Shorter scroll:** `#intro` is 320vh (was 500vh), so the front door takes about three screens instead of five.
+- **No back and forth:** the camera's pull back out from the Question now runs under the cut on the forehead (`Q_OUT` and a 1.3s ease), so the head opens straight from the close-up instead of after its own pull-out beat.
+- **Faster picks:** the Question comes in sooner and holds less (`Q` 2.6, `Q_IN` .35, `Q_OUT` 2.1; was 3.8, .7, 3). The splash holds 1.3s (was 1.7s).
+- **Plays through sooner:** letting go of the scroll plays the rest through once the lid starts to lift (label `open`), not only once the brain is out (`zoom`). The snap takes 1.2s to 4s to get there (was .8s to 2.2s), so it does not rush.
+- Not checked here: the build and the three sizes (no packages installed in this session); the Vercel preview build is the check.
+
 ## Teach (Dec 1)
 
 Scott's Teach brief: a splash for Teach, a Teach hub page, and the UofM Flint page in the two-column layout. Placeholder pictures until Scott's files arrive.

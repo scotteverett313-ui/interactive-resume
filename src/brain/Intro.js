@@ -68,10 +68,12 @@ var SHIFT = 1.8;
    so it never stalls at the start or rushes at the end */
 /* the Welcome and the Question: how long they take on the timeline before the head opens, when the camera starts
    pushing in, when it starts pulling back, and where it ends up (the head cropped off the bottom right corner) */
-var Q = 3.8, Q_IN = .7, Q_OUT = 3;
+/* Dec 9, smoother flow: the Question comes sooner and holds less (was Q 3.8, in .7, out 3), and the camera's
+   pull back out now runs under the cut instead of being its own beat before it */
+var Q = 2.6, Q_IN = .35, Q_OUT = 2.1;
 var CAM = { scale:1.9, x:24, y:30 };
 /* the stretch of the timeline the depth bar counts as the Question */
-var Q_FROM = Q_IN + .6, Q_UNTIL = Q_OUT + .2;
+var Q_FROM = Q_IN + .45, Q_UNTIL = Q_OUT + .2;
 function zoomEase(p){ return (Math.pow(ZOOM, p) - 1) / (ZOOM - 1); }
 
 var Intro = forwardRef(function Intro({ stageRef, sectionRef, mapLayerRef, dotTagRef, reduce, done, onFinish, onMapArrival, onSticker, onStep }, ref){
@@ -157,6 +159,7 @@ var Intro = forwardRef(function Intro({ stageRef, sectionRef, mapLayerRef, dotTa
       .to(angleTag, { opacity:0, duration:.3 }, 5 + SHIFT)
 
       /* 4. the head drops away while the brain settles in the middle and starts to grow */
+      .addLabel('open', 1)
       .addLabel('zoom', 4.4 + SHIFT)
       .to(figure, { y:560, duration:1.6, ease:'power2.in' }, 'zoom')
       .to($('#backdropG'), { opacity:0, duration:1, ease:'power1.in' }, 'zoom')
@@ -195,10 +198,11 @@ var Intro = forwardRef(function Intro({ stageRef, sectionRef, mapLayerRef, dotTa
       .fromTo(homeTitle, { opacity:1, y:0 }, { opacity:0, y:-14, duration:.5, ease:'power1.in' }, Q_IN)
       .fromTo(stickRef.current, { autoAlpha:1 }, { autoAlpha:0, duration:.45, ease:'power1.in' }, Q_IN)
       .fromTo(camera, { scale:1, xPercent:0, yPercent:0 }, { scale:CAM.scale, xPercent:CAM.x, yPercent:CAM.y, duration:1.2, ease:'power2.inOut' }, Q_IN)
-      .fromTo(question, { autoAlpha:0, scale:.72 }, { autoAlpha:1, scale:1, duration:.55, ease:'back.out(1.6)' }, Q_IN + .6)
-      /* the hold, then back out */
+      .fromTo(question, { autoAlpha:0, scale:.72 }, { autoAlpha:1, scale:1, duration:.55, ease:'back.out(1.6)' }, Q_IN + .45)
+      /* the hold, then the head opens: the camera eases back out while the cut draws, so there is no separate
+         pull-out beat between the Question and the head opening */
       .to(question, { autoAlpha:0, scale:.9, duration:.35, ease:'power1.in' }, Q_OUT)
-      .to(camera, { scale:1, xPercent:0, yPercent:0, duration:.75, ease:'power2.inOut' }, Q_OUT + .05);
+      .to(camera, { scale:1, xPercent:0, yPercent:0, duration:1.3, ease:'power2.inOut' }, Q_OUT + .05);
     tlRef.current = tl;
     return function(){
       if (triggerRef.current){ triggerRef.current.kill(); triggerRef.current = null; }
@@ -225,14 +229,15 @@ var Intro = forwardRef(function Intro({ stageRef, sectionRef, mapLayerRef, dotTa
     tl.progress(0);
     onArriveRef.current(0);
     stepRef.current = 0; if (onStepRef.current) onStepRef.current(0);
-    /* past this point the brain is out of the head, and the rest plays through on its own */
-    var autoFrom = tl.labels.zoom / tl.duration();
+    /* past this point the head has started to open, and the rest plays through on its own
+       (Dec 9: was the zoom, once the brain was out; now from the lid lifting, so there is less to scroll) */
+    var autoFrom = tl.labels.open / tl.duration();
     triggerRef.current = ScrollTrigger.create({
       trigger:sectionRef.current, start:'top top', end:'bottom bottom', scrub:.3, animation:tl,
       /* let go while scrolling forward past autoFrom and the scroll carries on to the end; anywhere else it stays put */
       snap:{
         snapTo:function(p, self){ return self.direction > 0 && self.progress > autoFrom ? 1 : self.progress; },
-        duration:{ min:.8, max:2.2 }, delay:.05, ease:'power1.inOut', inertia:false
+        duration:{ min:1.2, max:4 }, delay:.05, ease:'power1.inOut', inertia:false
       },
       onUpdate:function(self){
         /* the depth bar: the Question gets its own step while it shows; the rest is the Intro, with its percent */
@@ -252,7 +257,7 @@ var Intro = forwardRef(function Intro({ stageRef, sectionRef, mapLayerRef, dotTa
       progress:function(){ return tlRef.current ? tlRef.current.progress() : 0; },
       /* true from just before the map starts to fade in during the zoom */
       /* how far down the intro's scroll the Question is fully up, 0 to 1 */
-      questionAt:function(){ var tl = tlRef.current; return tl ? (Q_IN + 1.3) / tl.duration() : 0; },
+      questionAt:function(){ var tl = tlRef.current; return tl ? (Q_IN + 1) / tl.duration() : 0; },
       mapShowing:function(){ var tl = tlRef.current; return !!tl && tl.time() >= tl.labels.map - .1; }
     };
   }, []);
