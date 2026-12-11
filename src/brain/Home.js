@@ -5,6 +5,14 @@ import { blobPath, rng, clamp } from './blob';
 import { PICTURES, thumbOf } from './gallery';
 import { useFabricURL } from './Fabric';
 import coffee from './art/coffee/pool.webp';
+import stickerCup from './art/coffee/sticker-cup.webp';
+import stickerPapers from './art/coffee/sticker-papers.webp';
+import stickerFlowers from './art/coffee/sticker-flowers.webp';
+import scottSitting from './art/scott-sitting-coffee.webp';
+
+/* the sticker each small thing wears in place of a hole (Dec 9, after Scott's Figma mockup). One with no sticker
+   keeps its hole */
+var STICKERS = { curio:stickerCup, gallery:stickerPapers, garden:stickerFlowers };
 
 /* Home (Nov 30): the top of the brain. Blob-shaped holes cut into the fabric, each showing a picture.
 
@@ -18,7 +26,13 @@ import coffee from './art/coffee/pool.webp';
      scroll   the picture drifts slower than the page (parallax)
      mouse    the picture shifts against the cursor, and the hole stretches toward it like goo (computers only)
      press    the hole grows to fill the screen, then its page opens
-   On a phone the holes stack in one column and still drift on scroll; there is no mouse effect. With reduced
+   The picture reveal (Dec 9): each hole rests covered, a solid blob in its hub's black with the name inside it.
+   Hover (or keyboard focus) lifts the cover and the picture fades in; the name stays on a cream label. On a
+   phone the first tap shows the picture and a second tap opens it.
+   Toward the Figma mockup (Dec 9): on a computer Scott sits at the lower left with his coffee (the sitting pose
+   from the Global images folder), and the small things are stickers rather than holes (STICKERS above). A
+   sticker opens its page on the first press; it has no picture to reveal.
+   On a phone the holes stack in one column and still drift on scroll; there is no mouse effect, and no Scott. With reduced
    motion nothing moves: a press opens the page straight away.
 
    It lives inside the map layer, so the intro brings it in with the map: the holes open as the brain arrives.
@@ -44,32 +58,64 @@ function itemsOf(){
     return n ? { key:h.to, node:n, name:n.label, says:h.line || '[Card line]', image:pic(h.image), big:true } : null;
   }).filter(Boolean);
   var small = HOME.small.map(function(h){
-    if (h.to === 'gallery') return { key:'gallery', gallery:true, name:'Gallery', says:h.line || '[Card line]', image:pic(h.image) };
-    if (h.to === 'curio') return { key:'curio', node:CURIO_ROOT, name:CURIO_ROOT.label, says:h.line || '[Card line]', image:pic(h.image) };
+    if (h.to === 'gallery') return { key:'gallery', gallery:true, name:'Gallery', says:h.line || '[Card line]', image:pic(h.image), sticker:STICKERS.gallery };
+    if (h.to === 'curio') return { key:'curio', node:CURIO_ROOT, name:CURIO_ROOT.label, says:h.line || '[Card line]', image:pic(h.image), sticker:STICKERS.curio };
     /* a page still waiting has no hole until it is ready */
     if (!ready(h.to)) return null;
     var n = BYID[h.to];
-    return n ? { key:h.to, node:n, name:n.label, says:h.line || '[Card line]', image:pic(h.image) } : null;
+    return n ? { key:h.to, node:n, name:n.label, says:h.line || '[Card line]', image:pic(h.image), sticker:STICKERS[h.to] } : null;
   }).filter(Boolean);
   return { big:big, small:small };
 }
 var bracketed = function(t){ return typeof t === 'string' && /^\[.*\]$/.test(t); };
 
-/* where everything goes, for a W × H screen. A wide screen gets a loose triangle of big holes with the small ones
-   around it; a phone (narrow, or short) gets one column. Returns the holes with their centers and radii, the
-   lines, and the height of the whole (taller than the screen on a phone, which scrolls) */
+/* where everything goes, for a W × H screen. A wide screen gets the tidied map (Dec 9): the three big holes in an
+   even triangle (Work and Build across the top, Teach centered under them), and the small ones in two columns
+   down the outer edges, spaced evenly between the rows. Everything sits inside the room left by the title, the
+   menu, the depth dots and the bottom bar, and is centered in it. A phone (narrow, or short) gets one column.
+   On a screen big enough, Scott sits in a strip down the lower left, and the holes take the room to his right.
+   Returns the holes with their centers and radii, the lines, where Scott sits (or null), and the height of the
+   whole (taller than the screen on a phone, which scrolls) */
+/* the room the holes keep to on a wide screen: clear of the title, the menu, the depth dots and the bottom bar */
+var ROOM = { top:104, bottom:80, left:24, right:96 };
+/* the sitting picture's width over its height */
+var SCOTT_RATIO = 544 / 900;
 function layout(W, H, items){
   var stacked = W < 700 || H < 520;
-  var holes = [], lines = [], h;
+  var holes = [], lines = [], h, scott = null;
   var R, r;
   if (!stacked){
-    R = clamp(Math.min(W, H) * .15, 88, 150); r = Math.round(R * .42);
-    var bigAt = { work:[.26, .41], build:[.71, .32], teach:[.50, .645] };
-    var smallAt = { garden:[.10, .24], podcastlist:[.90, .17], curio:[.12, .74], gallery:[.88, .70] };
-    R = Math.min(R, W * .11); r = Math.round(R * .42);
-    items.big.forEach(function(it, i){ var a = bigAt[it.key] || [.2 + i * .3, .45]; holes.push({ it:it, x:a[0] * W, y:a[1] * H, R:R, seed:i + 1 }); });
-    items.small.forEach(function(it, i){ var a = smallAt[it.key] || [.1 + i * .25, .9]; holes.push({ it:it, x:a[0] * W, y:a[1] * H, R:r, seed:i + 7 }); });
-    settle(holes, W, H);
+    var top = ROOM.top, left = ROOM.left, B = H - ROOM.bottom - top, gap = 44;
+    /* Scott, when there is room for him and still for the holes: sitting on the bottom bar, as tall as about
+       two thirds of the room */
+    if (W >= 900 && H >= 560){
+      var sh = Math.round(clamp(B * .68, 260, 540)), sw = Math.round(sh * SCOTT_RATIO);
+      scott = { x:ROOM.left + 4, y:H - ROOM.bottom - sh + 6, w:sw, h:sh };
+      left = scott.x + sw + 12;
+    }
+    var A = W - ROOM.right - left;
+    /* two rows of big holes, each a hole and its line under it */
+    var lab = Math.max.apply(null, items.big.map(function(it){ return labelH(it, W); }).concat([0]));
+    R = clamp(Math.min(((B - gap) / 2 - lab) / 2, A * .17), 64, 150);
+    r = Math.max(46, Math.round(R * .42));
+    var rowH = R * 2 + lab, slack = Math.max(0, B - rowH * 2 - gap);
+    var y1 = top + slack / 2 + R, y2 = y1 + rowH + gap;
+    var bigAt = { work:[.30, y1 - R * .08], build:[.70, y1 + R * .08], teach:[.50, y2] };
+    items.big.forEach(function(it, i){
+      var a = bigAt[it.key] || [.2 + i * .3, y1];
+      holes.push({ it:it, x:left + a[0] * A, y:a[1], R:R, seed:i + 1 });
+    });
+    /* the small ones: left column first, then right, each spread evenly from the top row to the bottom row */
+    var cols = [[], []];
+    items.small.forEach(function(it, i){ cols[i % 2].push(it); });
+    cols.forEach(function(col, c){
+      col.forEach(function(it, k){
+        var t = col.length === 1 ? .5 : k / (col.length - 1);
+        var y = y1 + (y2 - y1) * t - r * .35;
+        holes.push({ it:it, x:left + (c ? .91 : .09) * A, y:y, R:r, seed:holes.length + 6 });
+      });
+    });
+    settle(holes, W, H, left);
     h = H;
   } else {
     R = Math.round(Math.min(W * .31, 150)); r = Math.round(Math.min(W * .15, 66));
@@ -81,18 +127,18 @@ function layout(W, H, items){
     y += r - R + 6;
     /* two to a row, or one on a very narrow screen, so the names and card lines never meet; each row is as tall as
        its tallest label */
-    var perRow = W >= 380 ? 2 : 1, rowH = 0;
+    var perRow = W >= 380 ? 2 : 1, rowMax = 0;
     items.small.forEach(function(it, i){
       var col = i % perRow;
       var x = perRow === 2 ? W * (col ? .72 : .28) : W * (i % 2 ? .6 : .4);
       holes.push({ it:it, x:x, y:y, R:r, seed:i + 7 });
-      rowH = Math.max(rowH, labelH(it, W));
-      if (col === perRow - 1){ y += r * 2 + rowH + 26; rowH = 0; }
+      rowMax = Math.max(rowMax, labelH(it, W));
+      if (col === perRow - 1){ y += r * 2 + rowMax + 26; rowMax = 0; }
     });
-    if (rowH) y += r * 2 + rowH + 26;
+    if (rowMax) y += r * 2 + rowMax + 26;
     h = Math.max(H, y - r + 40 + 110);
   }
-  /* the big holes, joined by hand-drawn lines; each small hole linked by a faint one to its nearest neighbor */
+  /* the big holes, joined by hand-drawn lines; each small hole linked by a faint one to the nearest big one */
   var bigs = holes.filter(function(o){ return o.it.big; }), smalls = holes.filter(function(o){ return !o.it.big; });
   for (var i = 0; i < bigs.length; i++){
     for (var j = i + 1; j < bigs.length; j++){
@@ -103,26 +149,28 @@ function layout(W, H, items){
   }
   smalls.forEach(function(s, k){
     var best = null, bd = 1e9;
-    holes.forEach(function(o){ if (o === s) return; var d = Math.hypot(o.x - s.x, o.y - s.y); if (d < bd){ bd = d; best = o; } });
+    (bigs.length ? bigs : holes).forEach(function(o){ if (o === s) return; var d = Math.hypot(o.x - s.x, o.y - s.y); if (d < bd){ bd = d; best = o; } });
     if (best) lines.push({ a:s, b:best, faint:true, seed:30 + k });
   });
-  return { W:W, H:H, h:h, stacked:stacked, holes:holes, lines:lines };
+  return { W:W, H:H, h:h, stacked:stacked, holes:holes, lines:lines, scott:scott };
 }
 
-/* the room a hole's name and card line takes under it, roughly, for the layout */
+/* the room a hole's words take under it, roughly, for the layout. A big hole's name sits inside it (Dec 9), so
+   only its card line is under it; a small hole has its name and its line under it */
 function labelH(it, W){
   if (!it.big) return 10 + Math.ceil(it.name.length / 15) * 17 + 6 + Math.ceil((it.says || '').length / 22) * 15.5;
   var perLine = Math.max(12, Math.floor(Math.min(32 * 7.3, W * .86) / 7.3));
-  return 14 + 40 + 8 + Math.ceil(it.says.length / perLine) * 17.5;
+  return 12 + Math.ceil(it.says.length / perLine) * 17.5;
 }
 function labelW(it, R){
   return Math.max(R * 2, it.big ? Math.min(it.says.length, 32) * 7.3 : 172);
 }
 /* nudge the holes apart until no hole or label sits on another, and all stay clear of the screen's edges and
-   the controls around them (the title, the menu, the depth dots, the bottom bar) */
-function settle(holes, W, H){
+   the controls around them (the title, the menu, the depth dots, the bottom bar). The tidied map rarely needs
+   it; it is the safety net for odd screen sizes */
+function settle(holes, W, H, from){
   var box = function(o){ var w = labelW(o.it, o.R); return { l:o.x - w / 2, r:o.x + w / 2, t:o.y - o.R, b:o.y + o.R + labelH(o.it, W) }; };
-  var top = 84, bottom = H - 76, left = 18, right = W - 86;
+  var top = ROOM.top - 16, bottom = H - ROOM.bottom + 4, left = (from != null ? from : ROOM.left) - 6, right = W - ROOM.right + 10;
   for (var pass = 0; pass < 120; pass++){
     var moved = false;
     for (var i = 0; i < holes.length; i++){
@@ -181,6 +229,8 @@ export default function Home({ active, reduce, arrivalRef, strength, onOpen }){
   var items = useRef(null); if (!items.current) items.current = itemsOf();
   var fabricURL = useFabricURL();
   var onOpenRef = useRef(onOpen); onOpenRef.current = onOpen;
+  /* the hole whose picture shows (-1 for none), and how the last press began (a touch reveals before it opens) */
+  var litRef = useRef(-1), pointerRef = useRef('');
 
   /* lay out for the screen, and again on a real resize */
   useLayoutEffect(function(){
@@ -214,6 +264,9 @@ export default function Home({ active, reduce, arrivalRef, strength, onOpen }){
     var t = setTimeout(function(){
       growRef.current = null;
       if (rootRef.current) rootRef.current.classList.remove('growing');
+      /* and cover every picture again */
+      litRef.current = -1;
+      holeRefs.current.forEach(function(h){ if (h){ if (h.g) h.g.classList.remove('lit'); if (h.btn) h.btn.classList.remove('lit'); } });
     }, 500);
     return function(){ clearTimeout(t); };
   }, [active]);
@@ -234,7 +287,8 @@ export default function Home({ active, reduce, arrivalRef, strength, onOpen }){
       open = open < 1 ? 1 - Math.pow(1 - open, 3) : 1;
       if (linesRef.current) linesRef.current.style.opacity = open;
       L.holes.forEach(function(o, i){
-        var ref = holeRefs.current[i], lv = liveRef.current[i]; if (!ref || !lv) return;
+        /* a sticker has no hole to draw */
+        var ref = holeRefs.current[i], lv = liveRef.current[i]; if (!ref || !lv || o.it.sticker) return;
         var cx = o.x, cy = o.y, R = o.R * open;
         /* goo: the side facing the cursor stretches toward it */
         var px = 0, py = 0;
@@ -285,10 +339,34 @@ export default function Home({ active, reduce, arrivalRef, strength, onOpen }){
     return function(){ cancelAnimationFrame(raf); };
   }, [L, active, reduce, arrivalRef]);
 
+  /* show hole i's picture (and cover every other one); -1 covers them all. Classes, not React state, so the
+     loop and the layout are untouched */
+  function light(i){
+    litRef.current = i;
+    holeRefs.current.forEach(function(h, k){
+      if (!h) return;
+      if (h.g) h.g.classList.toggle('lit', k === i);
+      if (h.btn) h.btn.classList.toggle('lit', k === i);
+    });
+  }
+  function onEnter(i, e){ if (e.pointerType !== 'touch') light(i); }
+  function onLeave(i, e){ if (e.pointerType !== 'touch' && litRef.current === i) light(-1); }
+  function onFocus(i){ if (pointerRef.current !== 'touch') light(i); }
+  function onBlur(i){ if (litRef.current === i && !growRef.current) light(-1); }
+  function onDown(e){ pointerRef.current = e.pointerType || ''; }
+  /* a tap on a covered hole only shows its picture; the next tap on it opens it */
+  function onTap(i, e){
+    var touch = pointerRef.current === 'touch';
+    pointerRef.current = '';
+    if (touch && !L.holes[i].it.sticker && litRef.current !== i){ light(i); return; }
+    press(i, e);
+  }
+
   function press(i, e){
     var o = L.holes[i];
     if (growRef.current) return;
-    if (reduce){ onOpenRef.current(o.it); return; }
+    /* a sticker has no hole to grow: it opens straight away */
+    if (reduce || o.it.sticker){ onOpenRef.current(o.it); return; }
     var el = rootRef.current;
     el.classList.add('growing');
     holeRefs.current.forEach(function(h, k){ if (h && h.g) h.g.classList.toggle('chosen', k === i); });
@@ -306,6 +384,9 @@ export default function Home({ active, reduce, arrivalRef, strength, onOpen }){
     <div id="home" ref={rootRef} className={(L && L.stacked ? 'stacked' : 'wide') + (active ? ' on' : '')} aria-hidden={!active}>
       {L && (
         <div className="home-canvas" style={{ height:L.h }}>
+          {/* Scott, sitting with his coffee at the lower left (a computer only) */}
+          {L.scott && <img className="home-scott" src={scottSitting} alt="" aria-hidden="true" draggable="false"
+            style={{ left:L.scott.x, top:L.scott.y, width:L.scott.w, height:L.scott.h }} />}
           <svg ref={svgRef} width={L.W} height={L.h} viewBox={'0 0 ' + L.W + ' ' + L.h} aria-hidden="true" focusable="false">
             <defs>
               {/* the shadow falling inward from the edge of each hole */}
@@ -323,6 +404,7 @@ export default function Home({ active, reduce, arrivalRef, strength, onOpen }){
               {/* the strip over each rim: the ring between two outlines, just outside and just inside the edge. A plain
                   outline clip is cheap; a pattern or a mask would draw the whole fabric again every frame */}
               {L.holes.map(function(o, i){
+                if (o.it.sticker) return null;
                 return (
                   <clipPath id={'rimClip' + i} key={'m' + i}>
                     <path clipRule="evenodd" ref={function(e){ (holeRefs.current[i] = holeRefs.current[i] || {}).rim = e; }} />
@@ -330,6 +412,7 @@ export default function Home({ active, reduce, arrivalRef, strength, onOpen }){
                 );
               })}
               {L.holes.map(function(o, i){
+                if (o.it.sticker) return null;
                 return <clipPath id={'holeClip' + i} key={i}><path ref={function(e){ (holeRefs.current[i] = holeRefs.current[i] || {}).clip = e; }} /></clipPath>;
               })}
             </defs>
@@ -343,6 +426,7 @@ export default function Home({ active, reduce, arrivalRef, strength, onOpen }){
             </g>
             {L.holes.map(function(o, i){
               var it = o.it, src = it.image, still = bracketed(src);
+              if (it.sticker) return null;
               /* a small hole takes the small copy of a site picture (only those in public/proof have one) */
               var href = still ? null : (o.R < 80 && /^\/proof\/.*\.webp$/.test(src) ? thumbOf(src) : src);
               return (
@@ -353,6 +437,9 @@ export default function Home({ active, reduce, arrivalRef, strength, onOpen }){
                       ? <rect x={o.x - o.R * 3} y={o.y - o.R * 3} width={o.R * 6} height={o.R * 6} fill="url(#holeStripes)" />
                       : <image href={href} preserveAspectRatio="xMidYMid slice" ref={function(e){ (holeRefs.current[i] = holeRefs.current[i] || {}).img = e; }} />}
                     <path className="hole-shade" filter="url(#holeShade)" ref={function(e){ (holeRefs.current[i] = holeRefs.current[i] || {}).shade = e; }} />
+                    {/* the cover: the hole rests as a solid blob in its hub's black, and lifts on hover or a tap */}
+                    <rect className="hole-cover" x={o.x - o.R * 3} y={o.y - o.R * 3} width={o.R * 6} height={o.R * 6}
+                      style={{ fill:it.big ? 'var(--' + it.key + ')' : 'var(--spark)' }} />
                   </g>
                   {/* the fabric itself, lined up with the fabric behind (which does not scroll), over the rim */}
                   {fabricURL && <image className="hole-rim" href={fabricURL} x={-L.W * .04} y={-L.H * .04} width={L.W * 1.08} height={L.H * 1.08}
@@ -364,14 +451,22 @@ export default function Home({ active, reduce, arrivalRef, strength, onOpen }){
           </svg>
           {/* the buttons: one per hole, over it, with its name and its card line */}
           {L.holes.map(function(o, i){
-            var it = o.it, still = bracketed(it.image);
+            var it = o.it, still = !it.sticker && bracketed(it.image);
             return (
-              <button type="button" key={it.key} className={'home-hole' + (it.big ? ' big' : ' small')} tabIndex={active ? 0 : -1}
-                style={{ left:o.x - Math.max(o.R, 90), top:o.y - o.R, width:Math.max(o.R, 90) * 2, '--hole':o.R * 2 + 'px' }}
+              <button type="button" key={it.key} className={'home-hole' + (it.big ? ' big' : ' small') + (it.sticker ? ' sticky' : '')} tabIndex={active ? 0 : -1}
+                style={{ left:o.x - Math.max(o.R, 90), top:o.y - o.R, width:Math.max(o.R, 90) * 2, '--hole':o.R * 2 + 'px',
+                  '--name-ink':it.big ? 'var(--' + it.key + '-text)' : 'var(--ink)', '--tilt':(i % 2 ? 7 : -8) + 'deg' }}
                 aria-label={it.name + (it.big ? (it.node && only(it.node) ? ', open page' : ', go deeper') : ', open')}
-                onClick={function(e){ press(i, e); }}>
-                <span className="home-ring" aria-hidden="true">{still && <span className="ph">{it.image}</span>}</span>
-                <span className="home-name">{it.name}</span>
+                ref={function(e){ (holeRefs.current[i] = holeRefs.current[i] || {}).btn = e; }}
+                onPointerEnter={function(e){ onEnter(i, e); }} onPointerLeave={function(e){ onLeave(i, e); }}
+                onPointerDown={onDown} onFocus={function(){ onFocus(i); }} onBlur={function(){ onBlur(i); }}
+                onClick={function(e){ onTap(i, e); }}>
+                <span className="home-ring" aria-hidden="true">
+                  {it.sticker && <img className="home-sticker" src={it.sticker} alt="" draggable="false" />}
+                  {still && <span className="ph">{it.image}</span>}
+                  {it.big && <span className="home-name">{it.name}</span>}
+                </span>
+                {!it.big && <span className="home-name">{it.name}</span>}
                 {it.says && <span className={'home-says' + (bracketed(it.says) ? ' ph' : '')}>{it.says}</span>}
               </button>
             );

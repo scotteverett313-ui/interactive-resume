@@ -37,6 +37,17 @@ The site went from about 45 pages and three ways to browse to a small site where
 | 5 | Redirects for all 56 moved or parked addresses | `77cc5a43` |
 | 6 | Checks at three sizes (and a pager fix for 320px phones), docs brought up to date | (this commit) |
 
+## It all connects: tidied map and picture reveal (Dec 9)
+
+Scott, Dec 9: "New layout for the It all connects page Picture reveals on hover and select", then picked "Tidied map" from three layouts. Built on the `connects-tidied-map` branch for review; `brain` and `main` untouched until he says merge.
+
+- **Tidied map (Home.js `layout`):** on a wide screen, Work and Build sit across the top and Teach is centered under them, in an even triangle sized and centered in the room left by the title, menu, depth dots and bottom bar (`ROOM`). The small holes sit in two columns down the outer edges, spread evenly between the rows. Each small hole's faint line goes to its nearest big hole. `settle` is still there as the safety net for odd sizes. Phones keep the one-column stack.
+- **Picture reveal:** each hole rests covered (`.hole-cover`, a solid blob in its hub's black, `--spark` for the small ones). Hover or keyboard focus lifts the cover and the picture fades in. On a phone the first tap shows the picture and a second tap opens it. The pressed hole stays uncovered while it grows.
+- **Names inside:** a big hole's name sits inside the blob, cream on black, and moves onto a cream label once the picture shows. Its card line stays under it. Small holes keep their name and line under them.
+- **Teach line and Garden:** on this branch the Teach hole already reads "Seven courses at UofM Flint, and guides you can use." and Garden has no hole yet (its page waits), so neither needed a change here. Scott's screenshot showed them differently.
+- **Toward the Figma mockup (Scott, Dec 9: "The screen shot is a simpler/ruff version made in figma. I have new images in the "Global" in images folder that can be used."):** on a computer (at least 900 by 560) Scott sits at the lower left with his coffee (`art/scott-sitting-coffee.webp`, the sitting pose "Scott-Character-2" from the Global images folder, cropped and resized to 900px tall), and the holes take the room to his right. The small things are stickers instead of holes (`STICKERS` in Home.js): Can't Stop Thinking About wears the cup, Gallery the papers, and Garden will wear the flowers once its page is ready. A sticker opens on the first press; it has no picture to reveal and no hole to grow. Phones keep the one-column stack, with stickers and no Scott. The mockup's second "Garden" label on the computer sticker was not copied.
+- Not checked here: the build (no packages installed in this session); the Vercel preview build is the check.
+
 ## Smoother flow (Dec 9)
 
 Scott, Dec 9: "the whole flow should be smoother", then "All of it, go" on the three fixes below. Built on the `flow-smoother` branch for review; `brain` and `main` untouched until he says merge.
