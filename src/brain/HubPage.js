@@ -136,7 +136,8 @@ export default function HubPage({ node, active, reduce, onOpen }){
         <ul className={'hp-big' + (c.big.length === 1 ? ' one' : '')}>
           {c.big.map(function(n, i){ return <Card key={n.id} n={n} i={i} onOpen={onOpen} />; })}
         </ul>
-        {c.small.length > 0 && (
+        {/* a level can park its small row (Work, Dec 11: `deeperParked` in content.js) */}
+        {c.small.length > 0 && !node.deeperParked && (
           <section className="hp-small" aria-label={moreName}>
             <h2>{moreName}</h2>
             <ul>

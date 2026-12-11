@@ -37,6 +37,14 @@ The site went from about 45 pages and three ways to browse to a small site where
 | 5 | Redirects for all 56 moved or parked addresses | `77cc5a43` |
 | 6 | Checks at three sizes (and a pager fix for 320px phones), docs brought up to date | (this commit) |
 
+## Work: Go deeper row parked (Dec 11)
+
+Scott, Dec 9: "remove go deeper in the Work section", picked on Dec 11. Built on the `remove-go-deeper` branch for review; `brain` and `main` untouched until he says merge.
+
+- The Work hub page no longer shows the small "Go deeper" row under its cards (Civilla's Secretary of State, Project Cohere and MDHHS). It is parked, not deleted: `deeperParked:true` on the `work` node in content.js, read in HubPage.js. Set it to false to bring the row back.
+- Those three pages still exist at their addresses, and Civilla's own project page still lists them under its own "Go deeper" (ProjectView.js). Teach and Build keep their small rows.
+- Not checked here: the build (no packages installed in this session); the Vercel preview build is the check.
+
 ## It all connects: tidied map and picture reveal (Dec 9)
 
 Scott, Dec 9: "New layout for the It all connects page Picture reveals on hover and select", then picked "Tidied map" from three layouts. Built on the `connects-tidied-map` branch for review; `brain` and `main` untouched until he says merge.

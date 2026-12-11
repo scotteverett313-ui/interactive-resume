@@ -367,6 +367,10 @@ export const ROOT = { id:'root', label:'Brain', kids:[
   { id:'work', label:'Work', blurb:'Work I’ve done for the State of Michigan, for small businesses here in Detroit, and as an illustrator.', rich:true,
     says:'This is the work. Studio clients, design research for the state, and the art underneath all of it.',
     featured:[{ pages:['civilla'] }],
+    /* parked (Dec 11, Scott: "remove go deeper in the Work section"): the Work page no longer shows the small
+       "Go deeper" row under its cards (Civilla's Secretary of State, Project Cohere and MDHHS). Those pages stay,
+       and Civilla's own page still links to them. false brings the row back */
+    deeperParked:true,
     /* trial A1 (the name list, see tries.js): the groups the list shows, in order. An item can be a page, a page's
        sub-page, or a More level (which stands for the finished pages inside it) */
     list:[
