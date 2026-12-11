@@ -224,6 +224,63 @@ html.brain-route ::selection{background:var(--ink);color:var(--ground)}
   #hubPage .hub-card{animation:none}
 }
 
+/* SE|Design's clients in one sideways row (ClientRow.js, Dec 11). Each client is a solid blob with its name; its
+   picture opens through the blob on hover, on focus and on a first tap (.shown). The next card peeks in at the edge,
+   so the row reads as something to scroll */
+#hubPage .hp-row{margin-top:4px}
+#hubPage .hp-row h2{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;margin:0 0 14px;
+  text-shadow:0 0 2px var(--ground),0 0 5px var(--ground),0 0 9px var(--ground)}
+#hubPage .hp-row .cr-rail{display:flex;gap:clamp(18px,2.4vw,30px);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
+  margin:0 calc(-1 * max(88px,env(safe-area-inset-right,0px))) 0 calc(-1 * max(28px,env(safe-area-inset-left,0px)));
+  padding:10px max(88px,env(safe-area-inset-right,0px)) 22px max(28px,env(safe-area-inset-left,0px));
+  scroll-padding-left:max(28px,env(safe-area-inset-left,0px));scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+#hubPage .hp-row .cr-rail::-webkit-scrollbar{display:none}
+#hubPage .cr-item{flex:0 0 auto;width:clamp(250px,27vw,340px);scroll-snap-align:start;display:flex;
+  animation:hc-in .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i) * 70ms)}
+#hubPage .cr-card{flex:1;aspect-ratio:4 / 5;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;text-align:left;
+  font:inherit;cursor:pointer;padding:0;border:3px solid var(--ink);border-radius:var(--shape);background:var(--hub);color:var(--hub-text);
+  box-shadow:6px 7px 0 var(--ink);transition:transform .25s cubic-bezier(.3,1.5,.5,1),box-shadow .25s ease}
+/* the picture waits as a point in the middle of the blob and opens out to fill it */
+#hubPage .cr-pic{position:absolute;inset:0;clip-path:circle(0% at 50% 46%);transition:clip-path .55s cubic-bezier(.3,.8,.2,1)}
+#hubPage .cr-pic img{display:block;width:100%;height:100%;object-fit:cover}
+#hubPage .cr-words{position:relative;display:flex;flex-direction:column;gap:8px;padding:0 15% 22% 14%;transition:color .3s ease}
+#hubPage .cr-title{font-family:var(--display);font-weight:800;font-size:clamp(28px,2.8vw,40px);line-height:.95;letter-spacing:-.02em}
+#hubPage .cr-line{font-size:15px;line-height:1.4;max-width:26ch}
+#hubPage .cr-line .ph{color:inherit;opacity:.8;text-decoration:underline dashed 1.5px;text-underline-offset:4px}
+#hubPage .cr-go{position:absolute;top:13%;right:16%;font-size:26px;line-height:1;transition:opacity .3s ease}
+/* open: the picture fills the blob, and the name sits on a paper label at its foot so it still reads */
+#hubPage .cr-item.shown .cr-pic,#hubPage .cr-card:focus-visible .cr-pic{clip-path:circle(75% at 50% 46%)}
+#hubPage .cr-item.shown .cr-words,#hubPage .cr-card:focus-visible .cr-words{color:var(--ink)}
+#hubPage .cr-item.shown .cr-words > *,#hubPage .cr-card:focus-visible .cr-words > *{background:var(--paper);box-shadow:0 0 0 6px var(--paper);border-radius:2px;width:fit-content}
+#hubPage .cr-item.shown .cr-line,#hubPage .cr-card:focus-visible .cr-line{display:none}
+#hubPage .cr-item.shown .cr-go,#hubPage .cr-card:focus-visible .cr-go{opacity:0}
+#hubPage .cr-item.no-pic .cr-words > *{background:none!important;box-shadow:none!important}
+@media (hover:hover){
+  #hubPage .cr-card:hover{transform:translate(-2px,-3px) rotate(-.6deg);box-shadow:9px 11px 0 var(--ink)}
+  #hubPage .cr-card:hover .cr-pic{clip-path:circle(75% at 50% 46%)}
+  #hubPage .cr-card:hover .cr-words{color:var(--ink)}
+  #hubPage .cr-card:hover .cr-words > *{background:var(--paper);box-shadow:0 0 0 6px var(--paper);border-radius:2px;width:fit-content}
+  #hubPage .cr-card:hover .cr-line{display:none}
+  #hubPage .cr-card:hover .cr-go{opacity:0}
+}
+#hubPage .cr-card:focus-visible{outline:3px solid var(--ink);outline-offset:6px}
+#hubPage .cr-foot{display:flex;align-items:center;gap:14px;margin-top:6px}
+#hubPage .cr-foot .chip-btn{min-height:0;width:44px;height:44px;padding:0;display:grid;place-items:center;font-size:18px;box-sizing:border-box}
+#hubPage .cr-foot .chip-btn[disabled]{opacity:.35;cursor:default}
+#hubPage .cr-dots{display:flex;gap:8px}
+#hubPage .cr-dots i{display:block;width:9px;height:9px;border-radius:50%;border:2px solid var(--ink);box-sizing:border-box;transition:background .2s,transform .2s}
+#hubPage .cr-dots i.on{background:var(--ink);transform:scale(1.2)}
+@media (max-width:700px){
+  #hubPage .hp-row .cr-rail{margin:0 calc(-1 * max(60px,env(safe-area-inset-right,0px))) 0 -16px;
+    padding:8px max(60px,env(safe-area-inset-right,0px)) 18px 16px;scroll-padding-left:16px}
+  #hubPage .cr-item{width:min(300px,calc(100vw - 110px))}
+}
+#hubPage.still .cr-item{animation:none}
+@media (prefers-reduced-motion:reduce){
+  #hubPage .cr-item{animation:none}
+  #hubPage .cr-card,#hubPage .cr-pic,#hubPage .cr-words,#hubPage .cr-go,#hubPage .cr-dots i{transition:none}
+}
+
 /* the map has no ground of its own: the fabric (below) shows through it */
 #mapLayer{position:absolute;inset:0;background:transparent;opacity:0;pointer-events:none}
 /* once the intro is over, the character is gone for good (the timeline has already faded it), so nothing of it

@@ -37,6 +37,16 @@ The site went from about 45 pages and three ways to browse to a small site where
 | 5 | Redirects for all 56 moved or parked addresses | `77cc5a43` |
 | 6 | Checks at three sizes (and a pager fix for 320px phones), docs brought up to date | (this commit) |
 
+## SE|Design: clients in a sideways row (Dec 11)
+
+Scott, Dec 9: "SE|design "Clients" can side Scroll through 4-5 Projects Picture reveals on hover and select", picked on Dec 11, then "Show all 5 now". Built on the `clients-side-scroll` branch for review; `brain` and `main` untouched until he says merge.
+
+- **One row:** the SE|Design page is one sideways row under the heading "Clients" instead of big cards with KRW in a small "More" row below. `row:'Clients'` on the `sedesign` node in content.js; `ClientRow.js`, read by HubPage.js; "SE|Design's clients in one sideways row" in brain.css. Take `row` off to get the old cards back.
+- **Order:** Miss G, Martez Hurd, Robear Detroit, Micro Money Management, then KRW Branding (the tree's order, More last).
+- **Picture reveal:** each client rests as a solid blob in Work's black with its name and line. With a mouse the picture opens out through the blob on hover and a click opens the page; with a finger the first tap shows the picture and a second opens it; with the keyboard focus shows it, Enter opens it and the arrow keys move along the row. The name moves onto a paper label while the picture shows. Two round buttons and dots under the row step through it. Reduced motion: no glide, no reveal animation.
+- **All 5 show:** Miss G and Martez Hurd still have [brackets] in their words, so the waiting rule would hold them back. `shown:true` on each lets them show now, brackets and all (dashed underline). Take it off to hold one back again. They also show on Just the work and the Work list now, since those follow the same rule.
+- Not checked here: the build (no packages installed in this session); the Vercel preview build is the check.
+
 ## Work: Go deeper row parked (Dec 11)
 
 Scott, Dec 9: "remove go deeper in the Work section", picked on Dec 11. Built on the `remove-go-deeper` branch for review; `brain` and `main` untouched until he says merge.

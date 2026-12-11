@@ -489,17 +489,20 @@ export const ROOT = { id:'root', label:'Brain', kids:[
                 tags:['Design Research','UX/UI','Government'],
                 proof:'Claimant Roadmap on a phone',
                 image:'/proof/civilla/uia/1.webp' }} ] },
-    /* SE|Design: the studio's community partnerships. Miss G and Martez Hurd (waits:true) show once they have a
-       picture and no [brackets]; so does anything under More */
-    { id:'sedesign', label:'SE|Design', sub:'Community Partnerships', blurb:'My on-demand design studio for small businesses, nonprofits, and entrepreneurs.', kids:[
-      { id:'missg', label:'Miss G', waits:true, page:{
+    /* SE|Design: the studio's community partnerships. Miss G and Martez Hurd (waits:true) would wait for a picture and
+       no [brackets], but `shown:true` lets them show now, brackets and all (Dec 11, Scott: "Show all 5 now");
+       take `shown` off to hold one back again.
+       `row:'Clients'` (Dec 11, Scott: "SE|Design Clients can side scroll through 4-5 projects"): the level's page is
+       one sideways row of its clients, More's included (ClientRow.js). Take it off for the old big and small cards. */
+    { id:'sedesign', label:'SE|Design', sub:'Community Partnerships', blurb:'My on-demand design studio for small businesses, nonprofits, and entrepreneurs.', row:'Clients', kids:[
+      { id:'missg', label:'Miss G', waits:true, shown:true, page:{
                 lede:`Branding and a first website for a local hairstylist.`,
                 story:`Miss G Curls & Braids finds clients through returning regulars, walk-ins, DMs, texts, and calls. She needed a clear look and a home online. I made her a simple brand package and [her first website], and SE|Design keeps it running. [What changed for her]`,
                 tags:['Branding','Site'],
                 proof:'Miss G Curls & Braids, brand identity',
                 image:'/proof/miss-g/1.webp',
                 more:[{ src:'/proof/miss-g/2.webp', caption:'Brand guidelines' },{ src:'/proof/miss-g/3.webp', caption:'The logo and mark' },{ src:'/proof/miss-g/4.webp', caption:'The logo and mark, upright' }] }},
-      { id:'martez', label:'Martez Hurd', waits:true, page:{
+      { id:'martez', label:'Martez Hurd', waits:true, shown:true, page:{
                     lede:'[One line: the project]',
                     story:'[Martez Hurd is / does ___]. He needed a site and a brand that [goal]. I built [what you made], and now [what changed].',
                     tags:['Site','Branding'],
@@ -1219,7 +1222,8 @@ function readyForMore(n){
     n[list].forEach(function(k){
       var kPath = path + '/' + slugOfNode(k), kHub = hubId || k.id;
       var isLevel = !!(k.kids && k.kids.length);
-      if (!isLevel && (k.waits || inMore) && !readyForMore(k)){
+      /* `shown:true` shows a waiting page before its words are in (Miss G, Martez Hurd) */
+      if (!isLevel && !k.shown && (k.waits || inMore) && !readyForMore(k)){
         (HELD[n.id] = HELD[n.id] || []).push(k);
         PARKED_BYID[k.id] = k; PARKED_PATHS[kPath] = kHub; HELD_PATHS[k.id] = kPath;
         return;
