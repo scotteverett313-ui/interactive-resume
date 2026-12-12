@@ -47,6 +47,14 @@ Scott, Dec 9: "SE|design "Clients" can side Scroll through 4-5 Projects Picture 
 - **All 5 show:** Miss G and Martez Hurd still have [brackets] in their words, so the waiting rule would hold them back. `shown:true` on each lets them show now, brackets and all (dashed underline). Take it off to hold one back again. They also show on Just the work and the Work list now, since those follow the same rule.
 - Not checked here: the build (no packages installed in this session); the Vercel preview build is the check.
 
+## Go deeper rows parked on every hub page (Dec 11)
+
+Scott, Dec 11: "I want remove all go deeper under the blogs on all pages" (blobs). On the `clients-side-scroll` branch with the client row.
+
+- No hub page shows the small row under its big cards now: Build's Go deeper (VaultMark) and Teach's small card (Digital guides) are gone, as Work's already was. Parked, not deleted: `SMALL_ROWS_PARKED = true` in HubPage.js; false brings them back.
+- VaultMark still has its page and address, and shows in Just the work. Digital guides was "Coming soon"; UofM Flint's page keeps its own guides button.
+- Civilla's project page keeps its own Go deeper list (Scott, Dec 11: "Selection throught the civilla work is fine").
+
 ## Work: Go deeper row parked (Dec 11)
 
 Scott, Dec 9: "remove go deeper in the Work section", picked on Dec 11. Built on the `remove-go-deeper` branch for review; `brain` and `main` untouched until he says merge.

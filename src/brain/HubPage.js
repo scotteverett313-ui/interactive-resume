@@ -69,6 +69,11 @@ var SHAPES = [
 
 var ready = function(url){ return !!url && !/\[/.test(url); };
 
+/* parked (Dec 11, Scott: "I want remove all go deeper under the blobs on all pages"): no hub page shows the small
+   "Go deeper" / "More" row under its big cards (Build's VaultMark, Teach's Digital guides). The pages stay at their
+   addresses and in Just the work. Civilla's project page keeps its own Go deeper list. false brings the rows back */
+var SMALL_ROWS_PARKED = true;
+
 function Card({ n, i, small, onOpen }){
   var icon = n.icon || (n.page && n.page.icon);
   /* a picture instead of the icon: a node's card picture, or an extra's own (UofM Flint, the Digital guides) */
@@ -141,8 +146,9 @@ export default function HubPage({ node, active, reduce, onOpen }){
             {c.big.map(function(n, i){ return <Card key={n.id} n={n} i={i} onOpen={onOpen} />; })}
           </ul>
         )}
-        {/* a level can park its small row (Work, Dec 11: `deeperParked` in content.js) */}
-        {c.small.length > 0 && !node.deeperParked && !node.row && (
+        {/* a level can park its small row (Work, Dec 11: `deeperParked` in content.js); SMALL_ROWS_PARKED parks it
+            on every hub page */}
+        {c.small.length > 0 && !SMALL_ROWS_PARKED && !node.deeperParked && !node.row && (
           <section className="hp-small" aria-label={moreName}>
             <h2>{moreName}</h2>
             <ul>
