@@ -37,6 +37,15 @@ The site went from about 45 pages and three ways to browse to a small site where
 | 5 | Redirects for all 56 moved or parked addresses | `77cc5a43` |
 | 6 | Checks at three sizes (and a pager fix for 320px phones), docs brought up to date | (this commit) |
 
+## Work with me: the character reacts to your pick (Dec 12)
+
+- Scott stands beside the title on Work with me. He waves when the page opens.
+- Picking "I have a project." switches him to the thumbs-up. Picking "I'm a creative, let's link." switches him to the heart.
+- On a phone he sits smaller, above the title.
+- The poses are `src/brain/art/scott-wave.webp`, `scott-thumbs-up.webp` and `scott-heart.webp`, cropped from the 1800px Global poses to one shared box so they line up.
+- All three load up front and stack, so a swap never flickers. The swap is a short pop, off under reduced motion. He is decorative (aria-hidden).
+- To park him, set `STUDIO_CHARACTER = false` in `StudioPage.js`.
+
 ## Blob cards: icons parked (Dec 12)
 Scott: "Remove icon on blobs."
 - The hub page blob cards (Work, Teach, Build and the levels inside) no longer show the round icon. A card with its own picture (Teach) keeps it.
