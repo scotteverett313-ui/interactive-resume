@@ -176,6 +176,8 @@ html.brain-route ::selection{background:var(--ink);color:var(--ground)}
   padding:14% 15% 17% 15%;position:relative;
   transition:transform .25s cubic-bezier(.3,1.5,.5,1),box-shadow .25s ease}
 #hubPage .hub-card.big .hc-box{min-height:clamp(300px,30vw,400px)}
+/* with the icon gone (HubPage.js, ICONS_PARKED) the blob is a little shorter, so the title doesn't sit under empty space */
+#hubPage .hub-card.big.no-icon .hc-box{min-height:clamp(240px,24vw,320px)}
 #hubPage .hub-card.small .hc-box{flex-direction:row;align-items:center;gap:14px;padding:20px 30px;border-width:2.5px;box-shadow:4px 5px 0 var(--ink);
   background:color-mix(in srgb,var(--hub) 16%,var(--ground));color:var(--ink)}
 @media (hover:hover){ #hubPage .hub-card:not(.soon) .hc-box:hover{transform:translate(-2px,-3px) rotate(-.6deg);box-shadow:9px 11px 0 var(--ink)} }

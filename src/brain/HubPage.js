@@ -74,6 +74,10 @@ var ready = function(url){ return !!url && !/\[/.test(url); };
    addresses and in Just the work. Civilla's project page keeps its own Go deeper list. false brings the rows back */
 var SMALL_ROWS_PARKED = true;
 
+/* parked (Dec 12, Scott: "Remove icon on blobs"): the blob cards show no icon ring. A card with its own picture
+   (Teach) keeps the picture. The icons (icons.js, a node's `icon`) stay in the code; false brings them back */
+var ICONS_PARKED = true;
+
 function Card({ n, i, small, onOpen }){
   var icon = n.icon || (n.page && n.page.icon);
   /* a picture instead of the icon: a node's card picture, or an extra's own (UofM Flint, the Digital guides) */
@@ -85,12 +89,14 @@ function Card({ n, i, small, onOpen }){
   var soon = n.extra && !ready(n.url);
   var inside = (
     <>
-      <span className={'hc-icon' + (pic ? ' pic' : '')} aria-hidden="true">
-        {pic
-          ? (bracketed(pic) ? <span className="hc-ph"><span className="ph">{pic}</span></span> : <img src={pic} alt="" />)
-          : /* Scott's drawing when it is in; until then a placeholder icon (icons.js) */
-            (icon && !bracketed(icon) ? <img src={icon} alt="" /> : <PlaceholderIcon id={n.alias || n.id} />)}
-      </span>
+      {(pic || !ICONS_PARKED) && (
+        <span className={'hc-icon' + (pic ? ' pic' : '')} aria-hidden="true">
+          {pic
+            ? (bracketed(pic) ? <span className="hc-ph"><span className="ph">{pic}</span></span> : <img src={pic} alt="" />)
+            : /* Scott's drawing when it is in; until then a placeholder icon (icons.js) */
+              (icon && !bracketed(icon) ? <img src={icon} alt="" /> : <PlaceholderIcon id={n.alias || n.id} />)}
+        </span>
+      )}
       <span className="hc-words">
         {tag && <span className="hc-tag">{tag}</span>}
         <span className="hc-title">{n.label}</span>
@@ -101,7 +107,7 @@ function Card({ n, i, small, onOpen }){
     </>
   );
   return (
-    <li className={'hub-card' + (small ? ' small' : ' big') + (soon ? ' soon' : '') + (pic ? ' has-pic' : '') + ' in-' + (n.hub ? n.hub.id : n.id)} style={{ '--i':i, '--shape':SHAPES[i % SHAPES.length] }}>
+    <li className={'hub-card' + (small ? ' small' : ' big') + (soon ? ' soon' : '') + (pic ? ' has-pic' : (ICONS_PARKED ? ' no-icon' : '')) + ' in-' + (n.hub ? n.hub.id : n.id)} style={{ '--i':i, '--shape':SHAPES[i % SHAPES.length] }}>
       {soon
         ? <div className="hc-box">{inside}</div>
         : n.extra

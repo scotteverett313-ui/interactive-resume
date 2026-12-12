@@ -37,6 +37,12 @@ The site went from about 45 pages and three ways to browse to a small site where
 | 5 | Redirects for all 56 moved or parked addresses | `77cc5a43` |
 | 6 | Checks at three sizes (and a pager fix for 320px phones), docs brought up to date | (this commit) |
 
+## Blob cards: icons parked (Dec 12)
+Scott: "Remove icon on blobs."
+- The hub page blob cards (Work, Teach, Build and the levels inside) no longer show the round icon. A card with its own picture (Teach) keeps it.
+- Big blobs without an icon are a little shorter, so the title doesn't sit under empty space.
+- Parked, not deleted: `ICONS_PARKED` in HubPage.js. false brings the icons back. icons.js stays.
+
 ## Scott's line moves to the bottom left corner (Dec 12)
 Scott: "Im not a fan of the character with captions position. Needs a better solution." He picked "Face in the corner".
 - On a `rich` level (Work, Build), the face and speech bubble no longer sit under the breadcrumbs. Nothing sits under the trail there now, so the title is higher.
