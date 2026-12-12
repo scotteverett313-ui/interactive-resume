@@ -283,6 +283,11 @@ export const GALLERY = {
 export const INDEX = {
   title: 'Just the work',
   intro: 'Every project in one scroll. Open one, then keep going to the next.',
+  /* the card grid (Dec 12, WorkScroll.js WORK_GRID): its line under the title, and the projects that lead it,
+     in order. The rest follow in the map's order. Civilla's own pages (Secretary of State, Project Cohere) stay
+     inside Civilla's card instead of getting cards of their own */
+  gridIntro: 'Pick a project to open it. Next at the bottom of each one takes you on to the one after.',
+  gridLead: ['robear', 'ff', 'wesson', 'civilla'],
   /* Since Nov 30 Just the work is every project in one continuous scroll: every page in these gravity points,
      in the map's order (see WORK_SCROLL at the end of this file) */
   hubs: ['work', 'build', 'teach'],

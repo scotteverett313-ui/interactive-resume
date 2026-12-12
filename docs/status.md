@@ -37,6 +37,13 @@ The site went from about 45 pages and three ways to browse to a small site where
 | 5 | Redirects for all 56 moved or parked addresses | `77cc5a43` |
 | 6 | Checks at three sizes (and a pager fix for 320px phones), docs brought up to date | (this commit) |
 
+## Just the work: a card grid with filters (Dec 12)
+
+- Scott: "Just the work page scrolls too much and focuses on just Civilla work first, needs a solution." He picked a card grid with filters.
+- `WORK_GRID` in `WorkScroll.js`: one card per project (picture, part of the brain, name, one line) with the Gallery's All / Work / Build / Teach filters. A card opens the project's page, and Next carries on through the cards on show.
+- Civilla's own pages (Secretary of State, Project Cohere) stay inside Civilla's card. Which projects lead: `INDEX.gridLead` in `content.js` (Robear Detroit, First Fire, Wesson Art, Civilla for now); the rest follow the map's order.
+- The one long scroll is parked behind `WORK_GRID = false`, not deleted. Addresses stay: `/the-work/<project>` lands on that project's card.
+
 ## Dark mode button parked (Dec 12)
 
 - Scott: "Remove the Darkmode button." The round button in the bottom-right corner is parked (`THEME_TOGGLE_PARKED` in `ThemeToggle.js`).
