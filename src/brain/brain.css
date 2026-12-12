@@ -1034,6 +1034,36 @@ html.brain-route ::selection{background:var(--ink);color:var(--ground)}
   .brain .wall img{filter:grayscale(1);transition:filter .28s ease}
   .brain .wall button:hover img,.brain .wall button:focus-visible img{filter:none}
 }
+/* Gallery mosaic (Dec 12): one picture per page, a few solid blocks, packed tight */
+.brain .mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(150px,15vw,210px);grid-auto-flow:dense;gap:12px}
+.brain .mosaic > *{border:2px solid var(--ink);border-radius:16px;overflow:hidden;box-sizing:border-box;min-width:0}
+.brain .mo-pic{position:relative;padding:0;background:var(--ground);cursor:zoom-in;display:block;color:inherit;transition:transform .2s ease,box-shadow .2s ease}
+.brain .mo-pic img{display:block;width:100%;height:100%;max-width:none;object-fit:cover}
+.brain .mo-pic.is-wide{grid-column:span 2}
+.brain .mo-pic.is-tall{grid-row:span 2}
+.brain .mo-pic.is-feature{grid-column:span 2;grid-row:span 2}
+.brain .mo-cap{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);padding:4px 9px;border-radius:99px;background:var(--paper);color:var(--ink);
+  font-size:12.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transform:translateY(4px);transition:opacity .2s ease,transform .2s ease}
+.brain .mo-pic:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.brain .mo-pic:focus-visible .mo-cap{opacity:1;transform:none}
+@media (hover:hover){
+  .brain .mo-pic:hover{transform:translate(-2px,-3px) rotate(-.4deg);box-shadow:6px 8px 0 var(--ink)}
+  .brain .mo-pic:hover .mo-cap{opacity:1;transform:none}
+}
+@media (hover:none){ .brain .mo-cap{opacity:1;transform:none} }
+.brain .mo-block{grid-column:span 2;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:clamp(18px,2.4vw,30px);color:var(--panel-text,var(--ink))}
+.brain .mo-block.is-teal{background:var(--panel-teal)}
+.brain .mo-block.is-salmon{background:var(--panel-salmon)}
+.brain .mo-block.in-build,.brain .mo-block.in-work,.brain .mo-block.in-teach{background:var(--hub);color:var(--ink)}
+.brain .mo-big{font-family:var(--display);font-weight:800;font-size:clamp(80px,9vw,140px);line-height:.8;letter-spacing:-.05em}
+.brain .mo-line{font-family:var(--display);font-weight:700;font-size:clamp(19px,1.9vw,26px);line-height:1.1;max-width:18ch}
+.brain .mo-label{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.brain .mo-words .mo-line{font-size:clamp(24px,2.5vw,36px);font-weight:800;letter-spacing:-.01em}
+.brain .mo-quote figure{margin:0;display:flex;flex-direction:column;gap:12px}
+.brain .mo-quote blockquote{margin:0}
+.brain .mo-quote p{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(22px,2.3vw,32px);line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
+.brain .mo-quote figcaption{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.brain .mo-quote figcaption::before{content:"— "}
 /* Gallery rows by part of the brain (Dec 12): a colored band per part, pictures in their real shape */
 .brain .gal-rows{display:flex;flex-direction:column;gap:clamp(22px,3vw,34px)}
 .brain .gal-row{--gal-h:clamp(190px,22vw,280px);border-radius:22px;padding:18px 0 20px 20px;
@@ -1111,6 +1141,9 @@ html.brain-route ::selection{background:var(--ink);color:var(--ground)}
   #page .pager{padding-right:12px}
   #page .pager .chip-btn{padding:0 10px;font-size:13px;max-width:34%}
   .brain .wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .brain .mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px;gap:8px}
+  .brain .mosaic > *{border-radius:12px}
+  .brain .mo-pic.is-tall{grid-row:span 2}
   .brain .gal-row{--gal-h:170px;padding:14px 0 16px 14px;border-radius:18px}
   .brain .gal-head{padding-right:14px}
   .brain .gal-nav .chip-btn{display:none}

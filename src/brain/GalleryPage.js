@@ -1,15 +1,43 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Sheet from './Sheet';
 import PictureViewer from './PictureViewer';
-import { ROOT, GALLERY } from './content';
+import { ROOT, GALLERY, TEACH } from './content';
 import { picturesIn, thumbOf, fullOnError } from './gallery';
 import { PIC_SIZES } from './picsizes';
 
 /* Rows by part of the brain (Dec 12, Scott picked it): the whole-site Gallery shows Work, Teach and Build
    (and anything outside them) as colored sideways rows, pictures in their real shape and in color.
    Picking a part in the filters opens just that part as a full wall. Set false to bring back the one wall. */
-var GALLERY_ROWS = true;
+var GALLERY_ROWS = false;   /* parked Dec 12: Scott found the rows too much */
 var OTHER_ROW = 'Everything else';
+
+/* The mosaic (Dec 12, Scott: "a mosaic style with way less images ... Add a few solid color blocks with simple
+   text"). The whole-site Gallery shows one picture per page (its first), at most MOSAIC_MAX, with a few solid
+   blocks mixed in. The filters still work; "See it as a list" still has everything. Set false for the rows or wall. */
+var GALLERY_MOSAIC = true;
+var MOSAIC_MAX = 12;
+/* the blocks, all words already on the site: Teach's big number and quote (TEACH in content.js) and Build's blurb.
+   `hub` ties a block to a part of the brain: it shows with All and with that part's filter. `at` is where it sits. */
+var BUILD = ROOT.kids.filter(function(h){ return h.id === 'build'; })[0];
+var BLOCKS = [
+  TEACH.number && { id:'teach-number', hub:'teach', at:1, kind:'number', big:TEACH.number.big, line:TEACH.number.line, color:TEACH.number.color },
+  BUILD && { id:'build-blurb', hub:'build', at:5, kind:'words', label:BUILD.label, line:BUILD.blurb.split(':')[0] + '.' },
+  TEACH.quote && { id:'teach-quote', hub:'teach', at:9, kind:'quote', line:TEACH.quote.text, credit:TEACH.quote.credit, color:TEACH.quote.color }
+].filter(Boolean);
+
+/* one picture per page, in site order: the first one gathered for it. Extras with no page of their own sit out */
+function onePerPage(list){
+  var seen = {}, out = [];
+  list.forEach(function(p){
+    if (!p.page || seen[p.page.id]) return;
+    seen[p.page.id] = true; out.push(p);
+  });
+  return out;
+}
+function shapeOf(src){
+  var size = PIC_SIZES[src], r = size ? size[0] / size[1] : 1;
+  return r > 1.25 ? 'wide' : r < .8 ? 'tall' : 'square';
+}
 
 /* Text in [brackets] is a placeholder: dashed-underlined, so it is obvious what is still blank. */
 function Ph({ text }){
@@ -79,6 +107,15 @@ function GalleryRow({ hubId, label, pics, start, total, reduce, onOpen, onAll })
   );
 }
 
+/* the mosaic's order: the pictures, with each block slotted in at its `at` (or at the end if fewer pictures show) */
+function mosaicItems(pics, blocks){
+  var out = pics.map(function(p, i){ return { pic:p, index:i }; });
+  blocks.slice().sort(function(a, b){ return a.at - b.at; }).forEach(function(b){
+    out.splice(Math.min(b.at, out.length), 0, { block:b });
+  });
+  return out;
+}
+
 /* The Gallery: every picture on the site in one wall (see gallery.js for where they come from).
 
      node:  null for the whole site. Or the go:'gallery' leaf that opened it: then the wall is narrowed
@@ -105,8 +142,12 @@ export default function GalleryPage({ node, reduce, onClose, onGoToNode, onIndex
   var tagged = activeTag ? inHub.filter(function(p){ return p.tags.indexOf(activeTag) >= 0; }) : inHub;
   /* rows: the whole-site view with no part picked. The pictures are put in row order so the viewer
      steps through them the way they are laid out */
-  var rows = null, pics = tagged;
-  if (GALLERY_ROWS && !scope && !hub){
+  var rows = null, pics = tagged, blocks = null;
+  if (GALLERY_MOSAIC && !scope){
+    pics = onePerPage(tagged).slice(0, MOSAIC_MAX);
+    blocks = activeTag ? [] : BLOCKS.filter(function(b){ return !hub || b.hub === hub; });
+  }
+  if (GALLERY_ROWS && !GALLERY_MOSAIC && !scope && !hub){
     rows = []; pics = [];
     var placed = {};
     /* the last row takes whatever no part above has taken */
@@ -167,7 +208,33 @@ export default function GalleryPage({ node, reduce, onClose, onGoToNode, onIndex
             </div>
           )}
         </div>
-        {rows && rows.length
+        {blocks && pics.length
+          ? (
+            <div className="mosaic">
+              {mosaicItems(pics, blocks).map(function(it){
+                if (it.block){
+                  var b = it.block;
+                  return (
+                    <div key={b.id} className={'mo-block mo-' + b.kind + (b.color ? ' is-' + b.color : ' in-' + b.hub)}>
+                      {b.kind === 'number' && <><span className="mo-big" aria-hidden="true">{b.big}</span><span className="mo-line"><span className="sr-only">{b.big} </span>{b.line}</span></>}
+                      {b.kind === 'words' && <><span className="mo-label">{b.label}</span><span className="mo-line">{b.line}</span></>}
+                      {b.kind === 'quote' && <figure><blockquote><p>{b.line}</p></blockquote><figcaption>{b.credit}</figcaption></figure>}
+                    </div>
+                  );
+                }
+                var pc = it.pic, i = it.index;
+                return (
+                  <button type="button" key={pc.src} className={'mo-pic is-' + (i === 0 ? 'feature' : shapeOf(pc.src)) + (pc.hub ? ' in-' + pc.hub.id : '')}
+                    aria-label={'View larger: ' + pc.caption + (pc.page ? ', from ' + pc.page.label : '') + ', picture ' + (i + 1) + ' of ' + pics.length}
+                    onClick={function(e){ openPic(i, e.currentTarget); }}>
+                    <img src={thumbOf(pc.src)} onError={fullOnError(pc.src)} alt="" loading={i < 6 ? undefined : 'lazy'} />
+                    <span className="mo-cap" aria-hidden="true">{pc.page ? pc.page.label : pc.caption}</span>
+                  </button>
+                );
+              })}
+            </div>
+          )
+          : rows && rows.length
           ? (
             <div className="gal-rows">
               {rows.map(function(r){

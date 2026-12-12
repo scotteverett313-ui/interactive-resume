@@ -37,7 +37,15 @@ The site went from about 45 pages and three ways to browse to a small site where
 | 5 | Redirects for all 56 moved or parked addresses | `77cc5a43` |
 | 6 | Checks at three sizes (and a pager fix for 320px phones), docs brought up to date | (this commit) |
 
-## Gallery: rows by part of the brain (Dec 12)
+## Gallery: a mosaic with fewer pictures (Dec 12)
+
+- Scott on the rows: "The gallery is honstey just too much. Can just get a mosaic style with way less images. I like the filters. Add a few solid color blocks with simple text (similar to the teach page with "7course")."
+- The whole-site Gallery is now a mosaic: one picture per page (its first), at most 12 (`MOSAIC_MAX`), packed tight. The first picture is big; wide ones span two columns and tall ones two rows. Each shows its page's name on hover (always on touch screens).
+- Three solid blocks sit in the mosaic, all with words already on the site: Teach's "7 courses designed and taught" (teal), Build's "Things I make on my own time." (Build's color), and Teach's quote (salmon). They show with All and with their own part's filter, and hide while a tag is picked.
+- The filters work as before. "See it as a list" still has everything, and a level's own gallery keeps its wall.
+- The rows from earlier today are parked (`GALLERY_ROWS = false`). `GALLERY_MOSAIC = false` turns the mosaic off. The blocks are `BLOCKS` in `GalleryPage.js`.
+
+## Gallery: rows by part of the brain (Dec 12, parked the same day)
 
 - Scott: "Gallery page needs a layout update feels disconnected." He picked rows by part of the brain.
 - The whole-site Gallery now shows Work, Teach and Build as colored rows that scroll sideways, each in its hub color with a count. Pictures outside those three sit in a last row, "Everything else".
