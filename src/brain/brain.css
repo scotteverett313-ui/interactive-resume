@@ -973,6 +973,14 @@ html.brain-route ::selection{background:var(--ink);color:var(--ground)}
 #studioPage .sheet-in{gap:26px;padding-bottom:28px}
 .brain .work{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:start}
 .brain .work-say{display:flex;flex-direction:column;gap:18px}
+.brain .say-head{display:flex;flex-direction:column;gap:18px}
+.brain .say-head.has-char{display:grid;grid-template-columns:minmax(0,1fr) clamp(120px,13vw,168px);align-items:end;gap:20px}
+.brain .say-words{display:flex;flex-direction:column;gap:18px;min-width:0}
+/* Work with me character: the three poses share one box, cropped to the same baseline */
+.brain .studio-char{position:relative;aspect-ratio:466/760;width:100%;pointer-events:none;user-select:none}
+.brain .studio-char img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:bottom center;opacity:0;transform:scale(.94)}
+.brain .studio-char img.on{opacity:1;transform:none;animation:charPop .42s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes charPop{0%{opacity:0;transform:translateY(8px) scale(.9)}60%{opacity:1}100%{opacity:1;transform:none}}
 .brain .ways{list-style:none;margin:10px 0 0;padding:0;border-top:2px solid var(--ink)}
 .brain .ways li{border-bottom:1.5px solid var(--ink)}
 .brain .ways button{width:100%;display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;background:none;border:0;padding:18px 0;cursor:pointer}
@@ -1124,6 +1132,9 @@ html.brain-route ::selection{background:var(--ink);color:var(--ground)}
   .brain .sheet-in{padding-right:56px;padding-left:18px;gap:44px}
   .brain .work{grid-template-columns:minmax(0,1fr);gap:28px}
   .brain .ways .go{display:none}
+  /* on a phone he sits smaller, above the title */
+  .brain .say-head.has-char{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:6px}
+  .brain .say-head.has-char .studio-char{width:86px}
 }
 @media (prefers-reduced-motion:reduce){
   #fabric .fab-breathe{animation:none!important;transform:none!important}
@@ -1131,6 +1142,7 @@ html.brain-route ::selection{background:var(--ink);color:var(--ground)}
   .brain .open-dot,#levelCards,#menuCard,#menuCard.as-bubble{animation:none}
   .brain .grain,#hint span.line,#mapTitle,#homeTitle .bubble,.brain .sheet,.brain .sticker-art,.brain .mark,#viewer,#viewer .viewer-stage img{animation:none}
   .brain,.brain *{transition:none!important}
+  .brain .studio-char img.on{animation:none}
 }
 
 /* with Scott's face beside the status, Just the work goes short a little sooner so the two chips still fit */
