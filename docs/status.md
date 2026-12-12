@@ -37,6 +37,14 @@ The site went from about 45 pages and three ways to browse to a small site where
 | 5 | Redirects for all 56 moved or parked addresses | `77cc5a43` |
 | 6 | Checks at three sizes (and a pager fix for 320px phones), docs brought up to date | (this commit) |
 
+## Scott's line moves to the bottom left corner (Dec 12)
+Scott: "Im not a fan of the character with captions position. Needs a better solution." He picked "Face in the corner".
+- On a `rich` level (Work, Build), the face and speech bubble no longer sit under the breadcrumbs. Nothing sits under the trail there now, so the title is higher.
+- His face sits bottom left, beside Open for work (CornerSays.js, inside #siteBar). Arriving on a level, the line pops up over the face for 5 seconds, then tucks away. Tapping the face, hovering it, or tabbing to it shows the line again.
+- Opening and closing a page over the level does not repeat the line; a new level does.
+- With the face there, Just the work shortens to "The work →" at 400px and under, so both chips fit.
+- Parked, not deleted: `SAYS_IN_CORNER` in Crumbs.js. false brings back the face and bubble under the trail.
+
 ## SE|Design: clients in a sideways row (Dec 11)
 
 Scott, Dec 9: "SE|design "Clients" can side Scroll through 4-5 Projects Picture reveals on hover and select", picked on Dec 11, then "Show all 5 now". Built on the `clients-side-scroll` branch for review; `brain` and `main` untouched until he says merge.

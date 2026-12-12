@@ -878,6 +878,22 @@ html.brain-route ::selection{background:var(--ink);color:var(--ground)}
   bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:6;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
 #siteBar .chip-btn{pointer-events:auto;min-height:0;height:44px;padding:0 16px;box-sizing:border-box;display:inline-flex;align-items:center;white-space:nowrap}
 #siteBar .jw-short{display:none}
+/* Scott's face beside the status on a rich level (CornerSays.js); his line pops up over it on arrival, then tucks away */
+#siteBar .sb-left{display:flex;align-items:center;gap:8px;min-width:0}
+#cornerSays{position:relative;flex:0 0 auto;pointer-events:none}
+#cornerSays .who{pointer-events:auto;display:block;width:44px;height:44px;padding:0;border-radius:50%;overflow:hidden;border:2.5px solid var(--ink);
+  background:var(--hub);box-shadow:3px 4px 0 var(--ink);cursor:pointer;box-sizing:border-box}
+#cornerSays .who img{display:block;width:54px;max-width:none;margin:-3px 0 0 -4px}
+#cornerSays .who:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#cornerSays p{position:absolute;left:-2px;bottom:calc(100% + 16px);width:max-content;max-width:min(360px,calc(100vw - 40px));margin:0;padding:9px 14px 10px;
+  border:2.5px solid var(--ink);border-radius:16px 18px 15px 18px / 17px 15px 18px 16px;background:var(--ground);box-shadow:3px 4px 0 var(--ink);
+  font-family:var(--body);font-size:14px;line-height:19px;font-weight:500;color:var(--ink);
+  opacity:0;transform:translateY(8px) scale(.96);transform-origin:20px 100%;transition:opacity .25s ease,transform .25s ease}
+/* the tail points down at the face */
+#cornerSays p::before{content:'';position:absolute;left:16px;bottom:-8.5px;width:12px;height:12px;background:var(--ground);
+  border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(45deg)}
+#cornerSays.open p,#cornerSays .who:focus-visible + p{opacity:1;transform:none}
+@media (hover:hover){ #cornerSays .who:hover + p{opacity:1;transform:none} }
 #themeToggle{position:absolute;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:10;
   width:44px;height:44px;min-height:0;padding:0;display:grid;place-items:center;box-sizing:border-box}
 
@@ -1078,6 +1094,9 @@ html.brain-route ::selection{background:var(--ink);color:var(--ground)}
   #siteBar .chip-btn{padding:0 12px;font-size:13px;height:40px}
   #themeToggle{width:40px;height:40px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}
   #siteBar{right:calc(62px + env(safe-area-inset-right,0px))}
+  #cornerSays .who{width:40px;height:40px}
+  #cornerSays .who img{width:49px;margin:-3px 0 0 -4px}
+  #cornerSays p{font-size:13.5px;line-height:18px;padding:8px 12px 9px;bottom:calc(100% + 14px)}
   #hint{bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   #pickHint{bottom:calc(70px + env(safe-area-inset-bottom,0px))}
   /* the speech bubble menu goes under the Close button, the full width of the screen */
@@ -1112,6 +1131,11 @@ html.brain-route ::selection{background:var(--ink);color:var(--ground)}
   .brain,.brain *{transition:none!important}
 }
 
+/* with Scott's face beside the status, Just the work goes short a little sooner so the two chips still fit */
+@media (max-width:400px){
+  #siteBar .sb-left ~ #justWork .jw-full{display:none}
+  #siteBar .sb-left ~ #justWork .jw-short{display:inline}
+}
 /* the narrowest phones: Just the work says just "Work" */
 @media (max-width:350px){
   #siteBar .jw-full{display:none}
