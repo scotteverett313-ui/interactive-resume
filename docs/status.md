@@ -37,6 +37,28 @@ The site went from about 45 pages and three ways to browse to a small site where
 | 5 | Redirects for all 56 moved or parked addresses | `77cc5a43` |
 | 6 | Checks at three sizes (and a pager fix for 320px phones), docs brought up to date | (this commit) |
 
+## Dark mode button parked (Dec 12)
+
+- Scott: "Remove the Darkmode button." The round button in the bottom-right corner is parked (`THEME_TOGGLE_PARKED` in `ThemeToggle.js`).
+- Light and dark mode both stay. The site still follows the visitor's device, a choice made before is still remembered, and `?theme=light` or `?theme=dark` still works.
+
+## Gallery: a mosaic with fewer pictures (Dec 12)
+
+- Scott on the rows: "The gallery is honstey just too much. Can just get a mosaic style with way less images. I like the filters. Add a few solid color blocks with simple text (similar to the teach page with "7course")."
+- The whole-site Gallery is now a mosaic: one picture per page (its first), at most 12 (`MOSAIC_MAX`), packed tight. The first picture is big; wide ones span two columns and tall ones two rows. Each shows its page's name on hover (always on touch screens).
+- Three solid blocks sit in the mosaic, all with words already on the site: Teach's "7 courses designed and taught" (teal), Build's "Things I make on my own time." (Build's color), and Teach's quote (salmon). They show with All and with their own part's filter, and hide while a tag is picked.
+- The filters work as before. "See it as a list" still has everything, and a level's own gallery keeps its wall.
+- The rows from earlier today are parked (`GALLERY_ROWS = false`). `GALLERY_MOSAIC = false` turns the mosaic off. The blocks are `BLOCKS` in `GalleryPage.js`.
+
+## Gallery: rows by part of the brain (Dec 12, parked the same day)
+
+- Scott: "Gallery page needs a layout update feels disconnected." He picked rows by part of the brain.
+- The whole-site Gallery now shows Work, Teach and Build as colored rows that scroll sideways, each in its hub color with a count. Pictures outside those three sit in a last row, "Everything else".
+- Pictures keep their real shape (sizes from `picsizes.js`), stay in color, and carry their page's name under them. Pressing one opens the viewer, which steps through in row order.
+- Each row has back and on arrows and "See all", which opens that part as a full wall (the same as its filter chip). The arrow keys move picture to picture. On a phone the rows swipe and the arrow buttons hide.
+- The tag chips still narrow every row. A level's own gallery keeps the single wall.
+- To park the rows, set `GALLERY_ROWS = false` in `GalleryPage.js`.
+
 ## Work with me: the character reacts to your pick (Dec 12)
 
 - Scott stands beside the title on Work with me. He waves when the page opens.
