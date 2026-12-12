@@ -37,6 +37,11 @@ The site went from about 45 pages and three ways to browse to a small site where
 | 5 | Redirects for all 56 moved or parked addresses | `77cc5a43` |
 | 6 | Checks at three sizes (and a pager fix for 320px phones), docs brought up to date | (this commit) |
 
+## Dark mode button parked (Dec 12)
+
+- Scott: "Remove the Darkmode button." The round button in the bottom-right corner is parked (`THEME_TOGGLE_PARKED` in `ThemeToggle.js`).
+- Light and dark mode both stay. The site still follows the visitor's device, a choice made before is still remembered, and `?theme=light` or `?theme=dark` still works.
+
 ## Gallery: a mosaic with fewer pictures (Dec 12)
 
 - Scott on the rows: "The gallery is honstey just too much. Can just get a mosaic style with way less images. I like the filters. Add a few solid color blocks with simple text (similar to the teach page with "7course")."

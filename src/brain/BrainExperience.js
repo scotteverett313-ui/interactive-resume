@@ -21,7 +21,7 @@ import WorkScroll from './WorkScroll';
 import Splash, { wantSplash } from './Splash';
 import { pathFor, parsePath, titleFor, settle, sheetFor, lineOf } from './routes';
 import { PALETTES, paletteVars } from './palettes';
-import ThemeToggle, { readThemeChoice, saveThemeChoice } from './ThemeToggle';
+import ThemeToggle, { readThemeChoice, saveThemeChoice, THEME_TOGGLE_PARKED } from './ThemeToggle';
 import { STATUS } from './studio';
 import Fabric, { FABRIC } from './Fabric';
 import Static from './Static';
@@ -390,7 +390,7 @@ export default function BrainExperience(){
               <span className="jw-full" aria-hidden="true">Just the work →</span><span className="jw-short" aria-hidden="true">The work →</span>
             </button>
           </div>
-          <ThemeToggle mode={mode} onToggle={toggleTheme} />
+          {!THEME_TOGGLE_PARKED && <ThemeToggle mode={mode} onToggle={toggleTheme} />}
           {tries.panel && <TryPanel on={tries.on} onChange={setTry} onHide={function(){ hidePanel(); setTries(function(t){ return { on:t.on, panel:false }; }); }} />}
           {/* the depth dots are for the intro and the map; a page or a full-screen page has its own way back */}
           {!page.node && !sheet && (

@@ -16,6 +16,10 @@ import React from 'react';
 
 var KEY = 'brain-theme';
 
+/* Dec 12, Scott: "Remove the Darkmode button". The button is parked: the site keeps following the device
+   (and a choice made before, or ?theme=), there is just no button to switch. Set false to bring it back. */
+export var THEME_TOGGLE_PARKED = true;
+
 /* the visitor's own choice, or null if they have not made one */
 export function readThemeChoice(){
   try {
