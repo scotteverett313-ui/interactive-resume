@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { INDEX, WORK_SCROLL } from './content';
+import { INDEX, WORK_SCROLL, ROOT, hubName } from './content';
+import { thumbOf, fullOnError } from './gallery';
 import { slugOf, INDEX_PATH } from './routes';
 import ProjectView, { picsOf } from './ProjectView';
 import PictureViewer from './PictureViewer';
@@ -19,18 +20,45 @@ import PictureViewer from './PictureViewer';
      onGoToNode:  leave for a node (the "‹ Work" link, Go deeper)
      onAction:    the project's button (Work with me)
      siteTitle:   the site's name, for the tab title as the project changes */
+/* The card grid (Dec 12, Scott: "Just the work scrolls too much and focuses on just Civilla work first"):
+   one card per project with the Gallery's Work / Build / Teach filters. A card opens that project's page, and
+   Next on the page carries on through the cards on show. Civilla's own pages stay inside Civilla's card.
+   Which projects lead: INDEX.gridLead in content.js. false brings back the one long scroll (parked below) */
+export var WORK_GRID = true;
+
+var SUB_IDS = {};
+WORK_SCROLL.forEach(function(n){ (n.subs || []).forEach(function(s){ SUB_IDS[s.id] = true; }); });
+var GRID = (function(){
+  var top = WORK_SCROLL.filter(function(n){ return !SUB_IDS[n.id]; });
+  var lead = (INDEX.gridLead || []).map(function(id){ return top.filter(function(n){ return n.id === id; })[0]; }).filter(Boolean);
+  return lead.concat(top.filter(function(n){ return lead.indexOf(n) < 0; }));
+})();
+var GRID_HUBS = ROOT.kids.filter(function(h){ return INDEX.hubs.indexOf(h.id) >= 0 && GRID.some(function(n){ return n.hub && n.hub.id === h.id; }); });
+
+/* a project's picture for its card: its lead picture, or its case study's hero */
+function leadOf(n){
+  var p = n.page || {}, hero = p.study && p.study.hero && p.study.hero.src;
+  return p.image || hero || null;
+}
+
 export default function WorkScroll({ at, reduce, onClose, onGoToNode, onAction, siteTitle }){
   var ref = useRef(null), currentRef = useRef(null);
   /* the picture viewer: which project, which picture, and the button that opened it */
   var [view, setView] = useState(null), openerRef = useRef(null);
   var projects = WORK_SCROLL;
+  /* the grid's filter: a part of the brain's id, or null for all of them */
+  var [hub, setHub] = useState(null);
+  var cards = hub ? GRID.filter(function(n){ return n.hub && n.hub.id === hub; }) : GRID;
 
   /* opening: focus the page's title, and go to the project asked for (or the top) */
   useEffect(function(){
     var el = ref.current; if (!el) return;
-    var start = at && el.querySelector('#w-' + at);
+    var start = at && el.querySelector((WORK_GRID ? '#wg-' : '#w-') + at);
     el.scrollTop = 0;
-    if (start){
+    if (start && WORK_GRID){
+      start.focus({ preventScroll:true });
+      start.scrollIntoView({ block:'center' });
+    } else if (start){
       /* by layout, not on screen, so the page's own slide-in does not throw it off */
       var y = 0; for (var e = start; e && e !== el; e = e.offsetParent) y += e.offsetTop;
       el.scrollTop = y;
@@ -44,7 +72,7 @@ export default function WorkScroll({ at, reduce, onClose, onGoToNode, onAction, 
   /* as you scroll: the project whose section holds the line a third of the way down the screen is the one
      on screen. Its address goes in the bar, and its title arrives */
   useEffect(function(){
-    var el = ref.current; if (!el) return;
+    var el = ref.current; if (!el || WORK_GRID) return;
     var sections = [].slice.call(el.querySelectorAll('.pj-in-scroll'));
     var frame = 0;
     function check(){
@@ -84,8 +112,20 @@ export default function WorkScroll({ at, reduce, onClose, onGoToNode, onAction, 
         <div className="ws-head">
           <button className="chip-btn" type="button" onClick={onClose}>← Back to brain</button>
           <h1 id="wsTitle" tabIndex={-1}>{INDEX.title}</h1>
-          <p className="lede">{INDEX.intro}</p>
-          <ol className="ws-list" aria-label="The projects">
+          <p className="lede">{WORK_GRID ? INDEX.gridIntro : INDEX.intro}</p>
+          {WORK_GRID && (
+            <div className="filters" role="group" aria-label="Filter by part of the brain">
+              <button type="button" className="chip-btn" aria-pressed={!hub} onClick={function(){ setHub(null); }}>All</button>
+              {GRID_HUBS.map(function(h){
+                return (
+                  <button type="button" className={'chip-btn in-' + h.id} key={h.id} aria-pressed={hub === h.id} onClick={function(){ setHub(h.id); }}>
+                    <i aria-hidden="true" />{h.label}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+          {!WORK_GRID && <ol className="ws-list" aria-label="The projects">
             {projects.map(function(n){
               return (
                 <li key={n.id}>
@@ -97,9 +137,31 @@ export default function WorkScroll({ at, reduce, onClose, onGoToNode, onAction, 
                 </li>
               );
             })}
-          </ol>
+          </ol>}
         </div>
-        {projects.map(function(n){
+        {WORK_GRID && (
+          <ul className="wg" aria-label={hub ? hubName(hub) + ' projects' : 'The projects'}>
+            {cards.map(function(n, i){
+              var src = leadOf(n), line = n.blurb || (n.page && n.page.lede) || '';
+              var seq = { pages:cards.map(function(c){ return { node:c, name:c.label }; }), soft:false };
+              return (
+                <li key={n.id} className={n.hub ? 'in-' + n.hub.id : ''}>
+                  <button type="button" className="wg-card" id={'wg-' + slugOf(n)} onClick={function(){ onGoToNode(n, seq); }}>
+                    <span className="wg-pic">
+                      {src && <img src={thumbOf(src)} onError={fullOnError(src)} alt="" loading={i < 6 ? undefined : 'lazy'} />}
+                    </span>
+                    <span className="wg-words">
+                      {n.hub && <span className="wg-part"><i aria-hidden="true" />{n.hub.label}</span>}
+                      <span className="wg-name">{n.label}</span>
+                      {line && <span className="wg-line">{line}</span>}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+        {!WORK_GRID && projects.map(function(n){
           var pics = picsOf(n);
           return (
             <ProjectView key={n.id} n={n} H="h2" titleId={'ws-' + n.id} sectionId={'w-' + slugOf(n)} className="pj-in-scroll"
