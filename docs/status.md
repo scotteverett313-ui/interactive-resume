@@ -37,6 +37,32 @@ The site went from about 45 pages and three ways to browse to a small site where
 | 5 | Redirects for all 56 moved or parked addresses | `77cc5a43` |
 | 6 | Checks at three sizes (and a pager fix for 320px phones), docs brought up to date | (this commit) |
 
+## Scott's line moves to the bottom left corner (Dec 12)
+Scott: "Im not a fan of the character with captions position. Needs a better solution." He picked "Face in the corner".
+- On a `rich` level (Work, Build), the face and speech bubble no longer sit under the breadcrumbs. Nothing sits under the trail there now, so the title is higher.
+- His face sits bottom left, beside Open for work (CornerSays.js, inside #siteBar). Arriving on a level, the line pops up over the face for 5 seconds, then tucks away. Tapping the face, hovering it, or tabbing to it shows the line again.
+- Opening and closing a page over the level does not repeat the line; a new level does.
+- With the face there, Just the work shortens to "The work →" at 400px and under, so both chips fit.
+- Parked, not deleted: `SAYS_IN_CORNER` in Crumbs.js. false brings back the face and bubble under the trail.
+
+## SE|Design: clients in a sideways row (Dec 11)
+
+Scott, Dec 9: "SE|design "Clients" can side Scroll through 4-5 Projects Picture reveals on hover and select", picked on Dec 11, then "Show all 5 now". Built on the `clients-side-scroll` branch for review; `brain` and `main` untouched until he says merge.
+
+- **One row:** the SE|Design page is one sideways row under the heading "Clients" instead of big cards with KRW in a small "More" row below. `row:'Clients'` on the `sedesign` node in content.js; `ClientRow.js`, read by HubPage.js; "SE|Design's clients in one sideways row" in brain.css. Take `row` off to get the old cards back.
+- **Order:** Miss G, Martez Hurd, Robear Detroit, Micro Money Management, then KRW Branding (the tree's order, More last).
+- **Picture reveal:** each client rests as a solid blob in Work's black with its name and line. With a mouse the picture opens out through the blob on hover and a click opens the page; with a finger the first tap shows the picture and a second opens it; with the keyboard focus shows it, Enter opens it and the arrow keys move along the row. The name moves onto a paper label while the picture shows. Two round buttons and dots under the row step through it. Reduced motion: no glide, no reveal animation.
+- **All 5 show:** Miss G and Martez Hurd still have [brackets] in their words, so the waiting rule would hold them back. `shown:true` on each lets them show now, brackets and all (dashed underline). Take it off to hold one back again. They also show on Just the work and the Work list now, since those follow the same rule.
+- Not checked here: the build (no packages installed in this session); the Vercel preview build is the check.
+
+## Go deeper rows parked on every hub page (Dec 11)
+
+Scott, Dec 11: "I want remove all go deeper under the blogs on all pages" (blobs). On the `clients-side-scroll` branch with the client row.
+
+- No hub page shows the small row under its big cards now: Build's Go deeper (VaultMark) and Teach's small card (Digital guides) are gone, as Work's already was. Parked, not deleted: `SMALL_ROWS_PARKED = true` in HubPage.js; false brings them back.
+- VaultMark still has its page and address, and shows in Just the work. Digital guides was "Coming soon"; UofM Flint's page keeps its own guides button.
+- Civilla's project page keeps its own Go deeper list (Scott, Dec 11: "Selection throught the civilla work is fine").
+
 ## Work: Go deeper row parked (Dec 11)
 
 Scott, Dec 9: "remove go deeper in the Work section", picked on Dec 11. Built on the `remove-go-deeper` branch for review; `brain` and `main` untouched until he says merge.

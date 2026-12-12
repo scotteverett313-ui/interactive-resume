@@ -1,6 +1,7 @@
 import React, { useEffect, useLayoutEffect, useRef } from 'react';
 import { only } from './content';
 import PlaceholderIcon from './icons';
+import ClientRow from './ClientRow';
 
 /* A hub page (Nov 30, Part 4): what Work, Teach and Build (and a level inside one, like SE|Design) look like
    instead of the map. One big blob card per thing inside: Scott's drawn icon, the title, a quick description.
@@ -68,6 +69,11 @@ var SHAPES = [
 
 var ready = function(url){ return !!url && !/\[/.test(url); };
 
+/* parked (Dec 11, Scott: "I want remove all go deeper under the blobs on all pages"): no hub page shows the small
+   "Go deeper" / "More" row under its big cards (Build's VaultMark, Teach's Digital guides). The pages stay at their
+   addresses and in Just the work. Civilla's project page keeps its own Go deeper list. false brings the rows back */
+var SMALL_ROWS_PARKED = true;
+
 function Card({ n, i, small, onOpen }){
   var icon = n.icon || (n.page && n.page.icon);
   /* a picture instead of the icon: a node's card picture, or an extra's own (UofM Flint, the Digital guides) */
@@ -133,11 +139,16 @@ export default function HubPage({ node, active, reduce, onOpen }){
         {/* the level's blurb (site-content.md). Without a narrator line of its own the bubble above already says the
             blurb, so it shows here only when the bubble says something else (Work) */}
         {node.blurb && node.says && !bracketed(node.blurb) && node.blurb !== node.says && <p className="hp-blurb">{node.blurb}</p>}
-        <ul className={'hp-big' + (c.big.length === 1 ? ' one' : '')}>
-          {c.big.map(function(n, i){ return <Card key={n.id} n={n} i={i} onOpen={onOpen} />; })}
-        </ul>
-        {/* a level can park its small row (Work, Dec 11: `deeperParked` in content.js) */}
-        {c.small.length > 0 && !node.deeperParked && (
+        {/* a level with `row` (SE|Design, Dec 11) shows all its pages, More's included, in one sideways row */}
+        {node.row && <ClientRow cards={c.big.concat(c.small)} title={node.row} shapes={SHAPES} lineOf={lineOf} Ph={Ph} reduce={reduce} onOpen={onOpen} />}
+        {!node.row && (
+          <ul className={'hp-big' + (c.big.length === 1 ? ' one' : '')}>
+            {c.big.map(function(n, i){ return <Card key={n.id} n={n} i={i} onOpen={onOpen} />; })}
+          </ul>
+        )}
+        {/* a level can park its small row (Work, Dec 11: `deeperParked` in content.js); SMALL_ROWS_PARKED parks it
+            on every hub page */}
+        {c.small.length > 0 && !SMALL_ROWS_PARKED && !node.deeperParked && !node.row && (
           <section className="hp-small" aria-label={moreName}>
             <h2>{moreName}</h2>
             <ul>

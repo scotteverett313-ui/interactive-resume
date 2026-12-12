@@ -224,6 +224,63 @@ html.brain-route ::selection{background:var(--ink);color:var(--ground)}
   #hubPage .hub-card{animation:none}
 }
 
+/* SE|Design's clients in one sideways row (ClientRow.js, Dec 11). Each client is a solid blob with its name; its
+   picture opens through the blob on hover, on focus and on a first tap (.shown). The next card peeks in at the edge,
+   so the row reads as something to scroll */
+#hubPage .hp-row{margin-top:4px}
+#hubPage .hp-row h2{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;margin:0 0 14px;
+  text-shadow:0 0 2px var(--ground),0 0 5px var(--ground),0 0 9px var(--ground)}
+#hubPage .hp-row .cr-rail{display:flex;gap:clamp(18px,2.4vw,30px);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
+  margin:0 calc(-1 * max(88px,env(safe-area-inset-right,0px))) 0 calc(-1 * max(28px,env(safe-area-inset-left,0px)));
+  padding:10px max(88px,env(safe-area-inset-right,0px)) 22px max(28px,env(safe-area-inset-left,0px));
+  scroll-padding-left:max(28px,env(safe-area-inset-left,0px));scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+#hubPage .hp-row .cr-rail::-webkit-scrollbar{display:none}
+#hubPage .cr-item{flex:0 0 auto;width:clamp(250px,27vw,340px);scroll-snap-align:start;display:flex;
+  animation:hc-in .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i) * 70ms)}
+#hubPage .cr-card{flex:1;aspect-ratio:4 / 5;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;text-align:left;
+  font:inherit;cursor:pointer;padding:0;border:3px solid var(--ink);border-radius:var(--shape);background:var(--hub);color:var(--hub-text);
+  box-shadow:6px 7px 0 var(--ink);transition:transform .25s cubic-bezier(.3,1.5,.5,1),box-shadow .25s ease}
+/* the picture waits as a point in the middle of the blob and opens out to fill it */
+#hubPage .cr-pic{position:absolute;inset:0;clip-path:circle(0% at 50% 46%);transition:clip-path .55s cubic-bezier(.3,.8,.2,1)}
+#hubPage .cr-pic img{display:block;width:100%;height:100%;object-fit:cover}
+#hubPage .cr-words{position:relative;display:flex;flex-direction:column;gap:8px;padding:0 15% 22% 14%;transition:color .3s ease}
+#hubPage .cr-title{font-family:var(--display);font-weight:800;font-size:clamp(28px,2.8vw,40px);line-height:.95;letter-spacing:-.02em}
+#hubPage .cr-line{font-size:15px;line-height:1.4;max-width:26ch}
+#hubPage .cr-line .ph{color:inherit;opacity:.8;text-decoration:underline dashed 1.5px;text-underline-offset:4px}
+#hubPage .cr-go{position:absolute;top:13%;right:16%;font-size:26px;line-height:1;transition:opacity .3s ease}
+/* open: the picture fills the blob, and the name sits on a paper label at its foot so it still reads */
+#hubPage .cr-item.shown .cr-pic,#hubPage .cr-card:focus-visible .cr-pic{clip-path:circle(75% at 50% 46%)}
+#hubPage .cr-item.shown .cr-words,#hubPage .cr-card:focus-visible .cr-words{color:var(--ink)}
+#hubPage .cr-item.shown .cr-words > *,#hubPage .cr-card:focus-visible .cr-words > *{background:var(--paper);box-shadow:0 0 0 6px var(--paper);border-radius:2px;width:fit-content}
+#hubPage .cr-item.shown .cr-line,#hubPage .cr-card:focus-visible .cr-line{display:none}
+#hubPage .cr-item.shown .cr-go,#hubPage .cr-card:focus-visible .cr-go{opacity:0}
+#hubPage .cr-item.no-pic .cr-words > *{background:none!important;box-shadow:none!important}
+@media (hover:hover){
+  #hubPage .cr-card:hover{transform:translate(-2px,-3px) rotate(-.6deg);box-shadow:9px 11px 0 var(--ink)}
+  #hubPage .cr-card:hover .cr-pic{clip-path:circle(75% at 50% 46%)}
+  #hubPage .cr-card:hover .cr-words{color:var(--ink)}
+  #hubPage .cr-card:hover .cr-words > *{background:var(--paper);box-shadow:0 0 0 6px var(--paper);border-radius:2px;width:fit-content}
+  #hubPage .cr-card:hover .cr-line{display:none}
+  #hubPage .cr-card:hover .cr-go{opacity:0}
+}
+#hubPage .cr-card:focus-visible{outline:3px solid var(--ink);outline-offset:6px}
+#hubPage .cr-foot{display:flex;align-items:center;gap:14px;margin-top:6px}
+#hubPage .cr-foot .chip-btn{min-height:0;width:44px;height:44px;padding:0;display:grid;place-items:center;font-size:18px;box-sizing:border-box}
+#hubPage .cr-foot .chip-btn[disabled]{opacity:.35;cursor:default}
+#hubPage .cr-dots{display:flex;gap:8px}
+#hubPage .cr-dots i{display:block;width:9px;height:9px;border-radius:50%;border:2px solid var(--ink);box-sizing:border-box;transition:background .2s,transform .2s}
+#hubPage .cr-dots i.on{background:var(--ink);transform:scale(1.2)}
+@media (max-width:700px){
+  #hubPage .hp-row .cr-rail{margin:0 calc(-1 * max(60px,env(safe-area-inset-right,0px))) 0 -16px;
+    padding:8px max(60px,env(safe-area-inset-right,0px)) 18px 16px;scroll-padding-left:16px}
+  #hubPage .cr-item{width:min(300px,calc(100vw - 110px))}
+}
+#hubPage.still .cr-item{animation:none}
+@media (prefers-reduced-motion:reduce){
+  #hubPage .cr-item{animation:none}
+  #hubPage .cr-card,#hubPage .cr-pic,#hubPage .cr-words,#hubPage .cr-go,#hubPage .cr-dots i{transition:none}
+}
+
 /* the map has no ground of its own: the fabric (below) shows through it */
 #mapLayer{position:absolute;inset:0;background:transparent;opacity:0;pointer-events:none}
 /* once the intro is over, the character is gone for good (the timeline has already faded it), so nothing of it
@@ -821,6 +878,22 @@ html.brain-route ::selection{background:var(--ink);color:var(--ground)}
   bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:6;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
 #siteBar .chip-btn{pointer-events:auto;min-height:0;height:44px;padding:0 16px;box-sizing:border-box;display:inline-flex;align-items:center;white-space:nowrap}
 #siteBar .jw-short{display:none}
+/* Scott's face beside the status on a rich level (CornerSays.js); his line pops up over it on arrival, then tucks away */
+#siteBar .sb-left{display:flex;align-items:center;gap:8px;min-width:0}
+#cornerSays{position:relative;flex:0 0 auto;pointer-events:none}
+#cornerSays .who{pointer-events:auto;display:block;width:44px;height:44px;padding:0;border-radius:50%;overflow:hidden;border:2.5px solid var(--ink);
+  background:var(--hub);box-shadow:3px 4px 0 var(--ink);cursor:pointer;box-sizing:border-box}
+#cornerSays .who img{display:block;width:54px;max-width:none;margin:-3px 0 0 -4px}
+#cornerSays .who:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#cornerSays p{position:absolute;left:-2px;bottom:calc(100% + 16px);width:max-content;max-width:min(360px,calc(100vw - 40px));margin:0;padding:9px 14px 10px;
+  border:2.5px solid var(--ink);border-radius:16px 18px 15px 18px / 17px 15px 18px 16px;background:var(--ground);box-shadow:3px 4px 0 var(--ink);
+  font-family:var(--body);font-size:14px;line-height:19px;font-weight:500;color:var(--ink);
+  opacity:0;transform:translateY(8px) scale(.96);transform-origin:20px 100%;transition:opacity .25s ease,transform .25s ease}
+/* the tail points down at the face */
+#cornerSays p::before{content:'';position:absolute;left:16px;bottom:-8.5px;width:12px;height:12px;background:var(--ground);
+  border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(45deg)}
+#cornerSays.open p,#cornerSays .who:focus-visible + p{opacity:1;transform:none}
+@media (hover:hover){ #cornerSays .who:hover + p{opacity:1;transform:none} }
 #themeToggle{position:absolute;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:10;
   width:44px;height:44px;min-height:0;padding:0;display:grid;place-items:center;box-sizing:border-box}
 
@@ -1021,6 +1094,9 @@ html.brain-route ::selection{background:var(--ink);color:var(--ground)}
   #siteBar .chip-btn{padding:0 12px;font-size:13px;height:40px}
   #themeToggle{width:40px;height:40px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}
   #siteBar{right:calc(62px + env(safe-area-inset-right,0px))}
+  #cornerSays .who{width:40px;height:40px}
+  #cornerSays .who img{width:49px;margin:-3px 0 0 -4px}
+  #cornerSays p{font-size:13.5px;line-height:18px;padding:8px 12px 9px;bottom:calc(100% + 14px)}
   #hint{bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   #pickHint{bottom:calc(70px + env(safe-area-inset-bottom,0px))}
   /* the speech bubble menu goes under the Close button, the full width of the screen */
@@ -1055,6 +1131,11 @@ html.brain-route ::selection{background:var(--ink);color:var(--ground)}
   .brain,.brain *{transition:none!important}
 }
 
+/* with Scott's face beside the status, Just the work goes short a little sooner so the two chips still fit */
+@media (max-width:400px){
+  #siteBar .sb-left ~ #justWork .jw-full{display:none}
+  #siteBar .sb-left ~ #justWork .jw-short{display:inline}
+}
 /* the narrowest phones: Just the work says just "Work" */
 @media (max-width:350px){
   #siteBar .jw-full{display:none}

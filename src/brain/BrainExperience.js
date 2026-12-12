@@ -5,7 +5,8 @@ import Intro from './Intro';
 import BrainMap from './BrainMap';
 import NodePage from './NodePage';
 import DotNav from './DotNav';
-import Crumbs from './Crumbs';
+import Crumbs, { saysOf, SAYS_IN_CORNER } from './Crumbs';
+import CornerSays from './CornerSays';
 import Menu from './Menu';
 import StudioPage from './StudioPage';
 import NotesPage from './NotesPage';
@@ -296,6 +297,15 @@ export default function BrainExperience(){
     return function(){ clearTimeout(id); };
   }, [wantCards, level, reduce]);
 
+  /* Scott's line on a rich level (content.js), said from the bottom left corner (CornerSays.js) */
+  var cornerSays = saysOf(done && !atTop, stack);
+  var statusBtn = (
+    <button id="statusBtn" className="chip-btn" type="button" onClick={openStudio}
+      aria-label={STATUS.open ? STATUS.label + '. Work with me' : 'Work with me'}>
+      {STATUS.open && <i className="open-dot" aria-hidden="true" />}{STATUS.open ? STATUS.label : 'Work with me'}
+    </button>
+  );
+
   return (
     <div className="brain" data-scheme={palette.scheme} style={vars}>
       <section id="intro" ref={sectionRef} className={done ? 'done' : undefined} aria-label="Intro">
@@ -369,10 +379,13 @@ export default function BrainExperience(){
             onSkip={finishIntro} onReplay={replayIntro} />
           {/* along the bottom: the status, which opens Work with me, and Just the work. Pages cover them */}
           <div id="siteBar" hidden={!!page.node}>
-            <button id="statusBtn" className="chip-btn" type="button" onClick={openStudio}
-              aria-label={STATUS.open ? STATUS.label + '. Work with me' : 'Work with me'}>
-              {STATUS.open && <i className="open-dot" aria-hidden="true" />}{STATUS.open ? STATUS.label : 'Work with me'}
-            </button>
+            {/* Scott's face sits beside the status on a rich level, and his line pops up over it */}
+            {SAYS_IN_CORNER && cornerSays
+              ? <div className="sb-left">
+                  <CornerSays says={cornerSays} levelId={stack[stack.length - 1].id} hubId={stack[stack.length - 1].hub.id} />
+                  {statusBtn}
+                </div>
+              : statusBtn}
             <button id="justWork" className="chip-btn" type="button" onClick={openIndex} aria-label="Just the work">
               <span className="jw-full" aria-hidden="true">Just the work →</span><span className="jw-short" aria-hidden="true">The work →</span>
             </button>
