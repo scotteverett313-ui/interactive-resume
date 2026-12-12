@@ -1034,6 +1034,33 @@ html.brain-route ::selection{background:var(--ink);color:var(--ground)}
   .brain .wall img{filter:grayscale(1);transition:filter .28s ease}
   .brain .wall button:hover img,.brain .wall button:focus-visible img{filter:none}
 }
+/* Gallery rows by part of the brain (Dec 12): a colored band per part, pictures in their real shape */
+.brain .gal-rows{display:flex;flex-direction:column;gap:clamp(22px,3vw,34px)}
+.brain .gal-row{--gal-h:clamp(190px,22vw,280px);border-radius:22px;padding:18px 0 20px 20px;
+  background:color-mix(in srgb,var(--hub,var(--ink)) 16%,transparent);box-shadow:inset 0 0 0 2px var(--ink)}
+.brain .gal-row.no-hub{background:var(--ground)}
+.brain .gal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-right:20px;margin-bottom:14px}
+.brain .gal-head h2{display:flex;align-items:center;gap:10px;margin:0;font-family:var(--display);font-weight:800;font-size:clamp(24px,2.6vw,34px);letter-spacing:-.01em;text-transform:none}
+.brain .gal-head h2 i{width:16px;height:16px;border-radius:50%;background:var(--hub,var(--ink));box-shadow:inset 0 0 0 2px var(--ink);flex:0 0 auto}
+.brain .gal-count{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.08em;padding:3px 8px;border:1.5px solid var(--ink);border-radius:99px}
+.brain .gal-nav{display:flex;align-items:center;gap:10px}
+.brain .gal-nav .chip-btn{min-height:0;width:40px;height:40px;padding:0;display:grid;place-items:center;font-size:17px;box-sizing:border-box}
+.brain .gal-nav .chip-btn[disabled]{opacity:.35;cursor:default}
+.brain .gal-rail{list-style:none;margin:0;padding:4px 20px 10px 2px;display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x proximity;scrollbar-width:none}
+.brain .gal-rail::-webkit-scrollbar{display:none}
+.brain .gal-rail li{flex:0 0 auto;scroll-snap-align:start}
+.brain .gal-rail button{display:flex;flex-direction:column;gap:8px;padding:0;border:0;background:none;cursor:zoom-in;text-align:left;color:inherit}
+.brain .gal-pic{display:block;height:var(--gal-h);width:calc(var(--gal-h) * var(--r));border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:var(--paper);
+  transition:transform .2s ease,box-shadow .2s ease}
+.brain .gal-pic img{display:block;width:100%;height:100%;max-width:none;object-fit:cover}
+.brain .gal-cap{font-size:13px;line-height:1.3;max-width:calc(var(--gal-h) * var(--r));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (hover:hover){
+  .brain .gal-rail button:hover .gal-pic{transform:translate(-2px,-3px) rotate(-.6deg);box-shadow:6px 8px 0 var(--ink)}
+  .brain .wall.in-color img{filter:none}
+}
+.brain .gal-rail button:focus-visible{outline:none}
+.brain .gal-rail button:focus-visible .gal-pic{outline:3px solid var(--ink);outline-offset:4px}
 .brain .wall-empty{margin:0;padding:48px 24px;border:2px solid var(--ink);text-align:center;
   background:repeating-linear-gradient(135deg,transparent 0 18px,color-mix(in srgb,var(--ink) 14%,transparent) 18px 20px),var(--ground)}
 /* "Just the work": a stack of large rounded tiles, one per project. Name and kind at the top,
@@ -1084,6 +1111,10 @@ html.brain-route ::selection{background:var(--ink);color:var(--ground)}
   #page .pager{padding-right:12px}
   #page .pager .chip-btn{padding:0 10px;font-size:13px;max-width:34%}
   .brain .wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .brain .gal-row{--gal-h:170px;padding:14px 0 16px 14px;border-radius:18px}
+  .brain .gal-head{padding-right:14px}
+  .brain .gal-nav .chip-btn{display:none}
+  .brain .gal-rail{padding-right:14px;gap:10px}
   /* on a phone a long row of tag filters scrolls sideways on one line, so the pictures stay near the top */
   .brain .filters.small{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-56px;padding-right:56px}
   .brain .filters.small::-webkit-scrollbar{display:none}
