@@ -211,6 +211,11 @@ export const FRONT = {
   title: 'What Up Doe',
   hello: '[One line hello]',
   startHere: 'start here',
+  /* the hero's second, quieter button: Just the work */
+  seeWork: 'See the work',
+  /* the speech bubble beside the waving character. It shows one line at a time, a few seconds each, and a tap
+     opens Start something. Stand-ins until Scott writes his. Under reduced motion it stays on the first line */
+  bubble: ['Got a project?', 'Need a brand?', 'Wanna build something?', 'Or just say hi!'],
   stickers: [
     { id:'cup',      label:"Can't stop thinking about", go:'curio', at:[.07, .2],  tilt:-9 },
     { id:'computer', label:'Build',                     go:'build', at:[.84, .16], tilt:6 },

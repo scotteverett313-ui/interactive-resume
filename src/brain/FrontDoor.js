@@ -88,6 +88,28 @@ function Sticker({ s, onPress, reduce }){
 }
 
 /* the hand-drawn bits: stand-ins until Scott draws his own */
+/* The speech bubble beside the waving character: one line at a time, a few seconds each. It holds still while
+   the pointer or the keyboard is on it, and under reduced motion it stays on the first line. It is one button
+   that opens Start something; its name holds every line, so a screen reader hears them all once */
+function Bubble({ lines, reduce, onPress }){
+  var [i, setI] = useState(0);
+  var [hold, setHold] = useState(false);
+  useEffect(function(){
+    if (reduce || hold || lines.length < 2) return;
+    var t = setInterval(function(){ setI(function(n){ return (n + 1) % lines.length; }); }, 3200);
+    return function(){ clearInterval(t); };
+  }, [reduce, hold, lines.length]);
+  var line = reduce ? lines[0] : lines[i];
+  return (
+    <button type="button" className="fd-say" onClick={onPress}
+      aria-label={lines.join(' ') + ' ' + FRONT.start}
+      onPointerEnter={function(){ setHold(true); }} onPointerLeave={function(){ setHold(false); }}
+      onFocus={function(){ setHold(true); }} onBlur={function(){ setHold(false); }}>
+      <span key={reduce ? 0 : i} className="fd-say-line" aria-hidden="true">{line}</span>
+    </button>
+  );
+}
+
 function Arrow(){
   return (
     <svg className="fd-arrow" viewBox="0 0 120 70" aria-hidden="true">
@@ -162,14 +184,20 @@ export default function FrontDoor({ reduce, onGo, onStart, onIndex }){
         <section className="fd-hero" aria-labelledby="fdTitle">
           <div className="fd-hero-stage">
             <h1 id="fdTitle" className="fd-giant">{FRONT.title}</h1>
-            <img className="fd-wave" src={scottWave} alt="Scott, drawn as a character, waving" />
+            <div className="fd-wave-wrap">
+              <img className="fd-wave" src={scottWave} alt="Scott, drawn as a character, waving" />
+              <Bubble lines={FRONT.bubble} reduce={reduce} onPress={function(){ onStart({ path:null }); }} />
+            </div>
             {FRONT.stickers.map(function(s){ return <Sticker key={s.id} s={s} onPress={go} reduce={reduce} />; })}
           </div>
           <div className="fd-hello">
             <p>{FRONT.hello}</p>
-            <div className="fd-start-wrap">
-              <span className="fd-note" aria-hidden="true">{FRONT.startHere}<Arrow /></span>
-              <button type="button" className="fd-btn coral big" onClick={function(){ onStart({ path:null }); }}>{FRONT.start}</button>
+            <div className="fd-hero-btns">
+              <div className="fd-start-wrap">
+                <span className="fd-note" aria-hidden="true">{FRONT.startHere}<Arrow /></span>
+                <button type="button" className="fd-btn coral big" onClick={function(){ onStart({ path:null }); }}>{FRONT.start}</button>
+              </div>
+              <a className="fd-btn cream big" href={INDEX_PATH} onClick={onPlainClick(onIndex)}>{FRONT.seeWork}</a>
             </div>
           </div>
         </section>

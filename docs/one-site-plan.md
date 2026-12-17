@@ -72,6 +72,14 @@ Waving character in the hero; doodles (underline, "start here" arrow, scribbles;
 
 I check the preview on phone and laptop. Then scotteverett.design moves from the current landing Vercel project to this one (keep the landing project as a backup). Send a real test through the form from the live domain before calling it done.
 
+## Add-on from the site preview, version 3 (Dec 17)
+
+This came after PR #10 was started. Each part is built in the phase it belongs to.
+
+- **Phase 1, Home hero:** a second button, "See the work" (cream, quieter style), beside Start something. A speech bubble beside the waving character that cycles short lines every few seconds: "Got a project?", "Need a brand?", "Wanna build something?", "Or just say hi!" (stand-ins until I write mine). Tapping the bubble opens Start something. No cycling animation under reduced motion.
+- **Phase 2, Start something:** the first screen says "Takes about 2 minutes". Every screen shows "Step X of N". The last screen asks "How should I get back to you?" (Email, Phone call, Text) and shows an email or phone field to match, plus an optional "How did you hear about me?" (LinkedIn, Instagram, A friend or client, Google, Saw my work, Other). Both go in the email.
+- **Phase 5, personality:** a doodle hunt. 8 small doodles hidden around the site, a "Doodle hunt 0/8" counter bottom left, a toast with the thumbs-up pose when all 8 are found ("You found all 8!" plus a line I'll write). Behind a flag DOODLE_HUNT. Doodles are buttons with labels so keyboard and screen readers work.
+
 ## Still to come from Scott
 
 The hello line, About's two lines, 2 or 3 testimonials, a working call link, sketches.
