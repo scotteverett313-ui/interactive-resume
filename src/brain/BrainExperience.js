@@ -28,6 +28,7 @@ import Static from './Static';
 import HubSplash from './HubSplash';
 import Home from './Home';
 import HubPage from './HubPage';
+import FrontDoor, { FRONT_DOOR } from './FrontDoor';
 import './brain.css';
 
 var SITE = "Inside Scott's Brain";
@@ -46,9 +47,10 @@ export default function BrainExperience(){
   var location = useLocation(), navigate = useNavigate();
   /* where the visitor arrived. Anywhere but the front door lands straight on that place, with no intro to scroll through */
   var arrived = useMemo(function(){ return parsePath(window.location.pathname); }, []);
-  var [done, setDone] = useState(reduce || !isHome(arrived)); /* reduced motion skips the intro too */
+  /* with the front door (FrontDoor.js) the intro is parked: the site starts with it already over */
+  var [done, setDone] = useState(FRONT_DOOR || reduce || !isHome(arrived)); /* reduced motion skips the intro too */
   /* the name and title card before the character: first visit to the front door, motion allowed */
-  var [splash, setSplash] = useState(function(){ return wantSplash(isHome(arrived), reduce); });
+  var [splash, setSplash] = useState(function(){ return !FRONT_DOOR && wantSplash(isHome(arrived), reduce); });
   var endSplash = useCallback(function(){ setSplash(false); }, []);
   var [stack, setStack] = useState(arrived.stack);
   var [page, setPage] = useState({ node:arrived.pageNode, instant:true });
@@ -125,19 +127,21 @@ export default function BrainExperience(){
 
   /* the page behind the brain, the scrollbar, the text selection, and the phone's browser bar sit outside
      the .brain root, so they get the ground and ink colors copied onto <html> while this route is mounted */
+  /* the front door: the top of the site is the gold Home, with pages and full-screen pages opening over it */
+  var front = FRONT_DOOR && stack.length === 1;
   useEffect(function(){
     var root = document.documentElement;
     root.style.setProperty('--ground', palette.ground);
     root.style.setProperty('--ink', palette.ink);
     var meta = document.querySelector('meta[name="theme-color"]');
     var prev = meta ? meta.getAttribute('content') : null;
-    if (meta) meta.setAttribute('content', palette.ground);
+    if (meta) meta.setAttribute('content', front ? '#F2C031' : palette.ground);
     return function(){
       root.style.removeProperty('--ground');
       root.style.removeProperty('--ink');
       if (meta && prev !== null) meta.setAttribute('content', prev);
     };
-  }, [palette]);
+  }, [palette, front]);
 
   /* open a node's page. A leaf marked `go` has no page of its own: it opens Work with me, or the gallery */
   /* anchor: a section to open the page at (`sec-<anchor>` on the page), from the map's stickers */
@@ -199,6 +203,9 @@ export default function BrainExperience(){
   var closeSheet = useCallback(function(){ setSheet(null); }, []);
   /* a node page's own button, for example "See partnership levels" */
   var onAction = useCallback(function(action){ if (action && action.go === 'studio') openStudio(); }, [openStudio]);
+  /* Start something, the one button (docs/one-site-plan.md). opts: { path, pick }, the way in and what is picked.
+     Until the Start something flow is built (Phase 2), every one of them opens Work with me */
+  var startSomething = useCallback(function(opts){ openStudio(); }, [openStudio]);
   /* a note's "Connects to": leave the notes and land in the brain */
   var goToNodeFromSheet = useCallback(function(n, seq){ setSheet(null); goToNode(n, seq); }, [goToNode]);
 
@@ -234,7 +241,8 @@ export default function BrainExperience(){
     setSheet(null);
     modeRef.current = { mode:'instant' };
     setStack([ROOT]);
-    setDone(false);
+    /* the intro is parked behind the front door: this is the way home instead */
+    if (!FRONT_DOOR) setDone(false);
   }, [closePage]);
   /* the depth bar's Question dot: replay the intro and scroll down to where the Question is up */
   var backToQuestion = useCallback(function(){
@@ -310,6 +318,8 @@ export default function BrainExperience(){
     <div className="brain" data-scheme={palette.scheme} style={vars}>
       <section id="intro" ref={sectionRef} className={done ? 'done' : undefined} aria-label="Intro">
         <div className={'stage' + (done ? ' is-done' : '') + (wantCards && cardsOn ? ' cards-on' : '') + (menuBubble ? ' menu-bubble' : '') + (splash ? ' splashing' : '') + (done && stack.length === 1 && !page.node ? ' at-root' : '') + (listOn ? ' try-list' : '') + (deckOn ? ' try-deck' : '') + (tries.on.a3 && onWork ? ' try-tags' : '') + (FABRIC.constellations ? '' : ' no-net') + (stack.length === 1 ? ' home-on' : '') + (hubOn ? ' hub-on' : '')} id="stage" ref={stageRef}>
+          {/* the brain itself: off at the top of the site while the front door stands there */}
+          {!front && <>
           <Fabric ink={palette.ink} scheme={palette.scheme} reduce={reduce} />
           {/* the hub pages' background: a dark, still static in place of the fabric (Dec 1) */}
           <Static ink={palette.ink} scheme={palette.scheme} />
@@ -376,7 +386,7 @@ export default function BrainExperience(){
           {/* every way out sits in one menu, top right: the bottom of the screen is left to the character and the map */}
           <Menu done={done} path={location.pathname} hidden={!!page.node} onOpen={setMenuBubble}
             onIndex={openIndex} onAbout={function(){ goToNode(ABOUT); }} onStudio={openStudio} onGallery={openGallery} onNotes={function(){ openNote(null); }}
-            onSkip={finishIntro} onReplay={replayIntro} />
+            onSkip={finishIntro} onReplay={replayIntro} replayLabel={FRONT_DOOR ? 'Home' : null} />
           {/* along the bottom: the status, which opens Work with me, and Just the work. Pages cover them */}
           <div id="siteBar" hidden={!!page.node}>
             {/* Scott's face sits beside the status on a rich level, and his line pops up over it */}
@@ -397,6 +407,8 @@ export default function BrainExperience(){
             <DotNav done={done} stack={stack} pageNode={null} tagRef={dotTagRef} onReplay={replayIntro}
               introStep={introStep} onQuestion={backToQuestion} onGoTo={function(d){ goTo(d); }} />
           )}
+          </>}
+          {front && <FrontDoor reduce={reduce} onGo={goToNode} onStart={startSomething} onIndex={openIndex} />}
           <NodePage node={page.node} instant={page.instant} seq={page.seq} anchor={page.anchor} stack={stack} reduce={reduce}
             onBack={function(){ closePage(); }} onGoToNode={goToNode} onDiveTo={diveTo} onOpenPage={openPage} onAction={onAction} />
           {sheet && sheet.type === 'studio' && <StudioPage onClose={closeSheet} onGoToNode={goToNodeFromSheet} />}

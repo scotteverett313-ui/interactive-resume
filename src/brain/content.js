@@ -192,6 +192,50 @@ export const TITLES = {
   map:  { title: 'It All Connects', sub: '' }
 };
 
+/* The front door (Dec 17, docs/one-site-plan.md, Phase 1): the gold Home that replaces the splash, the intro
+   and the map at the top of the site (FRONT_DOOR in FrontDoor.js). Every word here is from Scott's plan or
+   already on the site; lines in [brackets] wait for Scott.
+     hello     the one line under the big title
+     stickers  the four clay stickers in the hero: you can drag them, and pressing one goes to `go`
+               ('curio', 'build', 'start', 'work'). `at` is where it sits in the hero, as a fraction (left, top)
+     make      the What I make tiles. `pick` is the choice Start something opens with (Phase 2), `image` a picture
+               of the work (stand-ins from the site until Scott picks), `color` one of teal, blue, orange, aqua, coral
+     workCount how many project cards the front door shows (6 to 9), from Just the work's order (INDEX.gridLead first)
+     kind      the Kind words bubbles. Placeholders until Scott gives real testimonials: never invent quotes */
+export const FRONT = {
+  title: 'What Up Doe',
+  hello: '[One line hello]',
+  startHere: 'start here',
+  stickers: [
+    { id:'cup',      label:"Can't stop thinking about", go:'curio', at:[.07, .2],  tilt:-9 },
+    { id:'computer', label:'Build',                     go:'build', at:[.84, .16], tilt:6 },
+    { id:'stylus',   label:'Start something',           go:'start', at:[.88, .62], tilt:-12 },
+    { id:'papers',   label:'Work',                      go:'work',  at:[.05, .64], tilt:8 }
+  ],
+  ticker: ['Brand identity', 'Websites', 'Digital tools', 'Illustration', 'Print and reports', 'Workshops', 'Made in Detroit'],
+  make: {
+    title: 'What I make',
+    tiles: [
+      { name:'Brand identity',    pick:'Brand identity',      color:'teal',   image:'/proof/miss-g/2.webp',              of:'Miss G' },
+      { name:'Websites',          pick:'Website',             color:'blue',   image:'/proof/robear/1.webp',              of:'Robear Detroit' },
+      { name:'Digital tools',     pick:'Digital tool or app', color:'orange', image:'/proof/dirt-rich/hero.webp',        of:'Dirt Rich' },
+      { name:'Illustration',      pick:'Illustration',        color:'aqua',   image:'/proof/wesson/portraits-three.webp', of:'Wesson Art' },
+      { name:'Print and reports', pick:'Print and reports',   color:'coral',  image:'/proof/civilla-renewal-notice.webp', of:'Civilla' }
+    ]
+  },
+  work: { title: 'The work', more: 'See all the work' },
+  workCount: 8,
+  teach: { title: 'Teach', line: '7 courses at UofM Flint', button: 'Book a workshop', image: '/proof/teach/teach-whiteboard.webp' },
+  build: { title: 'Build', projects: ['ff', 'dirtrich'], button: 'Build with me' },
+  kind: { title: 'Kind words', quotes: [
+    { quote:'[Testimonial]', who:'[Name, role]' },
+    { quote:'[Testimonial]', who:'[Name, role]' },
+    { quote:'[Testimonial]', who:'[Name, role]' }
+  ] },
+  footer: { title: "Let's make something.", hi: 'Just say hi', thanks: 'thanks for stopping by' },
+  start: 'Start something'
+};
+
 /* The lines Scott says while the intro plays. They appear one at a time in a speech bubble, in the corner
    the opening title leaves, spread evenly across the scroll: the first as the head opens, the last just
    before the map settles and "It all connects." takes over. Any number of lines works; keep each one short.

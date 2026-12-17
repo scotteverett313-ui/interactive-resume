@@ -1,6 +1,17 @@
 # Inside Scott's Brain: status
 
-As of Dec 1, 2026: the Teach pages (splash, hub page, UofM Flint); before that, spot colors off (blacks), placeholder icons, static behind the hub pages. Before that, Nov 30: the new direction. Parts 1, 2 and 3 done (Home's pictures are stand-ins); Part 4 done (hub pages show [Icon] placeholders until Scott's drawings arrive). Paste this into a new chat session to pick up where we left off.
+As of Dec 17, 2026: a new direction, one site at scotteverett.design (see below and docs/one-site-plan.md); Phase 1, the front door, is in. Before that, Dec 1: the Teach pages (splash, hub page, UofM Flint); before that, spot colors off (blacks), placeholder icons, static behind the hub pages. Before that, Nov 30: the new direction. Parts 1, 2 and 3 done (Home's pictures are stand-ins); Part 4 done (hub pages show [Icon] placeholders until Scott's drawings arrive). Paste this into a new chat session to pick up where we left off.
+
+## New direction (Dec 17)
+
+- **One site at scotteverett.design, front door first.** The old Wix site led with a price menu, said "we", had about seven buttons and showed little work. The new site leads with the work, in Scott's own voice ("I"), with one button everywhere (Start something). Testimonials stay; price talk is saved for the call.
+- **The whole plan:** `docs/one-site-plan.md`, six phases, one draft PR per phase into `brain`. Stop after each PR so Scott can check the Vercel preview; merge only on his word. Going live (Phase 6) waits for his yes.
+- **The look:** gold, charcoal, cream and coral, with teal, blue and orange for tiles. Chunky 3px borders and solid shadows, pill buttons that press down. Headings in Archivo (wide, heavy, uppercase), text in Inter, hand notes in Caveat.
+- **Phase 1, the front door (done, PR open):** `FrontDoor.js` and `front.css`, words in `FRONT` in `content.js`. `FRONT_DOOR = true` parks the splash, the brain zoom intro, the "What are you looking for?" bubble and the It All Connects map, not deleted (false brings them back). Sticky gold nav, the WHAT UP DOE hero with Scott waving and four stickers you can drag that also link, the ticker, What I make tiles, eight work cards pinned up, Teach and Build halves, Kind words, and the coral footer.
+  - Start something opens Work with me until the Start something flow (Phase 2) is built. Each button already says which path and pick it wants.
+  - The What I make pictures are stand-ins from the site (Miss G, Robear Detroit, Dirt Rich, Wesson Art, Civilla) until Scott picks.
+  - Still to come from Scott: the hello line (`[One line hello]`), testimonials (`[Testimonial]` for now; never invent quotes), and his own doodles (the arrow and underline are stand-ins).
+  - The menu's Replay intro reads "Home" while the intro is parked.
 
 ## The project
 
@@ -14,11 +25,11 @@ As of Dec 1, 2026: the Teach pages (splash, hub page, UofM Flint); before that, 
 
 - Work only on `brain`. Never touch `main`.
 - No new dependencies without asking first.
-- Keep: Skip intro and Replay intro (both in the Menu), Escape goes up a level, keyboard focus on every node.
+- Keep: Escape goes up a level, keyboard focus on every node. (Skip intro and Replay intro are parked with the intro behind `FRONT_DOOR`; the menu's Replay intro reads "Home" while the front door is on.)
 - Reduced motion skips the intro and the splash and stills the motion.
 - Mobile: 100dvh full height, portrait crop on the character, touch drag works, no sideways scroll.
 - The animation loop writes to SVG attributes through refs, not React state.
-- Keep the typeface (Bricolage Grotesque) exactly as it is.
+- Type (Dec 17): big headings in Archivo (width 125, weight 900, uppercase), text in Inter, hand notes in Caveat. This replaces Bricolage Grotesque for headings, page by page as each phase restyles it; pages not restyled yet keep Bricolage Grotesque for now.
 - Placeholders in [brackets] stay. Never invent facts; draft lines for Scott to approve.
 - Nothing gets deleted: pages that leave the site are parked (`parked: true`), not removed.
 - Commit at each checkpoint with a clear message and push, so Scott can check the preview on his phone.

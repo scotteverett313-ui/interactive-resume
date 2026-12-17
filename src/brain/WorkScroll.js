@@ -28,7 +28,7 @@ export var WORK_GRID = true;
 
 var SUB_IDS = {};
 WORK_SCROLL.forEach(function(n){ (n.subs || []).forEach(function(s){ SUB_IDS[s.id] = true; }); });
-var GRID = (function(){
+export var GRID = (function(){
   var top = WORK_SCROLL.filter(function(n){ return !SUB_IDS[n.id]; });
   var lead = (INDEX.gridLead || []).map(function(id){ return top.filter(function(n){ return n.id === id; })[0]; }).filter(Boolean);
   return lead.concat(top.filter(function(n){ return lead.indexOf(n) < 0; }));
@@ -36,7 +36,7 @@ var GRID = (function(){
 var GRID_HUBS = ROOT.kids.filter(function(h){ return INDEX.hubs.indexOf(h.id) >= 0 && GRID.some(function(n){ return n.hub && n.hub.id === h.id; }); });
 
 /* a project's picture for its card: its lead picture, or its case study's hero */
-function leadOf(n){
+export function leadOf(n){
   var p = n.page || {}, hero = p.study && p.study.hero && p.study.hero.src;
   return p.image || hero || null;
 }
