@@ -30,6 +30,7 @@ import Home from './Home';
 import HubPage from './HubPage';
 import FrontDoor, { FRONT_DOOR } from './FrontDoor';
 import './brain.css';
+import './restyle.css';
 
 var SITE = "Inside Scott's Brain";
 function isHome(v){ return v.stack.length === 1 && !v.pageNode && !v.sheet; }
@@ -65,7 +66,8 @@ export default function BrainExperience(){
     return function(){ if (mq.removeEventListener) mq.removeEventListener('change', onChange); else mq.removeListener(onChange); };
   }, []);
   var mode = themeChoice || (deviceDark ? 'dark' : 'light');
-  var palette = PALETTES[mode];
+  /* the one-site look has one palette; light and dark mode wait while the front door is on */
+  var palette = FRONT_DOOR ? PALETTES.front : PALETTES[mode];
   var vars = useMemo(function(){ return paletteVars(palette); }, [palette]);
   var toggleTheme = useCallback(function(){
     var next = mode === 'dark' ? 'light' : 'dark';
@@ -315,7 +317,7 @@ export default function BrainExperience(){
   );
 
   return (
-    <div className="brain" data-scheme={palette.scheme} style={vars}>
+    <div className={'brain' + (FRONT_DOOR ? ' one-site' : '')} data-scheme={palette.scheme} style={vars}>
       <section id="intro" ref={sectionRef} className={done ? 'done' : undefined} aria-label="Intro">
         <div className={'stage' + (done ? ' is-done' : '') + (wantCards && cardsOn ? ' cards-on' : '') + (menuBubble ? ' menu-bubble' : '') + (splash ? ' splashing' : '') + (done && stack.length === 1 && !page.node ? ' at-root' : '') + (listOn ? ' try-list' : '') + (deckOn ? ' try-deck' : '') + (tries.on.a3 && onWork ? ' try-tags' : '') + (FABRIC.constellations ? '' : ' no-net') + (stack.length === 1 ? ' home-on' : '') + (hubOn ? ' hub-on' : '')} id="stage" ref={stageRef}>
           {/* the brain itself: off at the top of the site while the front door stands there */}

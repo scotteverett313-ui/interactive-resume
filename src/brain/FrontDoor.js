@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { FRONT, BYID, CURIO_ROOT, ABOUT } from './content';
+import { FRONT, FRONT_DOOR, BYID, CURIO_ROOT, ABOUT } from './content';
 import { GRID, leadOf } from './WorkScroll';
 import { thumbOf, fullOnError } from './gallery';
 import { pathFor, slugOf, INDEX_PATH, STUDIO_PATH } from './routes';
@@ -16,7 +16,7 @@ import './front.css';
 /* The front door (Dec 17, docs/one-site-plan.md, Phase 1). A gold Home that leads with the work, in Scott's
    own voice, with one button everywhere: Start something.
 
-   true: the front door is the top of the site. The splash, the brain zoom intro, the "What are you looking
+   FRONT_DOOR (in content.js) true: the front door is the top of the site. The splash, the brain zoom intro, the "What are you looking
    for?" bubble and the It All Connects map are parked behind it, not deleted. false brings all of them back.
 
    The words are FRONT in content.js. Start something opens Work with me for now; the Start something flow
@@ -26,7 +26,7 @@ import './front.css';
      onGo:     go to a node (a hub, a project page, About, Can't Stop Thinking About), with the list for its Next
      onStart:  Start something, with { path, pick } ('project', 'partner', 'teaching', 'hi')
      onIndex:  Just the work */
-export var FRONT_DOOR = true;
+export { FRONT_DOOR };
 
 var ART = { cup:stickerCup, computer:stickerComputer, stylus:stickerStylus, papers:stickerPapers };
 var LINKEDIN = SOCIALS.filter(function(s){ return s.label === 'LinkedIn'; })[0];

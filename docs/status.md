@@ -12,6 +12,8 @@ As of Dec 17, 2026: a new direction, one site at scotteverett.design (see below 
   - The What I make pictures are stand-ins from the site (Miss G, Robear Detroit, Dirt Rich, Wesson Art, Civilla) until Scott picks.
   - Still to come from Scott: the hello line (`[One line hello]`), testimonials (`[Testimonial]` for now; never invent quotes), and his own doodles (the arrow and underline are stand-ins).
   - The menu's Replay intro reads "Home" while the intro is parked.
+- **Every page in the new look (Dec 17, Scott's feedback on the PR #10 preview):** the hub pages, project pages, About, Can't Stop Thinking About, Just the work, the Gallery, Work with me and the menu keep their layouts and words, restyled with `restyle.css` (active while `FRONT_DOOR` is on, via the `.one-site` class) and the `front` palette in `palettes.js`. Work is orange, Teach blue, Build teal. The fabric, the static and the grain are off; light and dark mode wait (the one-site look has one palette). Just the work's cards are pinned up with tape, names handwritten. Since the map is parked, the trail and the back buttons say Home instead of Brain (`BACK_HOME` in `content.js`). `FRONT_DOOR` moved to `content.js` so every page can read it.
+- **Next:** the What I make tiles want the Start something flow (Phase 2). Waiting on Scott: build it in this PR or its own, and whether to read the Web3Forms key from `REACT_APP_WEB3FORMS_KEY`.
 
 ## The project
 

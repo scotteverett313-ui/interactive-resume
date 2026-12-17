@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { INDEX, WORK_SCROLL, ROOT, hubName } from './content';
+import { INDEX, WORK_SCROLL, ROOT, hubName, BACK_HOME } from './content';
 import { thumbOf, fullOnError } from './gallery';
 import { slugOf, INDEX_PATH } from './routes';
 import ProjectView, { picsOf } from './ProjectView';
@@ -110,7 +110,7 @@ export default function WorkScroll({ at, reduce, onClose, onGoToNode, onAction, 
     <>
       <article className="sheet" id="workScroll" ref={ref} aria-labelledby="wsTitle">
         <div className="ws-head">
-          <button className="chip-btn" type="button" onClick={onClose}>← Back to brain</button>
+          <button className="chip-btn" type="button" onClick={onClose}>{BACK_HOME}</button>
           <h1 id="wsTitle" tabIndex={-1}>{INDEX.title}</h1>
           <p className="lede">{WORK_GRID ? INDEX.gridIntro : INDEX.intro}</p>
           {WORK_GRID && (

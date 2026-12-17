@@ -202,6 +202,11 @@ export const TITLES = {
                of the work (stand-ins from the site until Scott picks), `color` one of teal, blue, orange, aqua, coral
      workCount how many project cards the front door shows (6 to 9), from Just the work's order (INDEX.gridLead first)
      kind      the Kind words bubbles. Placeholders until Scott gives real testimonials: never invent quotes */
+/* true: the front door is the top of the site (FrontDoor.js), and the brain intro and map are parked behind it */
+export const FRONT_DOOR = true;
+/* the way back to the top, on pages and full-screen pages: home while the front door is on, the brain before it */
+export const BACK_HOME = FRONT_DOOR ? '← Back home' : '← Back to brain';
+
 export const FRONT = {
   title: 'What Up Doe',
   hello: '[One line hello]',
