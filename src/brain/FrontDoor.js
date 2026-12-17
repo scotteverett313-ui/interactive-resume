@@ -2,7 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { FRONT, FRONT_DOOR, BYID, CURIO_ROOT, ABOUT } from './content';
 import { GRID, leadOf } from './WorkScroll';
 import { thumbOf, fullOnError } from './gallery';
-import { pathFor, slugOf, INDEX_PATH, STUDIO_PATH } from './routes';
+import { pathFor, slugOf, INDEX_PATH } from './routes';
+import { START_PATH } from './start';
 import { STATUS, SOCIALS } from './studio';
 import { CONTACT_EMAIL } from '../emailConfig';
 import scottWave from './art/scott-wave.webp';
@@ -19,8 +20,8 @@ import './front.css';
    FRONT_DOOR (in content.js) true: the front door is the top of the site. The splash, the brain zoom intro, the "What are you looking
    for?" bubble and the It All Connects map are parked behind it, not deleted. false brings all of them back.
 
-   The words are FRONT in content.js. Start something opens Work with me for now; the Start something flow
-   (Phase 2) takes its place and reads the path and the pick each button sends.
+   The words are FRONT in content.js. Start something opens the Start something flow (StartFlow.js, Phase 2)
+   on the path and with the pick each button sends.
 
      reduce:   reduced motion: no ticker, no wiggle, no rise-in
      onGo:     go to a node (a hub, a project page, About, Can't Stop Thinking About), with the list for its Next
@@ -174,7 +175,7 @@ export default function FrontDoor({ reduce, onGo, onStart, onIndex }){
             return <a key={l[0]} href={l[0] === 'about' ? hrefFor(ABOUT) : hubHref(l[0])} onClick={onPlainClick(function(){ go(l[0]); })}>{l[1]}</a>;
           })}
           {/* on a phone the nav's Start something button folds into the menu */}
-          <a className="fd-links-start" href={STUDIO_PATH} onClick={onPlainClick(function(){ go('start'); })}>{FRONT.start} →</a>
+          <a className="fd-links-start" href={START_PATH} onClick={onPlainClick(function(){ go('start'); })}>{FRONT.start} →</a>
         </nav>
         <button type="button" className="fd-btn coral fd-nav-start" onClick={function(){ onStart({ path:null }); }}>{FRONT.start}</button>
       </header>

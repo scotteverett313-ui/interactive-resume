@@ -9,6 +9,8 @@ import Crumbs, { saysOf, SAYS_IN_CORNER } from './Crumbs';
 import CornerSays from './CornerSays';
 import Menu from './Menu';
 import StudioPage from './StudioPage';
+import StartFlow from './StartFlow';
+import { START_FLOW } from './start';
 import NotesPage from './NotesPage';
 import GalleryPage from './GalleryPage';
 import LevelCards from './LevelCards';
@@ -198,16 +200,24 @@ export default function BrainExperience(){
   }, [closePage, openPage]);
 
   /* the full-screen pages over the brain */
-  var openStudio = useCallback(function(){ setSheet({ type:'studio' }); }, []);
+  /* Start something, the one button (docs/one-site-plan.md, Phase 2). opts: { path, pick }, the way in and what is
+     already picked. Each opening is a fresh copy of the flow (seq); it keeps unsent answers itself.
+     While START_FLOW is on, Work with me and Contact open it too: the old Work with me page is parked */
+  var startSeq = useRef(0);
+  var startSomething = useCallback(function(opts){
+    startSeq.current += 1;
+    setSheet({ type:'start', path:(opts && opts.path) || null, pick:(opts && opts.pick) || null, seq:startSeq.current });
+  }, []);
+  var openStudio = useCallback(function(){ if (START_FLOW) startSomething(null); else setSheet({ type:'studio' }); }, [startSomething]);
   var openNote = useCallback(function(slug){ setSheet({ type:'notes', slug:slug || null }); }, []);
   var openGallery = useCallback(function(){ setSheet({ type:'gallery', node:null }); }, []);
   var openIndex = useCallback(function(){ setSheet({ type:'index' }); }, []);
   var closeSheet = useCallback(function(){ setSheet(null); }, []);
-  /* a node page's own button, for example "See partnership levels" */
-  var onAction = useCallback(function(action){ if (action && action.go === 'studio') openStudio(); }, [openStudio]);
-  /* Start something, the one button (docs/one-site-plan.md). opts: { path, pick }, the way in and what is picked.
-     Until the Start something flow is built (Phase 2), every one of them opens Work with me */
-  var startSomething = useCallback(function(opts){ openStudio(); }, [openStudio]);
+  /* a page's own button, for example "Book a workshop or talk". `start` is the path it opens Start something on */
+  var onAction = useCallback(function(action){
+    if (!action || action.go !== 'studio') return;
+    if (START_FLOW) startSomething({ path:action.start || null, pick:action.pick || null }); else openStudio();
+  }, [openStudio, startSomething]);
   /* a note's "Connects to": leave the notes and land in the brain */
   var goToNodeFromSheet = useCallback(function(n, seq){ setSheet(null); goToNode(n, seq); }, [goToNode]);
 
@@ -256,6 +266,12 @@ export default function BrainExperience(){
       window.scrollTo(0, Math.round((sec.offsetHeight - window.innerHeight) * intro.questionAt()));
     }); });
   }, [replayIntro]);
+  /* with a page or a full-screen page over the front door, the front door is out of reach for the keyboard and screen readers */
+  var covered = !!(page.node || sheet);
+  useEffect(function(){
+    var fd = document.getElementById('frontDoor');
+    if (fd) fd.inert = covered;
+  }, [covered, stack]);
   /* the map sits under the character until the intro is over: out of reach for the keyboard and screen readers
      until then, so Tab goes from the stickers straight to the menu */
   useEffect(function(){ if (mapLayerRef.current) mapLayerRef.current.inert = !done; }, [done]);
@@ -311,8 +327,8 @@ export default function BrainExperience(){
   var cornerSays = saysOf(done && !atTop, stack);
   var statusBtn = (
     <button id="statusBtn" className="chip-btn" type="button" onClick={openStudio}
-      aria-label={STATUS.open ? STATUS.label + '. Work with me' : 'Work with me'}>
-      {STATUS.open && <i className="open-dot" aria-hidden="true" />}{STATUS.open ? STATUS.label : 'Work with me'}
+      aria-label={(STATUS.open ? STATUS.label + '. ' : '') + (START_FLOW ? 'Start something' : 'Work with me')}>
+      {STATUS.open && <i className="open-dot" aria-hidden="true" />}{STATUS.open ? STATUS.label : (START_FLOW ? 'Start something' : 'Work with me')}
     </button>
   );
 
@@ -388,7 +404,7 @@ export default function BrainExperience(){
           {/* every way out sits in one menu, top right: the bottom of the screen is left to the character and the map */}
           <Menu done={done} path={location.pathname} hidden={!!page.node} onOpen={setMenuBubble}
             onIndex={openIndex} onAbout={function(){ goToNode(ABOUT); }} onStudio={openStudio} onGallery={openGallery} onNotes={function(){ openNote(null); }}
-            onSkip={finishIntro} onReplay={replayIntro} replayLabel={FRONT_DOOR ? 'Home' : null} />
+            onSkip={finishIntro} onReplay={replayIntro} replayLabel={FRONT_DOOR ? 'Home' : null} studioLabel={START_FLOW ? 'Start something' : null} />
           {/* along the bottom: the status, which opens Work with me, and Just the work. Pages cover them */}
           <div id="siteBar" hidden={!!page.node}>
             {/* Scott's face sits beside the status on a rich level, and his line pops up over it */}
@@ -414,6 +430,7 @@ export default function BrainExperience(){
           <NodePage node={page.node} instant={page.instant} seq={page.seq} anchor={page.anchor} stack={stack} reduce={reduce}
             onBack={function(){ closePage(); }} onGoToNode={goToNode} onDiveTo={diveTo} onOpenPage={openPage} onAction={onAction} />
           {sheet && sheet.type === 'studio' && <StudioPage onClose={closeSheet} onGoToNode={goToNodeFromSheet} />}
+          {sheet && sheet.type === 'start' && <StartFlow key={'sf-' + (sheet.seq || 0)} path={sheet.path} pick={sheet.pick} reduce={reduce} onClose={closeSheet} />}
           {sheet && sheet.type === 'gallery' && <GalleryPage node={sheet.node} reduce={reduce} onClose={closeSheet} onGoToNode={goToNodeFromSheet} onIndex={openIndex} />}
           {sheet && sheet.type === 'index' && <WorkScroll key={'ws-' + (sheet.at || '')} at={sheet.at} reduce={reduce} siteTitle={SITE} onClose={closeSheet} onGoToNode={goToNodeFromSheet} onAction={onAction} />}
           {sheet && sheet.type === 'notes' && (

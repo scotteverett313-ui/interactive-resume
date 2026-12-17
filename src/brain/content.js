@@ -751,7 +751,7 @@ export const ROOT = { id:'root', label:'Brain', kids:[
           { title:'How I teach', body:['I teach the way I learned, by making. [Two or three lines on how a class runs]'] },
           { title:'What students made', body:['[One or two lines on the work students finish with]'] }
         ],
-        buttons:[{ label:'Get the digital guides', url:TEACH.guides.url }, { label:'Book a workshop or talk', go:'studio' }],
+        buttons:[{ label:'Get the digital guides', url:TEACH.guides.url }, { label:'Book a workshop or talk', go:'studio', start:'teaching' }],
         /* the right column, top to bottom: pictures, panels built from text, and course cards */
         column:[
           { image:'/proof/teach/teach-whiteboard.webp', ratio:'1 / 1' },

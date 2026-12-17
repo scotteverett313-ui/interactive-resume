@@ -170,7 +170,7 @@ export default function WorkScroll({ at, reduce, onClose, onGoToNode, onAction, 
           );
         })}
         <div className="ws-end">
-          <button className="chip-btn solid" type="button" onClick={function(){ onAction({ go:'studio' }); }}>Need something like this? Let’s talk.</button>
+          <button className="chip-btn solid" type="button" onClick={function(){ onAction({ go:'studio', start:'project' }); }}>Need something like this? Let’s talk.</button>
           <button className="chip-btn" type="button" onClick={function(){ ref.current.scrollTo({ top:0, behavior:reduce ? 'auto' : 'smooth' }); }}>Back to the top ↑</button>
         </div>
       </article>

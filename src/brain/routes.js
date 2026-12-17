@@ -1,6 +1,7 @@
 import { ROOT, CURIO_ROOT, OUTSIDE, BYID, PARKED_PATHS, HELD_PATHS, WORK_SCROLL, only } from './content';
 import { NOTE_BY_SLUG } from './notes';
 import { MOVED } from './moved';
+import { START_FLOW, START_PATH } from './start';
 
 /* ============================================================
    Addresses. Every place in the brain has its own link:
@@ -15,7 +16,8 @@ import { MOVED } from './moved';
      /work/civilla/secretary-of-state   a page that lives under a page (`subs` in content.js)
      /orbit                         the "Can't stop thinking about" page
      /orbit/gardening               a curiosity's page
-     /work-with-me                  the SE|Design services page
+     /start                         Start something (start.js): one question per screen
+     /work-with-me, /contact        land on /start while START_FLOW is on; /work-with-me is the parked services page
      /gallery                       every picture on the site
      /the-work                      every project in one continuous scroll ("Just the work")
      /the-work/<project>            the same, at that project (the bar follows the scroll)
@@ -70,7 +72,8 @@ export function slugOf(node){ return node.slug || slugify(node.label); }
    view: { stack, pageNode, sheet }  sheet is null, { type:'studio' } or { type:'notes', slug } */
 export function pathFor(view){
   var sheet = view.sheet, pageNode = view.pageNode;
-  if (sheet && sheet.type === 'studio') return STUDIO_PATH;
+  if (sheet && sheet.type === 'start') return START_PATH;
+  if (sheet && sheet.type === 'studio') return START_FLOW ? START_PATH : STUDIO_PATH;
   if (sheet && sheet.type === 'notes') return sheet.slug ? NOTES_PATH + '/' + sheet.slug : NOTES_PATH;
   /* the gallery narrowed to a level lives at the address of the node that opens it */
   if (sheet && sheet.type === 'index') return sheet.at ? INDEX_PATH + '/' + sheet.at : INDEX_PATH;
@@ -91,6 +94,9 @@ export function parsePath(pathname){
   var moved = MOVED['/' + parts.join('/')];
   if (moved){ var there = parsePath(moved); there.found = false; return there; }
   var first = '/' + parts[0];
+  /* Start something. The old ways in (Work with me, Contact) land on it, with /start put in the bar */
+  if (first === START_PATH && parts.length === 1) return { stack:[ROOT], pageNode:null, sheet:START_FLOW ? { type:'start' } : { type:'studio' }, found:true };
+  if (START_FLOW && (first === STUDIO_PATH || first === '/contact') && parts.length === 1) return { stack:[ROOT], pageNode:null, sheet:{ type:'start' }, found:false };
   if (first === STUDIO_PATH && parts.length === 1) return { stack:[ROOT], pageNode:null, sheet:{ type:'studio' }, found:true };
   /* Just the work, at one of its projects: /the-work/<the project's name> */
   if (first === INDEX_PATH){
@@ -145,9 +151,10 @@ export function parsePath(pathname){
   return land(stack, null, true);
 }
 
-/* The full-screen page a `go` leaf opens: Work with me, or the gallery narrowed to the level the leaf sits in. */
+/* The full-screen page a `go` leaf opens: Start something (Work with me while it is parked), or the gallery narrowed to the level the leaf sits in. */
 export function sheetFor(node){
-  return node.go === 'gallery' ? { type:'gallery', node:node } : { type:'studio' };
+  if (node.go === 'gallery') return { type:'gallery', node:node };
+  return START_FLOW ? { type:'start', path:node.start || null } : { type:'studio' };
 }
 
 /* The browser tab's text for what is on screen. */
@@ -155,6 +162,7 @@ export function titleFor(view, site){
   var name = null;
   if (view.sheet && view.sheet.type === 'index') name = 'Just the work';
   else if (view.sheet && view.sheet.type === 'gallery') name = 'Gallery';
+  else if (view.sheet && view.sheet.type === 'start') name = 'Start something';
   else if (view.sheet) name = view.sheet.type === 'studio' ? 'Work with me' : (view.sheet.slug && NOTE_BY_SLUG[view.sheet.slug] ? NOTE_BY_SLUG[view.sheet.slug].title : 'Notes');
   else if (view.pageNode) name = view.pageNode.label;
   else if (view.stack.length > 1) name = view.stack[view.stack.length - 1].label;
