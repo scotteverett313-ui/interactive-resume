@@ -1,4 +1,4 @@
-import { ROOT, CURIO_ROOT, OUTSIDE, BYID, PARKED_PATHS, HELD_PATHS, WORK_SCROLL, only } from './content';
+import { ROOT, CURIO_ROOT, OUTSIDE, BYID, PARKED_PATHS, HELD_PATHS, WORK_SCROLL, INDEX, OLD_PARKED, only } from './content';
 import { NOTE_BY_SLUG } from './notes';
 import { MOVED } from './moved';
 import { START_FLOW, START_PATH } from './start';
@@ -85,8 +85,26 @@ export function pathFor(view){
   return '/' + view.stack.slice(1).map(slugOf).join('/');
 }
 
+/* The old design's level pages and the Gallery, while they are parked (OLD_PARKED in content.js): where a way to
+   one lands instead. Just the work, narrowed to the part of the site it was in (Work, Teach or Build) */
+export function hubFilterOf(node){
+  var h = node && node.hub;
+  return h && INDEX.hubs.indexOf(h.id) >= 0 ? h.id : null;
+}
+export function workSheetFor(node){ return { type:'index', at:null, filter:hubFilterOf(node) }; }
+/* What a view becomes with the old pages parked: a level or the Gallery turns into Just the work (found:false, so the
+   address bar shows /the-work), and a page or a full-screen page opens over Home, with no level behind it */
+export function parkOld(v){
+  if (!OLD_PARKED) return v;
+  if (v.sheet && v.sheet.type === 'gallery') return { stack:[ROOT], pageNode:null, sheet:workSheetFor(v.sheet.node), found:false };
+  if (v.sheet || v.pageNode) return Object.assign({}, v, { stack:[ROOT] });
+  if (v.stack.length > 1) return { stack:[ROOT], pageNode:null, sheet:workSheetFor(v.stack[v.stack.length - 1]), found:false };
+  return v;
+}
+
 /* What an address shows. Anything it does not recognise comes back as the top of the brain with found:false. */
-export function parsePath(pathname){
+export function parsePath(pathname){ return parkOld(parseAddress(pathname)); }
+function parseAddress(pathname){
   var home = { stack:[ROOT], pageNode:null, sheet:null, found:true };
   var parts = pathname.split('/').filter(Boolean).map(function(p){ return decodeURIComponent(p).toLowerCase(); });
   if (!parts.length) return home;
@@ -153,7 +171,7 @@ export function parsePath(pathname){
 
 /* The full-screen page a `go` leaf opens: Start something (Work with me while it is parked), or the gallery narrowed to the level the leaf sits in. */
 export function sheetFor(node){
-  if (node.go === 'gallery') return { type:'gallery', node:node };
+  if (node.go === 'gallery') return OLD_PARKED ? workSheetFor(node) : { type:'gallery', node:node };
   return START_FLOW ? { type:'start', path:node.start || null } : { type:'studio' };
 }
 

@@ -206,6 +206,11 @@ export const TITLES = {
 export const FRONT_DOOR = true;
 /* the way back to the top, on pages and full-screen pages: home while the front door is on, the brain before it */
 export const BACK_HOME = FRONT_DOOR ? '← Back home' : '← Back to brain';
+/* Dec 18 (Scott: "Remove the pages with blobs and Gallery page"): with the front door on, the old design's level
+   pages (the Work, Teach and Build hubs and the levels inside them, with their blob cards) and the Gallery are
+   parked, not deleted. Every link and address that led to one lands on Just the work instead, narrowed to that
+   part of the site (routes.js). Pages open over Home. false brings them back */
+export const OLD_PARKED = FRONT_DOOR;
 
 export const FRONT = {
   title: 'What Up Doe',
@@ -235,7 +240,7 @@ export const FRONT = {
   },
   work: { title: 'The work', more: 'See all the work' },
   workCount: 8,
-  teach: { title: 'Teach', line: '7 courses at UofM Flint', button: 'Book a workshop', image: '/proof/teach/teach-whiteboard.webp' },
+  teach: { title: 'Teach', line: '7 courses at UofM Flint', button: 'Book a workshop', image: '/proof/teach/teach-whiteboard.webp', project: 'umf' },
   build: { title: 'Build', projects: ['ff', 'dirtrich'], button: 'Build with me' },
   kind: { title: 'Kind words', quotes: [
     { quote:'[Testimonial]', who:'[Name, role]' },

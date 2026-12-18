@@ -16,6 +16,7 @@ import PictureViewer from './PictureViewer';
    scroll. The address of the page itself is /the-work.
 
      at:          the project to open at (its id), from the address, or null for the top
+     filter:      the filter to open with ('work', 'build', 'teach'), or null for all
      onClose:     back to the brain
      onGoToNode:  leave for a node (the "‹ Work" link, Go deeper)
      onAction:    the project's button (Work with me)
@@ -41,13 +42,13 @@ export function leadOf(n){
   return p.image || hero || null;
 }
 
-export default function WorkScroll({ at, reduce, onClose, onGoToNode, onAction, siteTitle }){
+export default function WorkScroll({ at, filter, reduce, onClose, onGoToNode, onAction, siteTitle }){
   var ref = useRef(null), currentRef = useRef(null);
   /* the picture viewer: which project, which picture, and the button that opened it */
   var [view, setView] = useState(null), openerRef = useRef(null);
   var projects = WORK_SCROLL;
   /* the grid's filter: a part of the brain's id, or null for all of them */
-  var [hub, setHub] = useState(null);
+  var [hub, setHub] = useState(filter || null);
   var cards = hub ? GRID.filter(function(n){ return n.hub && n.hub.id === hub; }) : GRID;
 
   /* opening: focus the page's title, and go to the project asked for (or the top) */

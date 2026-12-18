@@ -2,9 +2,9 @@ import React, { useEffect, useRef, useState } from 'react';
 import { FRONT, FRONT_DOOR, BYID, CURIO_ROOT, ABOUT } from './content';
 import { GRID, leadOf } from './WorkScroll';
 import { thumbOf, fullOnError } from './gallery';
-import { pathFor, slugOf, INDEX_PATH } from './routes';
-import { START_PATH } from './start';
-import { STATUS, SOCIALS } from './studio';
+import { pathFor, INDEX_PATH } from './routes';
+import SiteNav from './SiteNav';
+import { SOCIALS } from './studio';
 import { CONTACT_EMAIL } from '../emailConfig';
 import scottWave from './art/scott-wave.webp';
 import scottCoffee from './art/scott-sitting-coffee.webp';
@@ -41,7 +41,6 @@ function nodeFor(go){
   return BYID[go] || null;
 }
 function hrefFor(n){ return n ? pathFor({ stack:[], pageNode:n.kids && n.kids.length ? null : n, sheet:null }) : '/'; }
-function hubHref(id){ return '/' + slugOf(BYID[id]); }
 
 /* a link inside the site: a real address for a new tab, handled here on a plain click */
 function onPlainClick(fn){
@@ -129,7 +128,6 @@ function Underline(){
 
 export default function FrontDoor({ reduce, onGo, onStart, onIndex }){
   var ref = useRef(null);
-  var [navOpen, setNavOpen] = useState(false);
 
   /* cards and sections rise in as they come up the screen */
   useEffect(function(){
@@ -144,41 +142,22 @@ export default function FrontDoor({ reduce, onGo, onStart, onIndex }){
   }, [reduce]);
 
   function go(where){
-    setNavOpen(false);
     if (where === 'start'){ onStart({ path:null }); return; }
+    if (where === 'work'){ onIndex(); return; }
     var n = nodeFor(where); if (n) onGo(n);
-  }
-  function toMake(){
-    setNavOpen(false);
-    var t = ref.current && ref.current.querySelector('#fdMake');
-    if (t){ t.scrollIntoView({ behavior:reduce ? 'auto' : 'smooth' }); var h = t.querySelector('h2'); if (h) h.focus({ preventScroll:true }); }
   }
 
   var cards = GRID.slice(0, FRONT.workCount);
   var seq = { pages:cards.map(function(c){ return { node:c, name:c.label }; }), soft:false };
   var builds = FRONT.build.projects.map(function(id){ return BYID[id]; }).filter(Boolean);
-  var navLinks = [['work', 'Work'], ['teach', 'Teach'], ['build', 'Build'], ['about', 'About']];
+  /* Teach's heading opens its project; Build's opens the work narrowed to Build (the old hub pages are parked) */
+  var teachPage = BYID[FRONT.teach.project];
 
   return (
     <div id="frontDoor" ref={ref}>
-      <header className="fd-nav">
-        <a className="fd-mark" href="/" onClick={onPlainClick(function(){ ref.current.scrollTo({ top:0, behavior:reduce ? 'auto' : 'smooth' }); })}>
-          SE<span aria-hidden="true">|</span><span className="sr-only"> </span>DESIGN
-        </a>
-        {STATUS.open && <span className="fd-status"><i aria-hidden="true" />{STATUS.label}</span>}
-        <button type="button" className="fd-burger" aria-expanded={navOpen} aria-controls="fdLinks" onClick={function(){ setNavOpen(!navOpen); }}>
-          {navOpen ? 'Close' : 'Menu'}
-        </button>
-        <nav id="fdLinks" className={'fd-links' + (navOpen ? ' open' : '')} aria-label="Main">
-          <a href="#what-i-make" onClick={onPlainClick(toMake)}>What I make</a>
-          {navLinks.map(function(l){
-            return <a key={l[0]} href={l[0] === 'about' ? hrefFor(ABOUT) : hubHref(l[0])} onClick={onPlainClick(function(){ go(l[0]); })}>{l[1]}</a>;
-          })}
-          {/* on a phone the nav's Start something button folds into the menu */}
-          <a className="fd-links-start" href={START_PATH} onClick={onPlainClick(function(){ go('start'); })}>{FRONT.start} →</a>
-        </nav>
-        <button type="button" className="fd-btn coral fd-nav-start" onClick={function(){ onStart({ path:null }); }}>{FRONT.start}</button>
-      </header>
+      {/* the one menu, the same bar as over every page */}
+      <SiteNav current={null} onHome={function(){ ref.current.scrollTo({ top:0, behavior:reduce ? 'auto' : 'smooth' }); }}
+        onWork={onIndex} onAbout={function(){ onGo(ABOUT); }} onCurio={function(){ onGo(CURIO_ROOT); }} onStart={function(){ onStart({ path:null }); }} />
 
       <main>
         {/* 1. the hero: the big hello, Scott waving in front of it, and stickers to pick up */}
@@ -257,13 +236,13 @@ export default function FrontDoor({ reduce, onGo, onStart, onIndex }){
         {/* 5. Teach and Build, side by side */}
         <section className="fd-halves" aria-label="Teach and Build">
           <div className="fd-half c-blue">
-            <h2 className="fd-h"><a href={hubHref('teach')} onClick={onPlainClick(function(){ go('teach'); })}>{FRONT.teach.title}</a></h2>
+            <h2 className="fd-h">{teachPage ? <a href={hrefFor(teachPage)} onClick={onPlainClick(function(){ onGo(teachPage); })}>{FRONT.teach.title}</a> : FRONT.teach.title}</h2>
             <p className="fd-half-line">{FRONT.teach.line}</p>
             <span className="fd-half-pic"><img src={thumbOf(FRONT.teach.image)} onError={fullOnError(FRONT.teach.image)} alt="Teaching at UofM Flint" loading="lazy" /></span>
             <button type="button" className="fd-btn" onClick={function(){ onStart({ path:'teaching' }); }}>{FRONT.teach.button}</button>
           </div>
           <div className="fd-half c-teal">
-            <h2 className="fd-h"><a href={hubHref('build')} onClick={onPlainClick(function(){ go('build'); })}>{FRONT.build.title}</a></h2>
+            <h2 className="fd-h"><a href={INDEX_PATH} onClick={onPlainClick(function(){ onGo(BYID.build); })}>{FRONT.build.title}</a></h2>
             <ul className="fd-builds">
               {builds.map(function(n){
                 var src = leadOf(n);
