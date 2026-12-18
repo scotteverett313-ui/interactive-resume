@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { INDEX, WORK_SCROLL, ROOT, hubName } from './content';
+import { INDEX, WORK_SCROLL, ROOT, hubName, BACK_HOME } from './content';
 import { thumbOf, fullOnError } from './gallery';
 import { slugOf, INDEX_PATH } from './routes';
 import ProjectView, { picsOf } from './ProjectView';
@@ -16,6 +16,7 @@ import PictureViewer from './PictureViewer';
    scroll. The address of the page itself is /the-work.
 
      at:          the project to open at (its id), from the address, or null for the top
+     filter:      the filter to open with ('work', 'build', 'teach'), or null for all
      onClose:     back to the brain
      onGoToNode:  leave for a node (the "‹ Work" link, Go deeper)
      onAction:    the project's button (Work with me)
@@ -28,7 +29,7 @@ export var WORK_GRID = true;
 
 var SUB_IDS = {};
 WORK_SCROLL.forEach(function(n){ (n.subs || []).forEach(function(s){ SUB_IDS[s.id] = true; }); });
-var GRID = (function(){
+export var GRID = (function(){
   var top = WORK_SCROLL.filter(function(n){ return !SUB_IDS[n.id]; });
   var lead = (INDEX.gridLead || []).map(function(id){ return top.filter(function(n){ return n.id === id; })[0]; }).filter(Boolean);
   return lead.concat(top.filter(function(n){ return lead.indexOf(n) < 0; }));
@@ -36,18 +37,18 @@ var GRID = (function(){
 var GRID_HUBS = ROOT.kids.filter(function(h){ return INDEX.hubs.indexOf(h.id) >= 0 && GRID.some(function(n){ return n.hub && n.hub.id === h.id; }); });
 
 /* a project's picture for its card: its lead picture, or its case study's hero */
-function leadOf(n){
+export function leadOf(n){
   var p = n.page || {}, hero = p.study && p.study.hero && p.study.hero.src;
   return p.image || hero || null;
 }
 
-export default function WorkScroll({ at, reduce, onClose, onGoToNode, onAction, siteTitle }){
+export default function WorkScroll({ at, filter, reduce, onClose, onGoToNode, onAction, siteTitle }){
   var ref = useRef(null), currentRef = useRef(null);
   /* the picture viewer: which project, which picture, and the button that opened it */
   var [view, setView] = useState(null), openerRef = useRef(null);
   var projects = WORK_SCROLL;
   /* the grid's filter: a part of the brain's id, or null for all of them */
-  var [hub, setHub] = useState(null);
+  var [hub, setHub] = useState(filter || null);
   var cards = hub ? GRID.filter(function(n){ return n.hub && n.hub.id === hub; }) : GRID;
 
   /* opening: focus the page's title, and go to the project asked for (or the top) */
@@ -110,7 +111,7 @@ export default function WorkScroll({ at, reduce, onClose, onGoToNode, onAction, 
     <>
       <article className="sheet" id="workScroll" ref={ref} aria-labelledby="wsTitle">
         <div className="ws-head">
-          <button className="chip-btn" type="button" onClick={onClose}>← Back to brain</button>
+          <button className="chip-btn" type="button" onClick={onClose}>{BACK_HOME}</button>
           <h1 id="wsTitle" tabIndex={-1}>{INDEX.title}</h1>
           <p className="lede">{WORK_GRID ? INDEX.gridIntro : INDEX.intro}</p>
           {WORK_GRID && (
@@ -170,7 +171,7 @@ export default function WorkScroll({ at, reduce, onClose, onGoToNode, onAction, 
           );
         })}
         <div className="ws-end">
-          <button className="chip-btn solid" type="button" onClick={function(){ onAction({ go:'studio' }); }}>Need something like this? Let’s talk.</button>
+          <button className="chip-btn solid" type="button" onClick={function(){ onAction({ go:'studio', start:'project' }); }}>Need something like this? Let’s talk.</button>
           <button className="chip-btn" type="button" onClick={function(){ ref.current.scrollTo({ top:0, behavior:reduce ? 'auto' : 'smooth' }); }}>Back to the top ↑</button>
         </div>
       </article>

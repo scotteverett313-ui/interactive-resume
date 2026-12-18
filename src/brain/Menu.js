@@ -32,7 +32,8 @@ function Icon({ name }){
   );
 }
 
-export default function Menu({ done, path, hidden, onIndex, onAbout, onStudio, onGallery, onNotes, onSkip, onReplay, onOpen }){
+/* replayLabel: the Replay intro button's words instead (with the front door it is the way home) */
+export default function Menu({ done, path, hidden, onIndex, onAbout, onStudio, onGallery, onNotes, onSkip, onReplay, onOpen, replayLabel, studioLabel }){
   var [open, setOpen] = useState(false);
   var wrapRef = useRef(null), btnRef = useRef(null), cardRef = useRef(null);
   /* on the opening screen the card is the speech bubble */
@@ -77,7 +78,7 @@ export default function Menu({ done, path, hidden, onIndex, onAbout, onStudio, o
     { id:'menuWork', label:'Work', fn:onIndex },
     { id:'menuAbout', label:'About', fn:onAbout },
     { id:'menuGallery', label:'Gallery', fn:onGallery },
-    { id:'menuStudio', label:'Contact', fn:onStudio }
+    { id:'menuStudio', label:studioLabel || 'Contact', fn:onStudio }
   ];
   /* Notes waits until there are three posts to read */
   if (!NOTES_PARKED && NOTES.length >= 3) ways.push({ id:'menuNotes', label:'Notes', fn:onNotes });
@@ -97,7 +98,7 @@ export default function Menu({ done, path, hidden, onIndex, onAbout, onStudio, o
           </ul>
           <div className="m-foot">
             {done
-              ? <button id="menuReplay" className="chip-btn" type="button" onClick={pick(onReplay)}>Replay intro</button>
+              ? <button id="menuReplay" className="chip-btn" type="button" onClick={pick(onReplay)}>{replayLabel || 'Replay intro'}</button>
               : <button id="menuSkip" className="chip-btn" type="button" onClick={pick(onSkip)}>Skip intro</button>}
           </div>
           {/* as the speech bubble, it keeps the bubble's tail, pointing down at the character */}

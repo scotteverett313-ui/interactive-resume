@@ -1,0 +1,152 @@
+/* Start something (StartFlow.js). The front door's look: gold, charcoal, cream and coral, chunky borders,
+   solid shadows, pill buttons that press down. The side panel takes each path's color. */
+
+#startFlow{
+  --gold:#F2C031; --char:#28282A; --cream:#FFF7E3; --coral:#F95738;
+  --teal:#087E8B; --aqua:#4FBBBC; --blue:#0066FF; --orange:#F7770D; --muted:#55555A; --bad:#B3261E;
+  --line:3px solid var(--char);
+  --head:'Archivo','Bricolage Grotesque',system-ui,sans-serif;
+  --body:'Inter',system-ui,sans-serif;
+  --hand:'Caveat','Comic Sans MS',cursive;
+  --panel:var(--gold);
+  position:absolute;inset:0;z-index:15;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
+  display:grid;grid-template-columns:minmax(260px,38%) minmax(0,1fr);align-items:start;
+  background:var(--cream);color:var(--char);font-family:var(--body);font-size:17px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;animation:sf-in .3s ease both}
+#startFlow.c-coral{--panel:var(--coral)}
+#startFlow.c-teal{--panel:var(--teal)}
+#startFlow.c-blue{--panel:var(--blue)}
+#startFlow.c-aqua{--panel:var(--aqua)}
+#startFlow *,#startFlow *::before,#startFlow *::after{box-sizing:border-box}
+#startFlow :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+#startFlow.c-blue .sf-side :focus-visible{outline-color:#fff}
+@keyframes sf-in{from{opacity:0}to{opacity:1}}
+
+/* ---- the side panel: Scott, in the path's color ---- */
+#startFlow .sf-side{position:sticky;top:0;height:100vh;height:100dvh;background:var(--panel);border-right:var(--line);
+  display:grid;place-items:end center;overflow:hidden;transition:background-color .35s ease;
+  background-image:radial-gradient(rgba(40,40,42,.16) 1.4px,transparent 1.6px);background-size:22px 22px}
+#startFlow .sf-pose{grid-area:1/1;width:auto;height:min(76vh,560px);max-width:92%;object-fit:contain;object-position:bottom;
+  opacity:0;margin-bottom:-2px;pointer-events:none;user-select:none;
+  filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(5px 6px 0 rgba(40,40,42,.35))}
+#startFlow .sf-pose.p-coffee{height:min(56vh,420px);margin-bottom:6vh}
+#startFlow .sf-pose.on{opacity:1;animation:sf-pop .45s cubic-bezier(.3,1.5,.5,1) both}
+#startFlow .sf-pose.on.still{animation:none}
+@keyframes sf-pop{from{transform:translateY(24px) scale(.94)}to{transform:none}}
+
+/* ---- the question side ---- */
+#startFlow .sf-main{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;width:100%;max-width:860px;
+  padding:calc(20px + env(safe-area-inset-top,0px)) clamp(18px,5vw,72px) calc(24px + env(safe-area-inset-bottom,0px))}
+#startFlow .sf-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#startFlow .sf-step{margin:0;font-weight:800;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+#startFlow .sf-close{display:inline-flex;align-items:center;gap:8px;font:700 15px/1 var(--body);padding:10px 16px;border:var(--line);
+  border-radius:999px;background:#fff;color:var(--char);box-shadow:3px 3px 0 var(--char);cursor:pointer}
+#startFlow .sf-close:active{transform:translate(3px,3px);box-shadow:none}
+#startFlow .sf-bar{margin-top:14px;height:14px;border:var(--line);border-radius:999px;background:#fff;overflow:hidden}
+#startFlow .sf-bar i{display:block;height:100%;background:var(--coral);border-right:var(--line);transition:width .35s ease}
+
+#startFlow .sf-screen{flex:1;display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,6vh,64px) 0}
+#startFlow .sf-time{margin:0 0 6px;font-family:var(--hand);font-weight:700;font-size:28px;line-height:1;rotate:-3deg;transform-origin:left;align-self:flex-start}
+#startFlow h1{margin:0;font-family:var(--head);font-weight:900;font-stretch:125%;font-variation-settings:'wdth' 125;
+  text-transform:uppercase;letter-spacing:-.01em;line-height:.95;font-size:clamp(32px,4.6vw,60px)}
+/* the question takes the focus on each screen so it is read out; it is not something to press, so no ring */
+#startFlow h1:focus,#startFlow h1:focus-visible{outline:none}
+#startFlow .sf-hint{margin:12px 0 0;font-size:18px;color:var(--muted)}
+#startFlow .sf-opt{display:inline-block;margin-left:10px;padding:2px 10px;border:2px solid var(--char);border-radius:999px;
+  font-size:13px;font-weight:700;color:var(--char);background:#fff;vertical-align:2px}
+
+/* What brings you here? Four big cards */
+#startFlow .sf-ways{margin-top:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#startFlow .sf-way{position:relative;text-align:left;display:flex;flex-direction:column;gap:6px;padding:20px 48px 20px 20px;
+  border:var(--line);border-radius:18px;background:#fff;color:var(--char);box-shadow:5px 5px 0 var(--char);cursor:pointer;font:inherit;
+  transition:transform .08s ease,box-shadow .08s ease,background-color .15s ease}
+#startFlow .sf-way b{font-family:var(--head);font-weight:900;font-stretch:125%;font-variation-settings:'wdth' 125;text-transform:uppercase;font-size:21px;line-height:1}
+#startFlow .sf-way span{font-size:16px;color:var(--muted)}
+#startFlow .sf-way i{position:absolute;right:18px;top:18px;font-style:normal;font-weight:800;font-size:22px}
+#startFlow .sf-way:hover{transform:translate(-1px,-1px);box-shadow:6px 6px 0 var(--char)}
+#startFlow .sf-way:active{transform:translate(5px,5px);box-shadow:0 0 0 var(--char)}
+#startFlow .sf-way::before{content:'';position:absolute;left:-3px;right:-3px;top:-3px;height:12px;border:var(--line);border-radius:18px 18px 0 0;background:var(--way)}
+#startFlow .sf-way{padding-top:28px}
+#startFlow .sf-way.c-coral{--way:var(--coral)}
+#startFlow .sf-way.c-teal{--way:var(--teal)}
+#startFlow .sf-way.c-blue{--way:var(--blue)}
+#startFlow .sf-way.c-aqua{--way:var(--aqua)}
+#startFlow .sf-way[aria-pressed="true"]{background:var(--char);color:var(--cream)}
+#startFlow .sf-way[aria-pressed="true"] span{color:var(--cream)}
+
+/* choices: pills that press down; picked ones go charcoal */
+#startFlow .sf-chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+#startFlow .sf-chip{display:inline-flex;align-items:center;gap:8px;font:700 16px/1.1 var(--body);padding:12px 18px;border:var(--line);
+  border-radius:999px;background:#fff;color:var(--char);box-shadow:3px 3px 0 var(--char);cursor:pointer;
+  transition:transform .08s ease,box-shadow .08s ease}
+#startFlow .sf-chips.big .sf-chip{font-size:19px;padding:15px 22px}
+#startFlow .sf-chips.small .sf-chip{font-size:15px;padding:9px 14px;box-shadow:2px 2px 0 var(--char)}
+#startFlow .sf-chip i{font-style:normal;font-weight:800;width:1em;text-align:center}
+#startFlow .sf-chip:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--char)}
+#startFlow .sf-chip:active{transform:translate(3px,3px);box-shadow:none}
+#startFlow .sf-chip[aria-pressed="true"]{background:var(--char);color:var(--cream)}
+
+/* typing */
+#startFlow .sf-fields{margin-top:24px;display:flex;flex-direction:column;gap:6px}
+#startFlow .sf-field{display:flex;flex-direction:column;gap:8px;font-weight:700;font-size:16px;margin-top:12px}
+#startFlow .sf-field:first-child{margin-top:0}
+#startFlow input[type=text],#startFlow input[type=email],#startFlow input[type=tel],#startFlow input[type=url],#startFlow textarea{
+  width:100%;font:500 18px/1.4 var(--body);color:var(--char);background:#fff;border:var(--line);border-radius:14px;padding:14px 16px;
+  box-shadow:inset 0 3px 0 rgba(40,40,42,.08)}
+#startFlow textarea{resize:vertical;min-height:150px}
+#startFlow [aria-invalid="true"]{border-color:var(--bad);box-shadow:0 0 0 2px var(--bad)}
+#startFlow .sf-err{margin:6px 0 0;font-weight:700;font-size:15px;color:var(--bad);flex-basis:100%}
+#startFlow .sf-heard{margin-top:26px}
+#startFlow .sf-heard p{margin:0;font-weight:700;font-size:16px}
+#startFlow .sf-heard .sf-chips{margin-top:10px}
+#startFlow .sf-bot{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+
+/* the review */
+#startFlow .sf-review{margin:24px 0 0;border-top:var(--line)}
+#startFlow .sf-review>div{padding:14px 0;border-bottom:2px solid var(--char)}
+#startFlow .sf-review dt{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+#startFlow .sf-review dd{margin:4px 0 0;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;font-size:18px;font-weight:600}
+#startFlow .sf-review dd span{white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
+#startFlow .sf-edit{flex:none;font:700 14px/1 var(--body);padding:7px 12px;border:2px solid var(--char);border-radius:999px;background:#fff;color:var(--char);cursor:pointer}
+
+/* the buttons along the bottom */
+#startFlow .sf-nav{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:34px;flex-wrap:wrap}
+#startFlow .sf-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:700 18px/1 var(--body);padding:16px 26px;
+  border:var(--line);border-radius:999px;background:#fff;color:var(--char);box-shadow:4px 4px 0 var(--char);cursor:pointer;
+  text-decoration:none;white-space:nowrap;transition:transform .08s ease,box-shadow .08s ease}
+#startFlow .sf-btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--char)}
+#startFlow .sf-btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--char)}
+#startFlow .sf-btn.coral{background:var(--coral);color:#fff}
+#startFlow .sf-btn.ghost{background:var(--cream);box-shadow:3px 3px 0 var(--char)}
+#startFlow .sf-btn[disabled]{opacity:.7;cursor:progress}
+#startFlow .sf-done .sf-nav{justify-content:flex-start}
+#startFlow .sf-fail{margin-top:26px;padding:18px 20px;border:var(--line);border-radius:16px;background:#fff;box-shadow:4px 4px 0 var(--bad)}
+#startFlow .sf-fail p:first-child{margin:0 0 12px;font-weight:800;color:var(--bad)}
+#startFlow .sf-fail .sf-hint{margin-top:10px;font-size:15px}
+#startFlow .sf-mail{margin:0;font-size:15px;color:var(--muted)}
+#startFlow .sf-mail a{color:var(--char);font-weight:700;overflow-wrap:anywhere}
+
+/* confetti, when it sends */
+#startFlow .sf-confetti{position:absolute;left:0;right:0;top:0;height:100vh;overflow:hidden;pointer-events:none;z-index:3}
+#startFlow .sf-confetti i{position:absolute;top:-24px;border-radius:2px;animation-name:sf-fall;animation-timing-function:cubic-bezier(.25,.6,.6,1);animation-fill-mode:forwards}
+@keyframes sf-fall{to{transform:translate(var(--drift),calc(100vh + 40px)) rotate(var(--spin))}}
+
+/* ---- phones and narrow windows: Scott in a band along the top ---- */
+@media (max-width:760px){
+  #startFlow{grid-template-columns:minmax(0,1fr)}
+  #startFlow .sf-side{position:relative;height:150px;border-right:0;border-bottom:var(--line);place-items:start center}
+  #startFlow .sf-pose,#startFlow .sf-pose.p-coffee{height:250px;margin:16px 0 0;object-position:top}
+  #startFlow .sf-main{min-height:calc(100vh - 150px);min-height:calc(100dvh - 150px);padding-top:16px}
+  #startFlow .sf-ways{grid-template-columns:minmax(0,1fr);gap:12px}
+  #startFlow .sf-way{padding:24px 44px 16px 16px}
+  #startFlow .sf-way b{font-size:18px}
+  #startFlow .sf-screen{justify-content:flex-start;padding:26px 0 30px}
+  #startFlow .sf-btn{font-size:17px;padding:14px 20px}
+  #startFlow .sf-chips.big .sf-chip{font-size:17px;padding:13px 18px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  #startFlow{animation:none}
+  #startFlow .sf-pose.on{animation:none}
+  #startFlow .sf-side,#startFlow .sf-bar i,#startFlow .sf-way,#startFlow .sf-chip,#startFlow .sf-btn{transition:none}
+}

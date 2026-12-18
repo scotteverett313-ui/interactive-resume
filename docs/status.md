@@ -1,6 +1,37 @@
 # Inside Scott's Brain: status
 
-As of Dec 1, 2026: the Teach pages (splash, hub page, UofM Flint); before that, spot colors off (blacks), placeholder icons, static behind the hub pages. Before that, Nov 30: the new direction. Parts 1, 2 and 3 done (Home's pictures are stand-ins); Part 4 done (hub pages show [Icon] placeholders until Scott's drawings arrive). Paste this into a new chat session to pick up where we left off.
+As of Dec 17, 2026: a new direction, one site at scotteverett.design (see below and docs/one-site-plan.md); Phase 1, the front door, is in. Before that, Dec 1: the Teach pages (splash, hub page, UofM Flint); before that, spot colors off (blacks), placeholder icons, static behind the hub pages. Before that, Nov 30: the new direction. Parts 1, 2 and 3 done (Home's pictures are stand-ins); Part 4 done (hub pages show [Icon] placeholders until Scott's drawings arrive). Paste this into a new chat session to pick up where we left off.
+
+## New direction (Dec 17)
+
+- **One site at scotteverett.design, front door first.** The old Wix site led with a price menu, said "we", had about seven buttons and showed little work. The new site leads with the work, in Scott's own voice ("I"), with one button everywhere (Start something). Testimonials stay; price talk is saved for the call.
+- **The whole plan:** `docs/one-site-plan.md`, six phases, one draft PR per phase into `brain`. Stop after each PR so Scott can check the Vercel preview; merge only on his word. Going live (Phase 6) waits for his yes.
+- **The look:** gold, charcoal, cream and coral, with teal, blue and orange for tiles. Chunky 3px borders and solid shadows, pill buttons that press down. Headings in Archivo (wide, heavy, uppercase), text in Inter, hand notes in Caveat.
+- **Phase 1, the front door (done, PR open):** `FrontDoor.js` and `front.css`, words in `FRONT` in `content.js`. `FRONT_DOOR = true` parks the splash, the brain zoom intro, the "What are you looking for?" bubble and the It All Connects map, not deleted (false brings them back). Sticky gold nav, the WHAT UP DOE hero with Scott waving and four stickers you can drag that also link, the ticker, What I make tiles, eight work cards pinned up, Teach and Build halves, Kind words, and the coral footer.
+  - Start something opens Work with me until the Start something flow (Phase 2) is built. Each button already says which path and pick it wants.
+  - The What I make pictures are stand-ins from the site (Miss G, Robear Detroit, Dirt Rich, Wesson Art, Civilla) until Scott picks.
+  - Still to come from Scott: the hello line (`[One line hello]`), testimonials (`[Testimonial]` for now; never invent quotes), and his own doodles (the arrow and underline are stand-ins).
+  - The menu's Replay intro reads "Home" while the intro is parked.
+- **Every page in the new look (Dec 17, Scott's feedback on the PR #10 preview):** the hub pages, project pages, About, Can't Stop Thinking About, Just the work, the Gallery, Work with me and the menu keep their layouts and words, restyled with `restyle.css` (active while `FRONT_DOOR` is on, via the `.one-site` class) and the `front` palette in `palettes.js`. Work is orange, Teach blue, Build teal. The fabric, the static and the grain are off; light and dark mode wait (the one-site look has one palette). Just the work's cards are pinned up with tape, names handwritten. Since the map is parked, the trail and the back buttons say Home instead of Brain (`BACK_HOME` in `content.js`). `FRONT_DOOR` moved to `content.js` so every page can read it.
+- **Preview v3 add-on (Dec 17):** saved in `docs/one-site-plan.md` ("Add-on from the site preview, version 3"); each part goes in its own phase.
+  - Phase 1, built: the hero has a quieter cream "See the work" button beside Start something (it opens Just the work), and a speech bubble beside Scott (`FRONT.bubble`, stand-in lines) that shows one line every few seconds and opens Start something when tapped. It holds still while the pointer or keyboard is on it, and stays on the first line under reduced motion. Its class is `.fd-say` (`.fd-bubble` is Kind words).
+  - Phase 2, to build with the flow: "Takes about 2 minutes", "Step X of N", the last screen's "How should I get back to you?" (Email, Phone call, Text) with a matching field, and the optional "How did you hear about me?". Both go in the email.
+  - Phase 5, to build then: the doodle hunt behind `DOODLE_HUNT` (8 doodles as labelled buttons, a "Doodle hunt 0/8" counter bottom left, a thumbs-up toast at 8 with a line Scott writes).
+- **Phase 2, Start something (Dec 17, in PR #10 at Scott's word):** `StartFlow.js` and `start.css`, every word in `start.js`. One question per screen, full screen over any page, at `/start`.
+  - First screen "What brings you here?" (with "Takes about 2 minutes"): A project, Partner or collab, Teaching or a workshop, Just saying hi. Each path has its own questions, then "How should I get back to you?" (name; Email, Phone call or Text with the matching field; the optional "How did you hear about me?"), then a review with Edit on every answer. Every screen shows "Step X of N" and a progress bar.
+  - Buttons open it on a path: the What I make tiles open the project path with their pick chosen, Book a workshop the teaching path, Build with me the partner path, Just say hi the hi path, a project page's "Need something like this?" the project path. Every other Start something, the status button and the menu's Contact (now "Start something") open it at the first question.
+  - Sends through Web3Forms. The key is read from `REACT_APP_WEB3FORMS_KEY` when the site builds (set by hand in Vercel; never in the code). The subject names the path ("New project: Website, nonprofit"). With no key, or if sending fails, it says so and offers a plain email that already holds the answers. A hidden box catches bots.
+  - Scott on the side panel: waves at the first question, thumbs-up for a project or teaching, heart for partner, coffee for hi, thumbs-up on send. The panel takes the path's color (project coral, partner teal, teaching blue, hi aqua). Confetti on send, none under reduced motion. On a phone he sits in a band along the top.
+  - Closing part way keeps the answers for the visit; Start something with no path picks up where they left off. Escape closes it. While it (or any page) is open, the front door behind is out of reach for the keyboard.
+  - `/work-with-me` and `/contact` land on `/start`; vercel.json and moved.js send the old contact addresses there too. `START_FLOW` in `start.js` parks the old Work with me page (`StudioPage.js`) and its EmailJS form (`ContactForm.js`), not deleted (false brings them back).
+  - The free 45-minute call link waits until Scott gives a working one. The line under each choice is stand-in copy in `start.js`.
+- **Old pages parked, one menu (Dec 18, Scott's feedback on the PR #10 preview):** `OLD_PARKED` in `content.js` (on with `FRONT_DOOR`) parks the hub pages with the blob cards (Work, Teach, Build and the hubs under them) and the Gallery. Nothing is deleted; false brings them back.
+  - One menu everywhere, `SiteNav.js` and `nav.css`: the SE|DESIGN mark (home), the status pill, Work, About, Can't stop thinking about, and Start something. On a phone the links fold into a Menu button. It replaces the front door's own nav and the old white menu, the trail and the dots on inner pages; on an inner page it sits fixed along the top.
+  - Work opens Just the work. Old hub addresses land there filtered: `/work` and anything under it to Work, `/teach` to Teach, `/build` to Build, `/gallery` to All. A project page under a hub keeps its own address. The Build heading on Home opens Just the work on Build, and the Teach heading opens the UofM Flint page.
+  - Checked on a local build: every link on Home, Just the work, About, Can't Stop Thinking About and all 13 project pages lands on a live page or the Start something flow, never a parked page.
+- **Buttons, What I make and the bubble (Dec 18, Scott's feedback):** one button size everywhere (54px tall, 17px type, the same shadow); on Home the old big size is gone. On a phone every button runs the full width of the screen, all the same width (sections keep 16px sides). The action buttons on inner pages ("Need something like this?", Visit, a page's own buttons, Back to the top) match Home's; the small pills (Back home, the filters) stay small.
+  - What I make: on a phone each tile is one row, picture on the left, so no name breaks ("Illustration" was splitting). In between, three then two centered; wide, five across. Names keep two lines' room, so the pictures line up.
+  - The hero bubble's tail is a comic tail from its bottom edge pointing down toward Scott's face, joined to the outline (was a small notch lost against his hair).
 
 ## The project
 
@@ -14,11 +45,11 @@ As of Dec 1, 2026: the Teach pages (splash, hub page, UofM Flint); before that, 
 
 - Work only on `brain`. Never touch `main`.
 - No new dependencies without asking first.
-- Keep: Skip intro and Replay intro (both in the Menu), Escape goes up a level, keyboard focus on every node.
+- Keep: Escape goes up a level, keyboard focus on every node. (Skip intro and Replay intro are parked with the intro behind `FRONT_DOOR`; the menu's Replay intro reads "Home" while the front door is on.)
 - Reduced motion skips the intro and the splash and stills the motion.
 - Mobile: 100dvh full height, portrait crop on the character, touch drag works, no sideways scroll.
 - The animation loop writes to SVG attributes through refs, not React state.
-- Keep the typeface (Bricolage Grotesque) exactly as it is.
+- Type (Dec 17): big headings in Archivo (width 125, weight 900, uppercase), text in Inter, hand notes in Caveat. This replaces Bricolage Grotesque for headings, page by page as each phase restyles it; pages not restyled yet keep Bricolage Grotesque for now.
 - Placeholders in [brackets] stay. Never invent facts; draft lines for Scott to approve.
 - Nothing gets deleted: pages that leave the site are parked (`parked: true`), not removed.
 - Commit at each checkpoint with a clear message and push, so Scott can check the preview on his phone.

@@ -1,6 +1,6 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
-import { CURIO_ROOT, BYID, PH_LEDE, PH_STORY, hubName, WORK_SCROLL } from './content';
+import { CURIO_ROOT, BYID, PH_LEDE, PH_STORY, hubName, WORK_SCROLL, BACK_HOME, FRONT_DOOR } from './content';
 import PictureViewer from './PictureViewer';
 import ProjectView, { picsOf, hubOrder } from './ProjectView';
 import { thumbOf, fullOnError } from './gallery';
@@ -231,8 +231,8 @@ export default function NodePage({ node, instant, seq, anchor, stack, reduce, on
 
     var top = (
       <div className="page-top">
-        <div className="page-crumbs" id="pCrumbs">{['Brain'].concat(trail).join(' / ')}</div>
-        <button className="chip-btn" type="button" id="pBack" onClick={onBack}>← Back to brain</button>
+        <div className="page-crumbs" id="pCrumbs">{[FRONT_DOOR ? 'Home' : 'Brain'].concat(trail).join(' / ')}</div>
+        <button className="chip-btn" type="button" id="pBack" onClick={onBack}>{BACK_HOME}</button>
       </div>
     );
     var connects = (
