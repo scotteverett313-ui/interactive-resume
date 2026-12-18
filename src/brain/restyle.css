@@ -103,3 +103,16 @@
   .brain.one-site #siteBar .chip-btn{padding:6px 10px;font-size:13px;min-height:40px}
   .brain.one-site #siteBar .sb-left{gap:6px}
 }
+
+/* action buttons on inner pages ("Need something like this?", Visit, a page's own buttons, Back to the top) are the
+   front door's button: one height, one type size, the same shadow. On a phone each runs the full width.
+   Small pills (Back home, the filters) stay small: they move you around, they don't act */
+.brain.one-site :is(#page,#workScroll) :is(.pj-cta,.pj-buttons,.ws-end) .chip-btn{min-height:54px;padding:0 26px;font-size:17px;line-height:1.1;
+  box-shadow:4px 4px 0 var(--ink);display:inline-flex;align-items:center;justify-content:center;text-align:center;box-sizing:border-box}
+.brain.one-site :is(#page,#workScroll) :is(.pj-cta,.pj-buttons,.ws-end) .chip-btn:hover{box-shadow:5px 5px 0 var(--ink)}
+.brain.one-site :is(#page,#workScroll) :is(.pj-cta,.pj-buttons,.ws-end) .chip-btn:active{box-shadow:0 0 0 var(--ink)}
+@media (max-width:640px){
+  .brain.one-site :is(#page,#workScroll) .pj-cta{align-items:stretch}
+  .brain.one-site :is(#page,#workScroll) .pj-buttons,.brain.one-site #workScroll .ws-end{flex-direction:column;align-items:stretch}
+  .brain.one-site :is(#page,#workScroll) :is(.pj-cta,.pj-buttons,.ws-end) .chip-btn{width:100%;padding:12px 20px}
+}

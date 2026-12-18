@@ -25,15 +25,23 @@
 #frontDoor .fd-note{font-family:var(--hand);font-weight:700;font-size:26px;line-height:1}
 
 /* the one button: a pill that presses down */
-#frontDoor .fd-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:700 16px/1 var(--body);
-  padding:13px 22px;border:var(--line);border-radius:999px;background:#fff;color:var(--char);box-shadow:4px 4px 0 var(--char);
+#frontDoor .fd-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:700 17px/1 var(--body);
+  min-height:54px;padding:0 26px;border:var(--line);border-radius:999px;background:#fff;color:var(--char);box-shadow:4px 4px 0 var(--char);
   cursor:pointer;text-decoration:none;transition:transform .08s ease,box-shadow .08s ease;white-space:nowrap}
 #frontDoor .fd-btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--char)}
 #frontDoor .fd-btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--char)}
 #frontDoor .fd-btn.coral{background:var(--coral);color:#fff}
 #frontDoor .fd-btn.gold{background:var(--gold)}
-#frontDoor .fd-btn.big{font-size:19px;padding:17px 30px}
-#frontDoor .fd-btn.cream{background:var(--cream);box-shadow:3px 3px 0 var(--char)}
+#frontDoor .fd-btn.cream{background:var(--cream)}
+/* every button is one size; on a phone each one runs the width of the screen, the same width as the rest */
+@media (max-width:640px){
+  #frontDoor .fd-btn{width:100%}
+  #frontDoor .fd-hello .fd-hero-btns{flex-direction:column;align-items:stretch;gap:16px;width:min(100%,360px);margin:0 auto}
+  #frontDoor .fd-hero-btns .fd-start-wrap{display:flex;margin-top:30px}
+  #frontDoor .fd-half .fd-btn{align-self:stretch}
+  #frontDoor .fd-center{display:flex;justify-content:center}
+  #frontDoor .fd-foot-btns{flex-direction:column}
+}
 
 /* ---- the nav: SiteNav.js and nav.css, the same bar as on every page ---- */
 
@@ -61,9 +69,11 @@
 #frontDoor .fd-say{position:absolute;left:84%;top:4%;z-index:3;min-width:9.5em;padding:12px 18px;border:var(--line);border-radius:22px;
   background:#fff;color:var(--char);box-shadow:4px 4px 0 var(--char);font:800 clamp(16px,1.6vw,20px)/1.15 var(--body);
   text-align:left;white-space:nowrap;cursor:pointer;transition:transform .08s ease,box-shadow .08s ease}
-#frontDoor .fd-say::before,#frontDoor .fd-say::after{content:'';position:absolute;top:62%;border-style:solid;border-color:transparent}
-#frontDoor .fd-say::before{left:-19px;border-width:9px 19px 9px 0;border-right-color:var(--char)}
-#frontDoor .fd-say::after{left:-13px;border-width:6px 14px 6px 0;border-right-color:#fff;margin-top:3px}
+/* the tail: from the bubble's bottom edge down and left toward his face; a dark triangle with a white one inside it,
+   the white one reaching up over the bubble's outline so the two join */
+#frontDoor .fd-say::before,#frontDoor .fd-say::after{content:'';position:absolute;left:14px;width:34px;height:24px}
+#frontDoor .fd-say::before{top:100%;background:var(--char);clip-path:polygon(0 0,100% 0,0 100%)}
+#frontDoor .fd-say::after{top:calc(100% - 4px);background:#fff;clip-path:polygon(4px 0,33px 0,4px 20px)}
 #frontDoor .fd-say:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--char)}
 #frontDoor .fd-say:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--char)}
 #frontDoor .fd-say-line{display:block;animation:fd-say-in .35s ease-out}
@@ -110,24 +120,29 @@
 #frontDoor .fd-rise.in{opacity:1;transform:none}
 
 /* ---- 3. what I make ---- */
-#frontDoor .fd-tiles{list-style:none;margin:46px auto 0;padding:0;max-width:1200px;display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
-@media (max-width:520px){
-  #frontDoor .fd-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-  #frontDoor .fd-tile-name{overflow-wrap:anywhere}
-  #frontDoor .fd-tile{padding:11px;gap:10px;border-radius:14px}
-  #frontDoor .fd-tile-name{font-size:16px}
-  #frontDoor .fd-tile-go{font-size:13px}
-}
+/* five across on a wide screen; three then two (centered) in between, so no tile sits alone on a row */
+#frontDoor .fd-tiles{list-style:none;margin:46px auto 0;padding:0;max-width:1200px;display:flex;flex-wrap:wrap;justify-content:center;gap:22px}
+#frontDoor .fd-tiles>li{flex:0 0 calc((100% - 4 * 22px) / 5)}
+@media (max-width:1099px){ #frontDoor .fd-tiles>li{flex-basis:calc((100% - 2 * 22px) / 3)} }
 #frontDoor .fd-tile{width:100%;height:100%;display:flex;flex-direction:column;gap:14px;padding:16px;border:var(--line);border-radius:18px;
   box-shadow:var(--shadow);color:#fff;text-align:left;cursor:pointer;font:inherit;transition:transform .12s ease,box-shadow .12s ease}
 #frontDoor .fd-tile:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--char)}
 #frontDoor .fd-tile:active{transform:translate(5px,5px);box-shadow:0 0 0 var(--char)}
 #frontDoor .c-teal{background:var(--teal)} #frontDoor .c-blue{background:var(--blue)} #frontDoor .c-orange{background:var(--orange)}
 #frontDoor .c-aqua{background:var(--aqua);color:var(--char)} #frontDoor .c-coral{background:var(--coral)}
-#frontDoor .fd-tile-name{font-family:var(--head);font-weight:900;font-stretch:125%;font-variation-settings:'wdth' 125;text-transform:uppercase;font-size:18px;line-height:1.05}
+#frontDoor .fd-tile-name{font-family:var(--head);font-weight:900;font-stretch:125%;font-variation-settings:'wdth' 125;text-transform:uppercase;font-size:18px;line-height:1.05;min-height:2.1em}
 #frontDoor .fd-tile-pic{display:block;aspect-ratio:4/3;border:var(--line);border-radius:10px;overflow:hidden;background:var(--cream)}
 #frontDoor .fd-tile-pic img{width:100%;height:100%;object-fit:cover}
-#frontDoor .fd-tile-go{margin-top:auto;font-weight:700;font-size:15px}
+#frontDoor .fd-tile-go{margin-top:auto;font-weight:700;font-size:15px;white-space:nowrap}
+/* on a phone: one row per tile, the picture on the left, so no name breaks */
+@media (max-width:640px){
+  #frontDoor .fd-tiles{display:grid;grid-template-columns:1fr;gap:14px;margin-top:40px}
+  #frontDoor .fd-tile{display:grid;grid-template-columns:min(34%,128px) 1fr;grid-template-rows:1fr auto;column-gap:14px;row-gap:6px;
+    padding:12px;border-radius:16px;align-items:start}
+  #frontDoor .fd-tile-pic{grid-row:1 / span 2;grid-column:1}
+  #frontDoor .fd-tile-name{grid-column:2;font-size:17px;min-height:0}
+  #frontDoor .fd-tile-go{grid-column:2;font-size:14px}
+}
 
 /* ---- 4. the work, pinned up ---- */
 #frontDoor .fd-work{background:#fff;border-top:var(--line);border-bottom:var(--line);
@@ -196,4 +211,9 @@
   #frontDoor .fd-say{transition:none}
   #frontDoor .fd-ticker-run{animation:none}
   #frontDoor .fd-btn,#frontDoor .fd-tile,#frontDoor .fd-pins>li{transition:none}
+}
+
+/* on a phone every section keeps the same 16px sides, so every full-width button is the same width */
+@media (max-width:640px){
+  #frontDoor .fd-half,#frontDoor .fd-foot{padding-left:16px;padding-right:16px}
 }

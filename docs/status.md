@@ -29,6 +29,9 @@ As of Dec 17, 2026: a new direction, one site at scotteverett.design (see below 
   - One menu everywhere, `SiteNav.js` and `nav.css`: the SE|DESIGN mark (home), the status pill, Work, About, Can't stop thinking about, and Start something. On a phone the links fold into a Menu button. It replaces the front door's own nav and the old white menu, the trail and the dots on inner pages; on an inner page it sits fixed along the top.
   - Work opens Just the work. Old hub addresses land there filtered: `/work` and anything under it to Work, `/teach` to Teach, `/build` to Build, `/gallery` to All. A project page under a hub keeps its own address. The Build heading on Home opens Just the work on Build, and the Teach heading opens the UofM Flint page.
   - Checked on a local build: every link on Home, Just the work, About, Can't Stop Thinking About and all 13 project pages lands on a live page or the Start something flow, never a parked page.
+- **Buttons, What I make and the bubble (Dec 18, Scott's feedback):** one button size everywhere (54px tall, 17px type, the same shadow); on Home the old big size is gone. On a phone every button runs the full width of the screen, all the same width (sections keep 16px sides). The action buttons on inner pages ("Need something like this?", Visit, a page's own buttons, Back to the top) match Home's; the small pills (Back home, the filters) stay small.
+  - What I make: on a phone each tile is one row, picture on the left, so no name breaks ("Illustration" was splitting). In between, three then two centered; wide, five across. Names keep two lines' room, so the pictures line up.
+  - The hero bubble's tail is a comic tail from its bottom edge pointing down toward Scott's face, joined to the outline (was a small notch lost against his hair).
 
 ## The project
 

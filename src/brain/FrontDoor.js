@@ -175,9 +175,9 @@ export default function FrontDoor({ reduce, onGo, onStart, onIndex }){
             <div className="fd-hero-btns">
               <div className="fd-start-wrap">
                 <span className="fd-note" aria-hidden="true">{FRONT.startHere}<Arrow /></span>
-                <button type="button" className="fd-btn coral big" onClick={function(){ onStart({ path:null }); }}>{FRONT.start}</button>
+                <button type="button" className="fd-btn coral" onClick={function(){ onStart({ path:null }); }}>{FRONT.start}</button>
               </div>
-              <a className="fd-btn cream big" href={INDEX_PATH} onClick={onPlainClick(onIndex)}>{FRONT.seeWork}</a>
+              <a className="fd-btn cream" href={INDEX_PATH} onClick={onPlainClick(onIndex)}>{FRONT.seeWork}</a>
             </div>
           </div>
         </section>
@@ -284,7 +284,7 @@ export default function FrontDoor({ reduce, onGo, onStart, onIndex }){
         <div className="fd-foot-words">
           <h2 className="fd-h">{FRONT.footer.title}</h2>
           <div className="fd-foot-btns">
-            <button type="button" className="fd-btn gold big" onClick={function(){ onStart({ path:null }); }}>{FRONT.start}</button>
+            <button type="button" className="fd-btn gold" onClick={function(){ onStart({ path:null }); }}>{FRONT.start}</button>
             <button type="button" className="fd-btn" onClick={function(){ onStart({ path:'hi' }); }}>{FRONT.footer.hi}</button>
           </div>
           <ul className="fd-foot-links">
