@@ -30,6 +30,8 @@ As of Dec 17, 2026: a new direction, one site at scotteverett.design (see below 
   - Work opens Just the work. Old hub addresses land there filtered: `/work` and anything under it to Work, `/teach` to Teach, `/build` to Build, `/gallery` to All. A project page under a hub keeps its own address. The Build heading on Home opens Just the work on Build, and the Teach heading opens the UofM Flint page.
   - Checked on a local build: every link on Home, Just the work, About, Can't Stop Thinking About and all 13 project pages lands on a live page or the Start something flow, never a parked page.
 - **Buttons, What I make and the bubble (Dec 18, Scott's feedback):** one button size everywhere (54px tall, 17px type, the same shadow); on Home the old big size is gone. On a phone every button runs the full width of the screen, all the same width (sections keep 16px sides). The action buttons on inner pages ("Need something like this?", Visit, a page's own buttons, Back to the top) match Home's; the small pills (Back home, the filters) stay small.
+  - What I make: on a phone each tile is one row, picture on the left, so no name breaks ("Illustration" was splitting). In between, three then two centered; wide, five across. Names keep two lines' room, so the pictures line up.
+  - The hero bubble's tail is a comic tail from its bottom edge pointing down toward Scott's face, joined to the outline (was a small notch lost against his hair).
 - **Launch round (Dec 19, Scott's edit list):**
   - *Can't stop thinking about* is parked too (`CURIO_PARKED` in `content.js`, on with `FRONT_DOOR`): its addresses land on About, the cup sticker goes to About, and no page links to it. Nothing is deleted.
   - *Services* is in the menu (Work, About, Services, Start something) at `/services`: three packages in [brackets] until Scott fills them in (`src/brain/services.json`), the What I make areas, and a download of the packages as a PDF (`public/se-design-services.pdf`). After editing services.json, make the PDF again with `NODE_PATH=$(npm root -g) node scripts/services-pdf.js` (it uses Playwright from the machine, not a site dependency). A package can get its own page later (`page` in services.json).
@@ -38,8 +40,6 @@ As of Dec 17, 2026: a new direction, one site at scotteverett.design (see below 
   - *Everywhere:* a masking-tape picture (`art/tape.webp`) holds up the work cards instead of the flat rectangle; a fine paper grain lies over the whole site; one type scale (`--t-h1`, `--t-h2`, `--t-lede` in `restyle.css`) for titles across Home, pages, Services and Start; Start's choices stack on tablets.
   - *About:* the photo's crop centers on Scott's face (`focus` on the page), and a labeled spot waits for the new photo.
   - *Stickers:* padded copies of the character pictures (`*-pad.webp`) so none touch the edge of their file and get cut off.
-  - What I make: on a phone each tile is one row, picture on the left, so no name breaks ("Illustration" was splitting). In between, three then two centered; wide, five across. Names keep two lines' room, so the pictures line up.
-  - The hero bubble's tail is a comic tail from its bottom edge pointing down toward Scott's face, joined to the outline (was a small notch lost against his hair).
 
 ## The project
 
