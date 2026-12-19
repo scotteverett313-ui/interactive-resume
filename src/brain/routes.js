@@ -1,4 +1,4 @@
-import { ROOT, CURIO_ROOT, OUTSIDE, BYID, PARKED_PATHS, HELD_PATHS, WORK_SCROLL, INDEX, OLD_PARKED, only } from './content';
+import { ROOT, CURIO_ROOT, OUTSIDE, BYID, PARKED_PATHS, HELD_PATHS, WORK_SCROLL, INDEX, OLD_PARKED, CURIO_PARKED, ABOUT, only } from './content';
 import { NOTE_BY_SLUG } from './notes';
 import { MOVED } from './moved';
 import { START_FLOW, START_PATH } from './start';
@@ -17,6 +17,7 @@ import { START_FLOW, START_PATH } from './start';
      /orbit                         the "Can't stop thinking about" page
      /orbit/gardening               a curiosity's page
      /start                         Start something (start.js): one question per screen
+     /services                      Services: the packages, with a PDF to download (ServicesPage.js)
      /work-with-me, /contact        land on /start while START_FLOW is on; /work-with-me is the parked services page
      /gallery                       every picture on the site
      /the-work                      every project in one continuous scroll ("Just the work")
@@ -37,6 +38,7 @@ export const ORBIT_PATH = '/orbit';
 export const GALLERY_PATH = '/gallery';
 export const INDEX_PATH = '/the-work';
 export const ABOUT_PATH = '/about';
+export const SERVICES_PATH = '/services';
 
 /* a node's ancestors from the brain down to the node itself: [ROOT, ..., node] */
 export function lineOf(node){
@@ -73,6 +75,7 @@ export function slugOf(node){ return node.slug || slugify(node.label); }
 export function pathFor(view){
   var sheet = view.sheet, pageNode = view.pageNode;
   if (sheet && sheet.type === 'start') return START_PATH;
+  if (sheet && sheet.type === 'services') return SERVICES_PATH;
   if (sheet && sheet.type === 'studio') return START_FLOW ? START_PATH : STUDIO_PATH;
   if (sheet && sheet.type === 'notes') return sheet.slug ? NOTES_PATH + '/' + sheet.slug : NOTES_PATH;
   /* the gallery narrowed to a level lives at the address of the node that opens it */
@@ -95,6 +98,8 @@ export function workSheetFor(node){ return { type:'index', at:null, filter:hubFi
 /* What a view becomes with the old pages parked: a level or the Gallery turns into Just the work (found:false, so the
    address bar shows /the-work), and a page or a full-screen page opens over Home, with no level behind it */
 export function parkOld(v){
+  /* Can't Stop Thinking About, while it is parked: its addresses land on About */
+  if (CURIO_PARKED && v.pageNode && (v.pageNode === CURIO_ROOT || v.pageNode.curio)) return { stack:[ROOT], pageNode:ABOUT, sheet:null, found:false };
   if (!OLD_PARKED) return v;
   if (v.sheet && v.sheet.type === 'gallery') return { stack:[ROOT], pageNode:null, sheet:workSheetFor(v.sheet.node), found:false };
   if (v.sheet || v.pageNode) return Object.assign({}, v, { stack:[ROOT] });
@@ -114,6 +119,7 @@ function parseAddress(pathname){
   var first = '/' + parts[0];
   /* Start something. The old ways in (Work with me, Contact) land on it, with /start put in the bar */
   if (first === START_PATH && parts.length === 1) return { stack:[ROOT], pageNode:null, sheet:START_FLOW ? { type:'start' } : { type:'studio' }, found:true };
+  if (first === SERVICES_PATH && parts.length === 1) return { stack:[ROOT], pageNode:null, sheet:{ type:'services' }, found:true };
   if (START_FLOW && (first === STUDIO_PATH || first === '/contact') && parts.length === 1) return { stack:[ROOT], pageNode:null, sheet:{ type:'start' }, found:false };
   if (first === STUDIO_PATH && parts.length === 1) return { stack:[ROOT], pageNode:null, sheet:{ type:'studio' }, found:true };
   /* Just the work, at one of its projects: /the-work/<the project's name> */
@@ -181,6 +187,7 @@ export function titleFor(view, site){
   if (view.sheet && view.sheet.type === 'index') name = 'Just the work';
   else if (view.sheet && view.sheet.type === 'gallery') name = 'Gallery';
   else if (view.sheet && view.sheet.type === 'start') name = 'Start something';
+  else if (view.sheet && view.sheet.type === 'services') name = 'Services';
   else if (view.sheet) name = view.sheet.type === 'studio' ? 'Work with me' : (view.sheet.slug && NOTE_BY_SLUG[view.sheet.slug] ? NOTE_BY_SLUG[view.sheet.slug].title : 'Notes');
   else if (view.pageNode) name = view.pageNode.label;
   else if (view.stack.length > 1) name = view.stack[view.stack.length - 1].label;

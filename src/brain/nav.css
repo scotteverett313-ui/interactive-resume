@@ -21,6 +21,11 @@
 .site-nav .sn-status{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;white-space:nowrap;
   padding:5px 11px;border:2px solid var(--char);border-radius:999px;background:var(--cream)}
 .site-nav .sn-status i{width:9px;height:9px;border-radius:50%;background:#1DB954;box-shadow:0 0 0 2px var(--char)}
+/* Open for work: the green dot breathes, a soft ring going out from it every couple of seconds (none under reduced motion) */
+.site-nav .sn-status i{position:relative;flex:none}
+.site-nav .sn-status i::after{content:'';position:absolute;inset:-2px;border-radius:50%;background:#1DB954;opacity:.55;animation:sn-ping 2.4s ease-out infinite}
+@keyframes sn-ping{0%{transform:scale(.8);opacity:.6}70%,100%{transform:scale(2.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){ .site-nav .sn-status i::after{animation:none;opacity:0} }
 .site-nav .sn-links{display:flex;gap:22px;margin-left:auto;font-weight:600;font-size:15px}
 .site-nav .sn-links a{text-decoration:none;white-space:nowrap}
 .site-nav .sn-links a:hover,.site-nav .sn-links a[aria-current="page"]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}

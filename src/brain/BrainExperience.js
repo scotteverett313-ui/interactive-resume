@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { ROOT, CURIO_ROOT, ABOUT, TITLES, BYID, CURIO_BY_ID, HUB_PAGES, OLD_PARKED, only } from './content';
+import { ROOT, CURIO_ROOT, ABOUT, TITLES, BYID, CURIO_BY_ID, HUB_PAGES, OLD_PARKED, CURIO_PARKED, only } from './content';
 import SiteNav from './SiteNav';
 import Intro from './Intro';
 import BrainMap from './BrainMap';
@@ -11,6 +11,7 @@ import CornerSays from './CornerSays';
 import Menu from './Menu';
 import StudioPage from './StudioPage';
 import StartFlow from './StartFlow';
+import ServicesPage from './ServicesPage';
 import { START_FLOW } from './start';
 import NotesPage from './NotesPage';
 import GalleryPage from './GalleryPage';
@@ -188,6 +189,8 @@ export default function BrainExperience(){
     /* a jump into the brain can start while the intro is still on screen (from the Gallery, the notes, or
        Work with me). It ends the intro, so the map is what is behind the page when it closes */
     setDone(true);
+    /* Can't Stop Thinking About is parked (CURIO_PARKED): a way to it opens About */
+    if (CURIO_PARKED && (n === CURIO_ROOT || n.curio)){ n = ABOUT; seq = null; }
     /* an outer-orbit curiosity has no level of its own: its page opens over wherever the map is */
     if (n.curio || n.outside){ closePage(true); openPage(n, seq); return; }
     var line = lineOf(n);
@@ -223,6 +226,8 @@ export default function BrainExperience(){
     setSheet({ type:'start', path:(opts && opts.path) || null, pick:(opts && opts.pick) || null, seq:startSeq.current });
   }, []);
   var openStudio = useCallback(function(){ if (START_FLOW) startSomething(null); else setSheet({ type:'studio' }); }, [startSomething]);
+  /* Services: the packages, with the PDF (ServicesPage.js) */
+  var openServices = useCallback(function(){ setSheet({ type:'services' }); }, []);
   var openNote = useCallback(function(slug){ setSheet({ type:'notes', slug:slug || null }); }, []);
   /* Just the work. Each opening is fresh (seq), with all the work on show unless a filter is given */
   var openIndex = useCallback(function(filter){
@@ -326,8 +331,8 @@ export default function BrainExperience(){
   var atTop = stack.length === 1;
   /* which of the menu's links is the page on screen */
   var navCurrent = sheet && sheet.type === 'index' ? 'work'
-    : page.node === ABOUT ? 'about'
-    : page.node && (page.node === CURIO_ROOT || page.node.curio) ? 'curio' : null;
+    : sheet && sheet.type === 'services' ? 'services'
+    : page.node === ABOUT ? 'about' : null;
   /* a level marked view:'cards' shows as a row of cards over the map, with the map's blobs put away.
      Arriving by a dive, the cards wait for the blob that was pressed to finish swelling; any other way in
      (a link, an address, Back) they are there at once */
@@ -450,17 +455,18 @@ export default function BrainExperience(){
               introStep={introStep} onQuestion={backToQuestion} onGoTo={function(d){ goTo(d); }} />
           )}
           </>}
-          {front && <FrontDoor reduce={reduce} onGo={goToNode} onStart={startSomething} onIndex={openIndex} />}
+          {front && <FrontDoor reduce={reduce} onGo={goToNode} onStart={startSomething} onIndex={openIndex} onServices={openServices} />}
           {/* the one menu over every page and full-screen page (Start something has its own Close) */}
           {FRONT_DOOR && (page.node || (sheet && sheet.type !== 'start')) && (
             <SiteNav fixed current={navCurrent}
               onHome={function(){ closePage(true); setSheet(null); }}
               onWork={function(){ closePage(true); openIndex(); }} onAbout={function(){ setSheet(null); goToNode(ABOUT); }}
-              onCurio={function(){ setSheet(null); goToNode(CURIO_ROOT); }} onStart={function(){ startSomething(null); }} />
+              onServices={function(){ closePage(true); openServices(); }} onStart={function(){ startSomething(null); }} />
           )}
           <NodePage node={page.node} instant={page.instant} seq={page.seq} anchor={page.anchor} stack={stack} reduce={reduce}
             onBack={function(){ closePage(); }} onGoToNode={goToNode} onDiveTo={diveTo} onOpenPage={openPage} onAction={onAction} />
           {sheet && sheet.type === 'studio' && <StudioPage onClose={closeSheet} onGoToNode={goToNodeFromSheet} />}
+          {sheet && sheet.type === 'services' && <ServicesPage reduce={reduce} onStart={startSomething} onClose={closeSheet} />}
           {sheet && sheet.type === 'start' && <StartFlow key={'sf-' + (sheet.seq || 0)} path={sheet.path} pick={sheet.pick} reduce={reduce} onClose={closeSheet} />}
           {sheet && sheet.type === 'gallery' && <GalleryPage node={sheet.node} reduce={reduce} onClose={closeSheet} onGoToNode={goToNodeFromSheet} onIndex={openIndex} />}
           {sheet && sheet.type === 'index' && <WorkScroll key={'ws-' + (sheet.at || '') + '-' + (sheet.filter || '') + '-' + (sheet.seq || 0)} at={sheet.at} filter={sheet.filter || null} reduce={reduce} siteTitle={SITE} onClose={closeSheet} onGoToNode={goToNodeFromSheet} onAction={onAction} />}

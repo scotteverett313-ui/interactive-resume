@@ -199,7 +199,8 @@ export const TITLES = {
      stickers  the four clay stickers in the hero: you can drag them, and pressing one goes to `go`
                ('curio', 'build', 'start', 'work'). `at` is where it sits in the hero, as a fraction (left, top)
      make      the What I make tiles. `pick` is the choice Start something opens with (Phase 2), `image` a picture
-               of the work (stand-ins from the site until Scott picks), `color` one of teal, blue, orange, aqua, coral
+               of the work (stand-ins from the site until Scott picks), `color` one of teal, blue, orange, aqua, coral,
+               `desc` the short line under the name (Scott's own words from the old landing page's form)
      workCount how many project cards the front door shows (6 to 9), from Just the work's order (INDEX.gridLead first)
      kind      the Kind words bubbles. Placeholders until Scott gives real testimonials: never invent quotes */
 /* true: the front door is the top of the site (FrontDoor.js), and the brain intro and map are parked behind it */
@@ -211,41 +212,49 @@ export const BACK_HOME = FRONT_DOOR ? '← Back home' : '← Back to brain';
    parked, not deleted. Every link and address that led to one lands on Just the work instead, narrowed to that
    part of the site (routes.js). Pages open over Home. false brings them back */
 export const OLD_PARKED = FRONT_DOOR;
+/* Dec 19 (Scott: "Remove can't stop thinking about"): the Can't Stop Thinking About page and its curiosities are
+   parked, not deleted. Their addresses land on About; the cup sticker opens About. false brings them back */
+export const CURIO_PARKED = FRONT_DOOR;
 
 export const FRONT = {
   title: 'What Up Doe',
   hello: '[One line hello]',
   startHere: 'start here',
+  /* the round sticker on the tape strip at the bottom of the first screen: its words run around the edge */
+  scrollCue: 'scroll down ✸ there’s more ✸ ',
   /* the hero's second, quieter button: Just the work */
   seeWork: 'See the work',
   /* the speech bubble beside the waving character. It shows one line at a time, a few seconds each, and a tap
      opens Start something. Stand-ins until Scott writes his. Under reduced motion it stays on the first line */
   bubble: ['Got a project?', 'Need a brand?', 'Wanna build something?', 'Or just say hi!'],
   stickers: [
-    { id:'cup',      label:"Can't stop thinking about", go:'curio', at:[.07, .2],  tilt:-9 },
-    { id:'computer', label:'Build',                     go:'build', at:[.84, .16], tilt:6 },
-    { id:'stylus',   label:'Start something',           go:'start', at:[.88, .62], tilt:-12 },
+    { id:'cup',      label:'About me',                  go:'about', at:[.07, .25], tilt:-9 },
+    { id:'computer', label:'Build',                     go:'build', at:[.83, .27], tilt:6 },
+    { id:'stylus',   label:'Start something',           go:'start', at:[.86, .62], tilt:-12 },
     { id:'papers',   label:'Work',                      go:'work',  at:[.05, .64], tilt:8 }
   ],
   ticker: ['Brand identity', 'Websites', 'Digital tools', 'Illustration', 'Print and reports', 'Workshops', 'Made in Detroit'],
   make: {
     title: 'What I make',
     tiles: [
-      { name:'Brand identity',    pick:'Brand identity',      color:'teal',   image:'/proof/miss-g/2.webp',              of:'Miss G' },
-      { name:'Websites',          pick:'Website',             color:'blue',   image:'/proof/robear/1.webp',              of:'Robear Detroit' },
-      { name:'Digital tools',     pick:'Digital tool or app', color:'orange', image:'/proof/dirt-rich/hero.webp',        of:'Dirt Rich' },
-      { name:'Illustration',      pick:'Illustration',        color:'aqua',   image:'/proof/wesson/portraits-three.webp', of:'Wesson Art' },
-      { name:'Print and reports', pick:'Print and reports',   color:'coral',  image:'/proof/civilla-renewal-notice.webp', of:'Civilla' }
+      { name:'Brand identity',    pick:'Brand identity',      color:'teal',   image:'/proof/miss-g/2.webp',              of:'Miss G',         desc:'Logo, colors, the full look' },
+      { name:'Websites',          pick:'Website',             color:'blue',   image:'/proof/robear/1.webp',              of:'Robear Detroit', desc:'A new site or a redesign' },
+      { name:'Digital tools',     pick:'Digital tool or app', color:'orange', image:'/proof/dirt-rich/hero.webp',        of:'Dirt Rich',      desc:'Dashboards, hubs, product UX' },
+      { name:'Illustration',      pick:'Illustration',        color:'aqua',   image:'/proof/wesson/portraits-three.webp', of:'Wesson Art',     desc:'Portraits and custom art' },
+      { name:'Print and reports', pick:'Print and reports',   color:'coral',  image:'/proof/civilla-renewal-notice.webp', of:'Civilla',        desc:'Annual reports, booklets, signs' }
     ]
   },
   work: { title: 'The work', more: 'See all the work' },
   workCount: 8,
-  teach: { title: 'Teach', line: '7 courses at UofM Flint', button: 'Book a workshop', image: '/proof/teach/teach-whiteboard.webp', project: 'umf' },
-  build: { title: 'Build', projects: ['ff', 'dirtrich'], button: 'Build with me' },
+  teach: { title: 'Teach', line: '7 courses at UofM Flint', button: 'Book a workshop', image: '/proof/teach/teach-whiteboard.webp', project: 'umf',
+    /* the UofM Flint logo beside the title: until it's here, a labeled box holds its place (Dec 19) */
+    logo: null, logoStandIn: '[UofM Flint logo]' },
+  /* line: left empty, the Build card uses Build's own line from the map ("Things I make on my own time...") */
+  build: { title: 'Build', line: null, projects: ['ff', 'dirtrich'], button: 'Build with me' },
   kind: { title: 'Kind words', quotes: [
-    { quote:'[Testimonial]', who:'[Name, role]' },
-    { quote:'[Testimonial]', who:'[Name, role]' },
-    { quote:'[Testimonial]', who:'[Name, role]' }
+    { quote:'[Testimonial: two or three sentences from a client on what it was like to work with Scott and what changed after.]', who:'[Name, role, organization]' },
+    { quote:'[Testimonial: a student or workshop guest on what they took away from a class with Scott.]', who:'[Name, role, organization]' },
+    { quote:'[Testimonial: a partner or collaborator on a project you built together.]', who:'[Name, role, organization]' }
   ] },
   footer: { title: "Let's make something.", hi: 'Just say hi', thanks: 'thanks for stopping by' },
   start: 'Start something'
@@ -1200,12 +1209,14 @@ export const ABOUT = { id:'about', label:'About', outside:true,
     story:`I'm a designer from Detroit. It started with my mom noticing I could draw, and that led me through art classes in Arizona to an $80K scholarship at the College for Creative Studies. I came for illustration and left as a designer. Since then I've designed smart-home apps at iRule, done design research for the State of Michigan at Civilla, and taught seven courses at UofM Flint. Now I run SE|Design, an on-demand studio for small businesses, nonprofits, and entrepreneurs here in Detroit, and I still draw as Wesson. [One line: what I'm looking for next]`,
     tags:['Illustration','Graphic Design','UX/UI','Teaching'],
     image:'/proof/about/scott.webp',
+    /* where the crop centers: on his face, cap and all (Dec 19) */
+    focus:'48% 22%',
     proof:'Scott Everett',
     study:{
       sub:'Where I come from, and how I trained.',
       actions:[{ label:'Download resume', url:'/cv/scott-everett-resume.pdf' }],
       sections:[
-        { title:'About me', fold:true, body:[`I'm a designer from Detroit. It started with my mom noticing I could draw, and that led me through art classes in Arizona to an $80K scholarship at the College for Creative Studies. I came for illustration and left as a designer. Since then I've designed smart-home apps at iRule, done design research for the State of Michigan at Civilla, and taught seven courses at UofM Flint. Now I run SE|Design, an on-demand studio for small businesses, nonprofits, and entrepreneurs here in Detroit, and I still draw as Wesson.`, `[One line: what I'm looking for next]`] },
+        { title:'About me', fold:true, body:[{ image:'[Image: a new photo of Scott for the About page]' }, `I'm a designer from Detroit. It started with my mom noticing I could draw, and that led me through art classes in Arizona to an $80K scholarship at the College for Creative Studies. I came for illustration and left as a designer. Since then I've designed smart-home apps at iRule, done design research for the State of Michigan at Civilla, and taught seven courses at UofM Flint. Now I run SE|Design, an on-demand studio for small businesses, nonprofits, and entrepreneurs here in Detroit, and I still draw as Wesson.`, `[One line: what I'm looking for next]`] },
         { title:'Where it started', fold:true, body:['It started in Detroit with my mom noticing I could draw. That turned into art classes, then custom pieces for family. After we moved to Arizona I took AP Studio Art at Chandler High and figure drawing at Maricopa Community College, which led to an $80K scholarship to CCS.', { list:['Art classes, then custom art for family','AP Studio Art at Chandler High School','Figure drawing at Maricopa Community College','$80K scholarship to the College for Creative Studies'] }] },
         { title:'College for Creative Studies', fold:true, body:['Came for illustration, left as a designer.', 'I started in illustration but quickly found interest in other facets of design: graphic design, typography, package design, and UI/UX. I built my own mix of illustration, package design, and graphic design.'] },
         { title:'SACI Florence, Italy', fold:true, body:['Three months studying abroad at SACI International in Florence, Italy.', '[What the three months were like]', { list:['Graphic design',"Children's book illustration",'Sculpture'] },

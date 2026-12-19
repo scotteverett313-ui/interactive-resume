@@ -1,10 +1,10 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { START, WEB3FORMS_KEY, WEB3FORMS_URL } from './start';
 import { CONTACT_EMAIL } from '../emailConfig';
-import waveArt from './art/scott-wave.webp';
-import thumbsArt from './art/scott-thumbs-up.webp';
-import heartArt from './art/scott-heart.webp';
-import coffeeArt from './art/scott-sitting-coffee.webp';
+import waveArt from './art/scott-wave-pad.webp';
+import thumbsArt from './art/scott-thumbs-up-pad.webp';
+import heartArt from './art/scott-heart-pad.webp';
+import coffeeArt from './art/scott-sitting-coffee-pad.webp';
 import './start.css';
 
 /* Start something (docs/one-site-plan.md, Phase 2): one question per screen, full screen over any page.

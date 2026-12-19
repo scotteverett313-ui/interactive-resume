@@ -131,6 +131,9 @@
 #startFlow .sf-confetti i{position:absolute;top:-24px;border-radius:2px;animation-name:sf-fall;animation-timing-function:cubic-bezier(.25,.6,.6,1);animation-fill-mode:forwards}
 @keyframes sf-fall{to{transform:translate(var(--drift),calc(100vh + 40px)) rotate(var(--spin))}}
 
+/* ---- tablets: Scott keeps his side, the choices stack one to a row so long names fit (Dec 19) ---- */
+@media (min-width:761px) and (max-width:1023px){ #startFlow .sf-ways{grid-template-columns:minmax(0,1fr);gap:14px} }
+
 /* ---- phones and narrow windows: Scott in a band along the top ---- */
 @media (max-width:760px){
   #startFlow{grid-template-columns:minmax(0,1fr)}

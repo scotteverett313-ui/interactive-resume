@@ -1,13 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { FRONT, FRONT_DOOR, BYID, CURIO_ROOT, ABOUT } from './content';
+import { FRONT, FRONT_DOOR, BYID, CURIO_ROOT, CURIO_PARKED, ABOUT } from './content';
 import { GRID, leadOf } from './WorkScroll';
 import { thumbOf, fullOnError } from './gallery';
 import { pathFor, INDEX_PATH } from './routes';
 import SiteNav from './SiteNav';
 import { SOCIALS } from './studio';
 import { CONTACT_EMAIL } from '../emailConfig';
-import scottWave from './art/scott-wave.webp';
-import scottCoffee from './art/scott-sitting-coffee.webp';
+import scottWave from './art/scott-wave-pad.webp';
+import scottCoffee from './art/scott-sitting-coffee-pad.webp';
 import stickerCup from './art/coffee/sticker-cup.webp';
 import stickerComputer from './art/coffee/sticker-computer.webp';
 import stickerStylus from './art/coffee/sticker-stylus.webp';
@@ -26,7 +26,8 @@ import './front.css';
      reduce:   reduced motion: no ticker, no wiggle, no rise-in
      onGo:     go to a node (a hub, a project page, About, Can't Stop Thinking About), with the list for its Next
      onStart:  Start something, with { path, pick } ('project', 'partner', 'teaching', 'hi')
-     onIndex:  Just the work */
+     onIndex:  Just the work
+     onServices: Services */
 export { FRONT_DOOR };
 
 var ART = { cup:stickerCup, computer:stickerComputer, stylus:stickerStylus, papers:stickerPapers };
@@ -36,7 +37,7 @@ var WESSON = 'https://wessonart.com';
 
 /* where a sticker or a nav link goes: a node, or one of the front door's own ways */
 function nodeFor(go){
-  if (go === 'curio') return CURIO_ROOT;
+  if (go === 'curio') return CURIO_PARKED ? ABOUT : CURIO_ROOT;
   if (go === 'about') return ABOUT;
   return BYID[go] || null;
 }
@@ -78,7 +79,7 @@ function Sticker({ s, onPress, reduce }){
   }
   return (
     <button type="button" ref={ref} className={'fd-sticker fd-st-' + s.id + (reduce ? '' : ' wiggle')}
-      style={{ left:(s.at[0] * 100) + '%', top:(s.at[1] * 100) + '%', '--tilt':s.tilt + 'deg', transform:'translate(' + pos.x + 'px,' + pos.y + 'px)' }}
+      style={{ '--x':(s.at[0] * 100) + '%', '--y':(s.at[1] * 100) + '%', '--tilt':s.tilt + 'deg', transform:'translate(' + pos.x + 'px,' + pos.y + 'px)' }}
       onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onClick={click}
       aria-label={s.label}>
       <img src={ART[s.id]} alt="" draggable="false" />
@@ -110,12 +111,27 @@ function Bubble({ lines, reduce, onPress }){
   );
 }
 
+/* the "start here" arrow: a short loop down onto the button */
 function Arrow(){
   return (
-    <svg className="fd-arrow" viewBox="0 0 120 70" aria-hidden="true">
-      <path d="M6 10 C 30 6, 64 12, 86 36 C 92 43, 96 50, 98 58" />
-      <path d="M86 52 L 99 61 L 106 46" />
+    <svg className="fd-arrow" viewBox="0 0 60 64" aria-hidden="true">
+      <path d="M12 6 C 30 4, 44 14, 36 26 C 30 34, 18 28, 24 20 C 30 12, 44 24, 40 54" />
+      <path d="M31 46 L 40 56 L 48 45" />
     </svg>
+  );
+}
+/* the round sticker at the bottom of the first screen: words around the edge, an arrow in the middle. Pressing it
+   scrolls down to What I make */
+function ScrollSticker({ words, onPress }){
+  return (
+    <button type="button" className="fd-scroll" onClick={onPress} aria-label="Scroll down to What I make">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <defs><path id="fdScrollRing" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" /></defs>
+        <circle cx="60" cy="60" r="57" className="fd-scroll-disc" />
+        <g className="fd-scroll-ring"><text><textPath href="#fdScrollRing" startOffset="0">{words + words}</textPath></text></g>
+        <path className="fd-scroll-arrow" d="M60 40 L60 78 M47 66 L60 79 L73 66" />
+      </svg>
+    </button>
   );
 }
 function Underline(){
@@ -126,10 +142,11 @@ function Underline(){
   );
 }
 
-export default function FrontDoor({ reduce, onGo, onStart, onIndex }){
+export default function FrontDoor({ reduce, onGo, onStart, onIndex, onServices }){
   var ref = useRef(null);
 
-  /* cards and sections rise in as they come up the screen */
+  /* section by section, things rise in as they come up the screen: each title, the tiles one after another,
+     the work cards, Teach from the left and Build from the right, the kind words, the footer (none under reduced motion) */
   useEffect(function(){
     var el = ref.current; if (!el) return undefined;
     var items = [].slice.call(el.querySelectorAll('.fd-rise'));
@@ -157,7 +174,7 @@ export default function FrontDoor({ reduce, onGo, onStart, onIndex }){
     <div id="frontDoor" ref={ref}>
       {/* the one menu, the same bar as over every page */}
       <SiteNav current={null} onHome={function(){ ref.current.scrollTo({ top:0, behavior:reduce ? 'auto' : 'smooth' }); }}
-        onWork={onIndex} onAbout={function(){ onGo(ABOUT); }} onCurio={function(){ onGo(CURIO_ROOT); }} onStart={function(){ onStart({ path:null }); }} />
+        onWork={onIndex} onAbout={function(){ onGo(ABOUT); }} onServices={onServices} onStart={function(){ onStart({ path:null }); }} />
 
       <main>
         {/* 1. the hero: the big hello, Scott waving in front of it, and stickers to pick up */}
@@ -174,7 +191,7 @@ export default function FrontDoor({ reduce, onGo, onStart, onIndex }){
             <p>{FRONT.hello}</p>
             <div className="fd-hero-btns">
               <div className="fd-start-wrap">
-                <span className="fd-note" aria-hidden="true">{FRONT.startHere}<Arrow /></span>
+                <span className="fd-note fd-start-note" aria-hidden="true"><span>{FRONT.startHere}</span><Arrow /></span>
                 <button type="button" className="fd-btn coral" onClick={function(){ onStart({ path:null }); }}>{FRONT.start}</button>
               </div>
               <a className="fd-btn cream" href={INDEX_PATH} onClick={onPlainClick(onIndex)}>{FRONT.seeWork}</a>
@@ -182,7 +199,13 @@ export default function FrontDoor({ reduce, onGo, onStart, onIndex }){
           </div>
         </section>
 
-        {/* 2. the ticker */}
+        {/* 2. the ticker: a strip of tape across the bottom of the first screen, with the scroll sticker on it */}
+        <div className="fd-edge">
+        <ScrollSticker words={FRONT.scrollCue} onPress={function(){
+          var t = document.getElementById('fdMake'); if (!t) return;
+          t.scrollIntoView({ behavior:reduce ? 'auto' : 'smooth', block:'start' });
+          var h = document.getElementById('fdMakeTitle'); if (h) h.focus({ preventScroll:true });
+        }} />
         <div className={'fd-ticker' + (reduce ? ' still' : '')}>
           <p className="sr-only">{FRONT.ticker.join(', ')}</p>
           <div className="fd-ticker-run" aria-hidden="true">
@@ -191,16 +214,18 @@ export default function FrontDoor({ reduce, onGo, onStart, onIndex }){
             })}
           </div>
         </div>
+        </div>
 
         {/* 3. what I make: a tile opens Start something with that choice picked */}
         <section className="fd-make" id="fdMake" aria-labelledby="fdMakeTitle">
-          <h2 id="fdMakeTitle" className="fd-h" tabIndex={-1}>{FRONT.make.title}<Underline /></h2>
+          <h2 id="fdMakeTitle" className="fd-h fd-rise" tabIndex={-1}>{FRONT.make.title}<Underline /></h2>
           <ul className="fd-tiles">
-            {FRONT.make.tiles.map(function(t){
+            {FRONT.make.tiles.map(function(t, i){
               return (
-                <li key={t.name} className="fd-rise">
+                <li key={t.name} className="fd-rise" style={{ '--i':i }}>
                   <button type="button" className={'fd-tile c-' + t.color} onClick={function(){ onStart({ path:'project', pick:t.pick }); }}>
                     <span className="fd-tile-name">{t.name}</span>
+                    {t.desc && <span className="fd-tile-desc">{t.desc}</span>}
                     <span className="fd-tile-pic"><img src={thumbOf(t.image)} onError={fullOnError(t.image)} alt={'Work for ' + t.of} loading="lazy" /></span>
                     <span className="fd-tile-go">{FRONT.start} →</span>
                   </button>
@@ -212,7 +237,7 @@ export default function FrontDoor({ reduce, onGo, onStart, onIndex }){
 
         {/* 4. the work: the first cards from Just the work, pinned up */}
         <section className="fd-work" aria-labelledby="fdWorkTitle">
-          <h2 id="fdWorkTitle" className="fd-h">{FRONT.work.title}</h2>
+          <h2 id="fdWorkTitle" className="fd-h fd-rise">{FRONT.work.title}</h2>
           <ul className="fd-pins">
             {cards.map(function(n, i){
               var src = leadOf(n);
@@ -235,14 +260,20 @@ export default function FrontDoor({ reduce, onGo, onStart, onIndex }){
 
         {/* 5. Teach and Build, side by side */}
         <section className="fd-halves" aria-label="Teach and Build">
-          <div className="fd-half c-blue">
-            <h2 className="fd-h">{teachPage ? <a href={hrefFor(teachPage)} onClick={onPlainClick(function(){ onGo(teachPage); })}>{FRONT.teach.title}</a> : FRONT.teach.title}</h2>
+          <div className="fd-half c-blue fd-rise fd-from-left">
+            <div className="fd-half-top">
+              <h2 className="fd-h">{teachPage ? <a href={hrefFor(teachPage)} onClick={onPlainClick(function(){ onGo(teachPage); })}>{FRONT.teach.title}</a> : FRONT.teach.title}</h2>
+              {FRONT.teach.logo
+                ? <img className="fd-logo" src={FRONT.teach.logo} alt="University of Michigan-Flint" />
+                : <span className="fd-logo-slot" role="img" aria-label="Logo to come">{FRONT.teach.logoStandIn}</span>}
+            </div>
             <p className="fd-half-line">{FRONT.teach.line}</p>
             <span className="fd-half-pic"><img src={thumbOf(FRONT.teach.image)} onError={fullOnError(FRONT.teach.image)} alt="Teaching at UofM Flint" loading="lazy" /></span>
             <button type="button" className="fd-btn" onClick={function(){ onStart({ path:'teaching' }); }}>{FRONT.teach.button}</button>
           </div>
-          <div className="fd-half c-teal">
+          <div className="fd-half c-teal fd-rise fd-from-right">
             <h2 className="fd-h"><a href={INDEX_PATH} onClick={onPlainClick(function(){ onGo(BYID.build); })}>{FRONT.build.title}</a></h2>
+            <p className="fd-half-desc">{FRONT.build.line || (BYID.build && BYID.build.blurb)}</p>
             <ul className="fd-builds">
               {builds.map(function(n){
                 var src = leadOf(n);
@@ -263,11 +294,11 @@ export default function FrontDoor({ reduce, onGo, onStart, onIndex }){
 
         {/* 6. kind words: placeholders until Scott sends real ones */}
         <section className="fd-kind" aria-labelledby="fdKindTitle">
-          <h2 id="fdKindTitle" className="fd-h">{FRONT.kind.title}</h2>
+          <h2 id="fdKindTitle" className="fd-h fd-rise">{FRONT.kind.title}</h2>
           <ul className="fd-bubbles">
             {FRONT.kind.quotes.map(function(q, i){
               return (
-                <li key={i} className="fd-rise">
+                <li key={i} className="fd-rise" style={{ '--i':i }}>
                   <figure className="fd-bubble">
                     <blockquote>{q.quote}</blockquote>
                     <figcaption>{q.who}</figcaption>
@@ -281,7 +312,7 @@ export default function FrontDoor({ reduce, onGo, onStart, onIndex }){
 
       {/* 7. the footer */}
       <footer className="fd-foot">
-        <div className="fd-foot-words">
+        <div className="fd-foot-words fd-rise">
           <h2 className="fd-h">{FRONT.footer.title}</h2>
           <div className="fd-foot-btns">
             <button type="button" className="fd-btn gold" onClick={function(){ onStart({ path:null }); }}>{FRONT.start}</button>
@@ -294,7 +325,7 @@ export default function FrontDoor({ reduce, onGo, onStart, onIndex }){
             <li><a href={'mailto:' + CONTACT_EMAIL}>{CONTACT_EMAIL}</a></li>
           </ul>
         </div>
-        <div className="fd-foot-me">
+        <div className="fd-foot-me fd-rise fd-from-right">
           <img src={scottCoffee} alt="Scott, drawn as a character, sitting with a coffee" loading="lazy" />
           <span className="fd-note">{FRONT.footer.thanks}</span>
         </div>

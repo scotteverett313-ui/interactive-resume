@@ -1,20 +1,21 @@
 import React, { useEffect, useState } from 'react';
 import { STATUS } from './studio';
-import { INDEX_PATH, ABOUT_PATH, ORBIT_PATH } from './routes';
+import { INDEX_PATH, ABOUT_PATH, SERVICES_PATH } from './routes';
 import { START_PATH } from './start';
 import './nav.css';
 
-/* The one menu (Dec 18, Scott: "The menu should be Work, About, Can't stop thinking about, Start something").
+/* The one menu (Dec 18, Scott: "The menu should be Work, About, Can't stop thinking about, Start something";
+   Dec 19: Can't stop thinking about is parked and Services takes its place).
    The same gold bar on Home (inside the front door, where it sticks to the top as you scroll) and over every
    other page (fixed along the top, with the page under it). On a phone the links fold into a Menu button.
 
      fixed:    true over a page; false inside the front door
-     current:  which link is the page on screen ('work', 'about', 'curio'), or null
-     onHome, onWork, onAbout, onCurio, onStart: where each one goes */
+     current:  which link is the page on screen ('work', 'about', 'services'), or null
+     onHome, onWork, onAbout, onServices, onStart: where each one goes */
 export var NAV_LINKS = [
   { id:'work', label:'Work', href:INDEX_PATH },
   { id:'about', label:'About', href:ABOUT_PATH },
-  { id:'curio', label:'Can’t stop thinking about', href:ORBIT_PATH }
+  { id:'services', label:'Services', href:SERVICES_PATH }
 ];
 
 /* a link inside the site: a real address for a new tab, handled here on a plain click */
@@ -25,9 +26,9 @@ function onPlainClick(fn){
   };
 }
 
-export default function SiteNav({ fixed, current, onHome, onWork, onAbout, onCurio, onStart }){
+export default function SiteNav({ fixed, current, onHome, onWork, onAbout, onServices, onStart }){
   var [open, setOpen] = useState(false);
-  var ways = { work:onWork, about:onAbout, curio:onCurio };
+  var ways = { work:onWork, about:onAbout, services:onServices };
   function pick(fn){ return function(){ setOpen(false); fn(); }; }
   /* the folded menu closes on Escape, ahead of anything else Escape does */
   useEffect(function(){
