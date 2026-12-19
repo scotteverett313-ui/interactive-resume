@@ -247,6 +247,7 @@
 #frontDoor .fd-foot .fd-h{color:var(--char);font-size:clamp(28px,8.6vw,86px);max-width:12ch}
 #frontDoor .fd-foot-words{flex:1 1 420px;min-width:0}
 #frontDoor .fd-foot-btns{display:flex;flex-wrap:wrap;gap:14px;margin:30px 0 34px}
+#frontDoor .fd-foot-logo{display:block;width:auto;height:clamp(64px,7vw,88px);margin:0 0 18px}
 #frontDoor .fd-foot-links{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 24px;font-weight:600}
 #frontDoor .fd-foot-links a{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;overflow-wrap:anywhere}
 #frontDoor .fd-foot-me{flex:0 1 260px;display:flex;flex-direction:column;align-items:center;gap:6px;margin:0 auto}

@@ -18,6 +18,9 @@
 .site-nav .sn-mark{font-family:var(--head);font-weight:900;font-stretch:125%;font-variation-settings:'wdth' 125;font-size:22px;
   letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
 .site-nav .sn-mark span[aria-hidden]{margin:0 1px}
+/* the official logo (Dec 19): sized by height, so it sits on the bar like the type did */
+.site-nav .sn-mark{display:inline-flex;align-items:center;flex:none;line-height:0}
+.site-nav .sn-mark img{display:block;height:30px;width:auto}
 .site-nav .sn-status{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;white-space:nowrap;
   padding:5px 11px;border:2px solid var(--char);border-radius:999px;background:var(--cream)}
 .site-nav .sn-status i{width:9px;height:9px;border-radius:50%;background:#1DB954;box-shadow:0 0 0 2px var(--char)}
@@ -51,6 +54,7 @@
 }
 @media (max-width:480px){
   .site-nav .sn-mark{font-size:18px}
+  .site-nav .sn-mark img{height:24px}
   .site-nav .sn-status{font-size:12px;padding:4px 9px;gap:6px}
   .site-nav .sn-burger{padding:8px 12px;font-size:14px}
 }

@@ -3,6 +3,7 @@ import { STATUS } from './studio';
 import { INDEX_PATH, ABOUT_PATH, SERVICES_PATH } from './routes';
 import { START_PATH } from './start';
 import './nav.css';
+import seLogo from './art/se-logo-h.webp'; /* Scott's official logo, the horizontal one (Dec 19) */
 
 /* The one menu (Dec 18, Scott: "The menu should be Work, About, Can't stop thinking about, Start something";
    Dec 19: Can't stop thinking about is parked and Services takes its place).
@@ -41,7 +42,7 @@ export default function SiteNav({ fixed, current, onHome, onWork, onAbout, onSer
   return (
     <header className={'site-nav' + (fixed ? ' fixed' : '')} id={fixed ? 'siteNav' : undefined}>
       <a className="sn-mark" href="/" onClick={onPlainClick(pick(onHome))}>
-        SE<span aria-hidden="true">|</span><span className="sr-only"> </span>DESIGN
+        <img src={seLogo} alt="SE|Design, home" width="473" height="96" />
       </a>
       {STATUS.open && <span className="sn-status"><i aria-hidden="true" />{STATUS.label}</span>}
       <button type="button" className="sn-burger" aria-expanded={open} aria-controls={fixed ? 'snLinksFixed' : 'snLinks'} onClick={function(){ setOpen(!open); }}>

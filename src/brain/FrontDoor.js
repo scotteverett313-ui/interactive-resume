@@ -13,6 +13,7 @@ import stickerComputer from './art/coffee/sticker-computer.webp';
 import stickerStylus from './art/coffee/sticker-stylus.webp';
 import stickerPapers from './art/coffee/sticker-papers.webp';
 import './front.css';
+import seLogoStacked from './art/se-logo-stacked.webp';
 
 /* The front door (Dec 17, docs/one-site-plan.md, Phase 1). A gold Home that leads with the work, in Scott's
    own voice, with one button everywhere: Start something.
@@ -318,6 +319,7 @@ export default function FrontDoor({ reduce, onGo, onStart, onIndex, onServices }
             <button type="button" className="fd-btn gold" onClick={function(){ onStart({ path:null }); }}>{FRONT.start}</button>
             <button type="button" className="fd-btn" onClick={function(){ onStart({ path:'hi' }); }}>{FRONT.footer.hi}</button>
           </div>
+          <img className="fd-foot-logo" src={seLogoStacked} alt="SE|Design" width="300" height="269" loading="lazy" />
           <ul className="fd-foot-links">
             {LINKEDIN && <li><a href={LINKEDIN.url} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>}
             {INSTAGRAM && <li><a href={INSTAGRAM.url} target="_blank" rel="noopener noreferrer">@sedesignpro</a></li>}
