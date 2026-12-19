@@ -40,6 +40,8 @@ As of Dec 17, 2026: a new direction, one site at scotteverett.design (see below 
   - *Everywhere:* a masking-tape picture (`art/tape.webp`) holds up the work cards instead of the flat rectangle; a fine paper grain lies over the whole site; one type scale (`--t-h1`, `--t-h2`, `--t-lede` in `restyle.css`) for titles across Home, pages, Services and Start; Start's choices stack on tablets.
   - *About:* the photo's crop centers on Scott's face (`focus` on the page), and a labeled spot waits for the new photo.
   - *Stickers:* padded copies of the character pictures (`*-pad.webp`) so none touch the edge of their file and get cut off.
+  - *Logo:* Scott's official SE|Design logo replaces the typed mark in the menu bar (`art/se-logo-h.webp`), signs off the Home footer (`art/se-logo-stacked.webp`), and is the favicon and phone home-screen icon (`public/favicon.ico`, `apple-touch-icon.png`).
+  - *Logo splash:* the first visit to Home in a browser session opens on the menu-bar gold. The S and the E slide together on the slash and DESIGN rises under them; then the gold shrinks into the bar and the SE lands on the bar's own SE (about 2s). The first frame is in `public/index.html`, so it paints before the app loads; `LogoSplash.js` does the hand-off. A tap, key or scroll skips it; it never shows with reduced motion or on a deep link; `?splash=1` / `?splash=0` force or skip it; if the app never takes over, it clears itself after 6s. Pieces: `scripts/splash-pieces.py`. Checks: `scripts/splash-checks/`. The older name splash (`Splash.js`) stays parked.
 
 ## The project
 
