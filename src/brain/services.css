@@ -1,0 +1,85 @@
+/* Services (ServicesPage.js): the front door's look on a full-screen page. Type sizes follow the one scale in
+   restyle.css (--t-h1, --t-h2, --t-h3, --t-body, --t-small). */
+#services{background-color:var(--cream);color:var(--char);font-family:var(--body);font-size:var(--t-body);line-height:1.5;
+  background-image:radial-gradient(rgba(40,40,42,.11) 1.4px,transparent 1.6px);background-size:22px 22px}
+#services *,#services *::before,#services *::after{box-sizing:border-box}
+#services .svc-in{max-width:1200px;margin:0 auto;padding:clamp(28px,4vw,56px) 16px calc(80px + env(safe-area-inset-bottom,0px))}
+#services img{display:block;max-width:100%}
+
+/* the head */
+#services .svc-head{display:flex;flex-direction:column;align-items:flex-start;gap:18px;max-width:780px}
+#services h1{margin:6px 0 0;font-size:var(--t-h1);line-height:.92;outline:none}
+#services .svc-lede{margin:0;font-size:var(--t-lede);font-weight:600;max-width:34ch}
+
+/* the one button, the same as the front door's */
+#services .svc-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 26px;
+  font:700 17px/1.1 var(--body);text-align:center;color:var(--char);text-decoration:none;background:#fff;border:var(--line);border-radius:999px;
+  box-shadow:4px 4px 0 var(--char);cursor:pointer;transition:transform .08s ease,box-shadow .08s ease}
+#services .svc-btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--char)}
+#services .svc-btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--char)}
+#services .svc-btn.cream{background:var(--cream)}
+#services .svc-btn.gold{background:var(--gold)}
+#services :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+#services h1:focus,#services h1:focus-visible{outline:none}
+
+/* sections */
+#services .svc-sec{margin-top:clamp(56px,7vw,96px)}
+#services .svc-h2{margin:0;font-family:var(--head);font-weight:900;font-stretch:125%;font-variation-settings:'wdth' 125;text-transform:uppercase;
+  letter-spacing:-.01em;line-height:.95;font-size:var(--t-h2)}
+#services .svc-note{margin:12px 0 0;font-size:var(--t-body);max-width:60ch}
+
+/* the packages: three cards, the middle one lifted */
+#services .svc-packs{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:24px;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+#services .svc-pack{display:flex;flex-direction:column;gap:18px;padding:0 0 22px;background:#fff;border:var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+#services .svc-pack.featured{transform:translateY(-10px);box-shadow:8px 8px 0 var(--char)}
+#services .svc-pack-top{padding:22px 22px 18px;border-bottom:var(--line);color:#fff}
+#services .svc-pack.c-teal .svc-pack-top{background:var(--teal)}
+#services .svc-pack.c-blue .svc-pack-top{background:var(--blue)}
+#services .svc-pack.c-orange .svc-pack-top{background:var(--orange);color:var(--char)}
+#services .svc-pack h3{margin:0;font-family:var(--head);font-weight:900;font-stretch:125%;font-variation-settings:'wdth' 125;text-transform:uppercase;font-size:var(--t-h3);line-height:1.05}
+#services .svc-for{margin:6px 0 0;font-weight:600}
+#services .svc-facts{margin:0;padding:0 22px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#services .svc-facts dt{font-size:var(--t-small);font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted,#55555A)}
+#services .svc-facts dd{margin:2px 0 0;font-family:var(--head);font-weight:900;font-stretch:125%;font-variation-settings:'wdth' 125;font-size:var(--t-h3);line-height:1.1}
+#services .svc-incl{margin:0;padding:0 22px;list-style:none;display:flex;flex-direction:column;gap:8px}
+#services .svc-incl li{position:relative;padding-left:28px}
+#services .svc-incl li::before{content:'✓';position:absolute;left:0;top:0;font-weight:900;color:var(--teal)}
+#services .svc-pack .svc-btn{margin:auto 22px 0;align-self:stretch;width:auto}
+
+/* what I make, small */
+#services .svc-areas{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:18px;grid-template-columns:repeat(5,minmax(0,1fr))}
+#services .svc-area{width:100%;height:100%;display:flex;flex-direction:column;gap:10px;padding:12px;text-align:left;font:inherit;color:#fff;cursor:pointer;
+  border:var(--line);border-radius:16px;box-shadow:4px 4px 0 var(--char);transition:transform .12s ease,box-shadow .12s ease}
+#services .svc-area:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--char)}
+#services .svc-area.c-teal{background:var(--teal)} #services .svc-area.c-blue{background:var(--blue)} #services .svc-area.c-orange{background:var(--orange)}
+#services .svc-area.c-aqua{background:var(--aqua);color:var(--char)} #services .svc-area.c-coral{background:var(--coral)}
+#services .svc-area-pic{display:block;aspect-ratio:4/3;border:var(--line);border-radius:10px;overflow:hidden;background:var(--cream)}
+#services .svc-area-pic img{width:100%;height:100%;object-fit:cover}
+#services .svc-area-name{font-family:var(--head);font-weight:900;font-stretch:125%;font-variation-settings:'wdth' 125;text-transform:uppercase;font-size:16px;line-height:1.05}
+#services .svc-area-desc{font-size:var(--t-small);font-weight:600}
+
+/* not sure */
+#services .svc-sure{margin-top:clamp(56px,7vw,96px);padding:clamp(28px,4vw,48px);background:var(--coral);color:#fff;border:var(--line);border-radius:22px;box-shadow:var(--shadow)}
+#services .svc-sure .svc-h2{color:var(--char)}
+#services .svc-sure p{margin:10px 0 0;font-size:var(--t-lede);font-weight:600}
+#services .svc-sure-btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:24px}
+
+@media (max-width:1099px){
+  #services .svc-areas{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  #services .svc-packs{grid-template-columns:1fr;max-width:560px}
+  #services .svc-pack.featured{transform:none;box-shadow:var(--shadow)}
+}
+@media (max-width:640px){
+  #services .svc-btn{width:100%}
+  #services .svc-head{align-items:stretch}
+  #services .svc-head .chip-btn{align-self:flex-start}
+  #services .svc-sure-btns{flex-direction:column}
+  #services .svc-areas{grid-template-columns:1fr;gap:12px}
+  #services .svc-area{display:grid;grid-template-columns:min(34%,128px) 1fr;grid-template-rows:auto 1fr;column-gap:14px;row-gap:4px;align-items:start}
+  #services .svc-area-pic{grid-row:1 / span 2}
+}
+@media (prefers-reduced-motion:reduce){
+  #services .svc-btn,#services .svc-area{transition:none}
+}

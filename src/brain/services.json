@@ -1,0 +1,40 @@
+{
+  "_about": "The Services page (/services, ServicesPage.js) and its PDF (public/se-design-services.pdf, made by scripts/services-pdf.js from this same file). Lines in [brackets] wait for Scott: never invent prices, packages or promises. Each package's `pick` is what Start something opens with (one of the What I make picks). When a service gets its own page, give it a `page` (its address) and its card links there.",
+  "title": "Services",
+  "lede": "I design brands, websites and digital tools for nonprofits, small businesses and mission-driven teams.",
+  "packagesTitle": "Packages",
+  "packagesNote": "[One line on how the packages work]",
+  "packages": [
+    {
+      "name": "[Package one]",
+      "for": "[Who it's for]",
+      "price": "[Price]",
+      "time": "[Timeline]",
+      "includes": ["[What's included]", "[What's included]", "[What's included]"],
+      "pick": "Brand identity",
+      "color": "teal"
+    },
+    {
+      "name": "[Package two]",
+      "for": "[Who it's for]",
+      "price": "[Price]",
+      "time": "[Timeline]",
+      "includes": ["[What's included]", "[What's included]", "[What's included]"],
+      "pick": "Website",
+      "color": "blue",
+      "featured": true
+    },
+    {
+      "name": "[Package three]",
+      "for": "[Who it's for]",
+      "price": "[Price]",
+      "time": "[Timeline]",
+      "includes": ["[What's included]", "[What's included]", "[What's included]"],
+      "pick": "Digital tool or app",
+      "color": "orange"
+    }
+  ],
+  "areasTitle": "What I make",
+  "notSure": { "title": "Not sure which fits?", "line": "Let's figure it out together.", "button": "Start something" },
+  "pdf": { "label": "Download the packages (PDF)", "file": "/se-design-services.pdf" }
+}

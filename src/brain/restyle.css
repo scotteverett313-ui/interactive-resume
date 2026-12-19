@@ -1,0 +1,141 @@
+/* The one-site look on every page (Dec 17, docs/one-site-plan.md): the front door's type, borders and buttons,
+   laid over the brain's pages without moving anything. Only active while FRONT_DOOR is on (the .one-site class
+   on the brain root). Colors come from the `front` palette in palettes.js. */
+.brain.one-site{
+  --display:'Archivo','Bricolage Grotesque','Arial Black',system-ui,sans-serif;
+  --body:'Inter',system-ui,-apple-system,sans-serif;
+  --mono:'Inter',system-ui,-apple-system,sans-serif;
+  --hand:'Caveat','Comic Sans MS',cursive;
+  /* the front door's colors, lines and heading face, for every page (Dec 19) */
+  --char:#28282A; --cream:#FFF7E3; --teal:#087E8B; --aqua:#4FBBBC; --blue:#0066FF; --orange:#F7770D;
+  --line:3px solid var(--char); --shadow:5px 5px 0 var(--char); --head:var(--display);
+  /* One type scale for the whole site (Dec 19, Scott: "Consistent hierarchy with typography"). Home's giant title
+     sits above it; everything else uses these:
+       --t-h1     a page's title, and a Home section's title (the same step)
+       --t-h2     a section inside a page
+       --t-h3     a card's or a fold's name
+       --t-lede   the line under a title, a big quote
+       --t-body   reading text
+       --t-small  labels, captions, tags */
+  --t-h1:clamp(36px,6vw,76px); --t-h2:clamp(26px,3.4vw,44px); --t-h3:clamp(18px,1.8vw,24px);
+  --t-lede:clamp(19px,2vw,24px); --t-body:17px; --t-small:14px;
+}
+
+/* ---- the ground: a plain cream page, no fabric, static or grain behind it ---- */
+.brain.one-site #fabric,.brain.one-site #static,.brain.one-site .grain{display:none}
+.brain.one-site .stage.hub-on{background-image:radial-gradient(color-mix(in srgb,var(--ink) 14%,transparent) 1.4px,transparent 1.6px);background-size:22px 22px}
+
+/* ---- the big headings: Archivo, wide, heavy and uppercase, a size down so the wider letters fit ---- */
+.brain.one-site :is(#hubPage .hp-title,#hubPage .hc-title,#hubPage .cr-title,#page h1,#page .pj-title .pj-h,#workScroll .pj-title .pj-h,
+  #page .pj-panel-in h3,#workScroll .pj-panel-in h3,#page .pj-big,#page .pj-big-line,#page .pj-course b,#workScroll .ws-head h1,
+  #page .s-next b,#page .study-text h2,#page .sub-tile b,#menuCard .m-ways button,.sheet h1,.ways b,.note-list b,.note-body h2,
+  .mo-big,.mo-line,.gal-head h2,.tiles b,#levelCards b,#hubSplash .hs-title,.site-title h1){
+  font-family:var(--display);font-weight:900;font-stretch:125%;font-variation-settings:'wdth' 125;text-transform:uppercase;letter-spacing:-.01em}
+.brain.one-site #hubPage .hp-title{font-size:clamp(40px,6vw,88px)}
+.brain.one-site #hubPage .hc-title{font-size:clamp(22px,2.3vw,34px);line-height:1}
+.brain.one-site #hubPage .hub-card.small .hc-title{font-size:16px}
+.brain.one-site #hubPage .cr-title{font-size:clamp(22px,2.2vw,32px)}
+/* Dec 19 (Scott: "Consistent hierarchy with typography"): every page title is --t-h1, every section inside a page --t-h2 */
+.brain.one-site #page h1{font-size:var(--t-h1);line-height:.95}
+/* a project's title sits in the narrow column beside its pictures, so on a wide screen it is a step down from --t-h1;
+   on a phone, where the column is the whole screen, it is --t-h1 */
+.brain.one-site :is(#page,#workScroll) .pj-title .pj-h{font-size:clamp(30px,3.3vw,50px);line-height:.95;letter-spacing:-.01em;overflow-wrap:anywhere}
+@media (max-width:820px){ .brain.one-site :is(#page,#workScroll) .pj-title .pj-h{font-size:var(--t-h1)} }
+.brain.one-site :is(#page,#workScroll) .pj-panel-in h3{font-size:16px}
+.brain.one-site :is(#page,#workScroll) .pj-big-line{font-size:clamp(18px,2vw,28px)}
+.brain.one-site :is(#page,#workScroll) .pj-course b{font-size:clamp(14px,1.3vw,18px)}
+.brain.one-site #workScroll .ws-head h1{font-size:var(--t-h1);line-height:.92}
+.brain.one-site #page .s-next b{font-size:clamp(26px,4.4vw,48px)}
+.brain.one-site #page .study-text h2{font-size:var(--t-h2);line-height:1}
+.brain.one-site #page .sub-tile b{font-size:16px}
+.brain.one-site #menuCard .m-ways button{font-size:19px}
+.brain.one-site .sheet h1{font-size:var(--t-h1);line-height:.95}
+.brain.one-site :is(.ways b,.note-list b,.note-body h2,.gal-head h2){font-size:clamp(18px,1.9vw,24px)}
+.brain.one-site .mo-line{font-size:clamp(16px,1.6vw,22px)}
+.brain.one-site .tiles b{font-size:clamp(22px,2.6vw,32px)}
+.brain.one-site #levelCards b{font-size:clamp(18px,1.9vw,24px)}
+.brain.one-site #hubSplash .hs-title{font-size:clamp(60px,13vw,190px)}
+/* the words that read as sentences (quotes, big lines) stay in Inter, bold */
+.brain.one-site :is(#page .pj-quote blockquote p,#workScroll .pj-quote blockquote p,#page .s-card.big p,#page .s-card.point p,#page .s-out,.mo-quote p,#introSays .say){
+  font-family:var(--body);font-weight:800;letter-spacing:-.02em}
+
+/* ---- buttons: chunky pills that press down. The solid one is coral ---- */
+.brain.one-site .chip-btn{border:3px solid var(--ink);background:var(--paper);color:var(--ink);box-shadow:3px 3px 0 var(--ink);font-weight:700;
+  transition:transform .08s ease,box-shadow .08s ease}
+.brain.one-site .chip-btn:hover{background:var(--paper);color:var(--ink);transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.brain.one-site .chip-btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.brain.one-site .chip-btn.solid,.brain.one-site .chip-btn.solid:hover{background:var(--coral);color:#fff}
+.brain.one-site .chip-btn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.brain.one-site .chip-btn[disabled]{transform:none;box-shadow:3px 3px 0 var(--ink)}
+.brain.one-site #statusBtn{background:var(--gold)}
+.brain.one-site :focus-visible{outline-color:#0066FF}
+
+/* ---- the menu: a white card with the chunky border and shadow ---- */
+.brain.one-site #menuCard{background:var(--paper);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);border-radius:18px}
+.brain.one-site #menuCard .m-ways button:hover{color:var(--coral)}
+
+/* ---- project pages: pictures get the chunky frame ---- */
+.brain.one-site :is(#page,#workScroll) .pj-pic button{border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);box-sizing:border-box;border-radius:16px}
+.brain.one-site :is(#page,#workScroll) .pj-pic img{border-radius:13px}
+.brain.one-site :is(#page,#workScroll) .pj-pic figcaption{font-family:var(--hand);font-size:20px;letter-spacing:0;color:var(--ink)}
+
+/* ---- Just the work: white cards pinned up, the name handwritten ---- */
+.brain.one-site #workScroll{background-color:var(--ground);background-image:radial-gradient(color-mix(in srgb,var(--ink) 13%,transparent) 1.4px,transparent 1.6px);background-size:22px 22px}
+.brain.one-site #workScroll .wg-card{position:relative;background:var(--paper);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);border-radius:6px;
+  transform:rotate(var(--tilt,0deg));transition:transform .15s ease}
+.brain.one-site #workScroll .wg li:nth-child(4n+1) .wg-card{--tilt:-1.6deg}
+.brain.one-site #workScroll .wg li:nth-child(4n+2) .wg-card{--tilt:1.2deg}
+.brain.one-site #workScroll .wg li:nth-child(4n+3) .wg-card{--tilt:-.8deg}
+.brain.one-site #workScroll .wg li:nth-child(4n+4) .wg-card{--tilt:1.6deg}
+.brain.one-site #workScroll .wg-card:hover,.brain.one-site #workScroll .wg-card:focus-visible{transform:rotate(0) translateY(-4px)}
+.brain.one-site #workScroll .wg-card::before{content:'';position:absolute;z-index:1;top:-13px;left:50%;width:100px;height:30px;margin-left:-50px;
+  background:url(./art/tape.webp) center/100% 100% no-repeat;rotate:-3deg;filter:drop-shadow(0 1px 1px rgba(40,40,42,.25))}
+.brain.one-site #workScroll .wg li:nth-child(even) .wg-card::before{rotate:4deg}
+.brain.one-site #workScroll .wg-pic{margin:10px 10px 0;border:2px solid var(--ink);border-radius:3px}
+.brain.one-site #workScroll .wg-name{font-family:var(--hand);font-weight:700;font-size:clamp(26px,2.2vw,32px);line-height:1;letter-spacing:0;text-transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  .brain.one-site .chip-btn,.brain.one-site #workScroll .wg-card{transition:none}
+}
+
+/* the Back chip in the trail keeps its pill (the trail's own buttons are plain links) */
+.brain.one-site #crumbs #backBtn{border:3px solid var(--ink);background:var(--paper);padding:9px 16px;text-decoration:none;box-sizing:border-box}
+
+/* project pages: the tag pill in gold, the folds with a firm line and bold names */
+.brain.one-site :is(#page,#workScroll) .pj-pill{border:2px solid var(--ink);border-radius:999px;background:var(--gold);font-weight:700;font-size:15px;padding:7px 16px}
+.brain.one-site :is(#page,#workScroll) .pj-item{border-bottom:2px solid var(--ink)}
+.brain.one-site :is(#page,#workScroll) .pj-acc .pj-acc-h button{font-weight:700;color:var(--ink)}
+.brain.one-site #page .pager{border-top:3px solid var(--ink)}
+
+/* Teach's opening title sits on the front door's gold */
+.brain.one-site #hubSplash{background:var(--gold);border-bottom:3px solid var(--ink)}
+.brain.one-site #hubSplash .hs-line{font-weight:600}
+
+/* the bottom bar runs to the right edge: the dark mode button that sat there is parked */
+.brain.one-site #siteBar{right:calc(14px + env(safe-area-inset-right,0px))}
+/* small phones: the bottom bar's two chips (and Scott's face) fit side by side */
+@media (max-width:380px){
+  .brain.one-site #siteBar .chip-btn{padding:6px 10px;font-size:13px;min-height:40px}
+  .brain.one-site #siteBar .sb-left{gap:6px}
+}
+
+/* action buttons on inner pages ("Need something like this?", Visit, a page's own buttons, Back to the top) are the
+   front door's button: one height, one type size, the same shadow. On a phone each runs the full width.
+   Small pills (Back home, the filters) stay small: they move you around, they don't act */
+.brain.one-site :is(#page,#workScroll) :is(.pj-cta,.pj-buttons,.ws-end) .chip-btn{min-height:54px;padding:0 26px;font-size:17px;line-height:1.1;
+  box-shadow:4px 4px 0 var(--ink);display:inline-flex;align-items:center;justify-content:center;text-align:center;box-sizing:border-box}
+.brain.one-site :is(#page,#workScroll) :is(.pj-cta,.pj-buttons,.ws-end) .chip-btn:hover{box-shadow:5px 5px 0 var(--ink)}
+.brain.one-site :is(#page,#workScroll) :is(.pj-cta,.pj-buttons,.ws-end) .chip-btn:active{box-shadow:0 0 0 var(--ink)}
+@media (max-width:640px){
+  .brain.one-site :is(#page,#workScroll) .pj-cta{align-items:stretch}
+  .brain.one-site :is(#page,#workScroll) .pj-buttons,.brain.one-site #workScroll .ws-end{flex-direction:column;align-items:stretch}
+  .brain.one-site :is(#page,#workScroll) :is(.pj-cta,.pj-buttons,.ws-end) .chip-btn{width:100%;padding:12px 20px}
+}
+
+/* Dec 19 (Scott: "Subtle texture on"): a fine paper grain over the whole site, every page and the front door.
+   One fixed layer that clicks pass through; it darkens a touch (multiply) so the flat colors read like printed paper */
+.brain.one-site::after{content:'';position:fixed;inset:0;z-index:2147483000;pointer-events:none;mix-blend-mode:multiply;opacity:.7;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .16 0 0 0 0 .15 0 0 0 0 .14 0 0 0 .55 -.14'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media print{ .brain.one-site::after{display:none} }
+/* the line under a title: one size everywhere (--t-lede) */
+.brain.one-site :is(#page .lede,#workScroll .ws-head .lede,.sheet .lede){font-size:var(--t-lede)}

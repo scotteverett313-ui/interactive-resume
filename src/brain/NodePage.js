@@ -1,6 +1,6 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
-import { CURIO_ROOT, BYID, PH_LEDE, PH_STORY, hubName, WORK_SCROLL } from './content';
+import { CURIO_ROOT, CURIO_PARKED, BYID, PH_LEDE, PH_STORY, hubName, WORK_SCROLL, BACK_HOME, FRONT_DOOR } from './content';
 import PictureViewer from './PictureViewer';
 import ProjectView, { picsOf, hubOrder } from './ProjectView';
 import { thumbOf, fullOnError } from './gallery';
@@ -213,7 +213,7 @@ export default function NodePage({ node, instant, seq, anchor, stack, reduce, on
       return k.label + (k.sub ? ' ' + k.sub : '') + ': feeds ' + k.hubs.map(hubName).join(' and ');
     }) : []);
     /* a link to a folded page lands on the page it was folded into; never on this page itself */
-    var links = (p.links || []).map(function(l){ return { t:BYID[l.to], why:l.why }; }).filter(function(l){ return l.t && l.t !== n; })
+    var links = (p.links || []).map(function(l){ return { t:BYID[l.to], why:l.why }; }).filter(function(l){ return l.t && l.t !== n && !(CURIO_PARKED && (l.t === CURIO_ROOT || l.t.curio)); })
       .filter(function(l, i, all){ return all.findIndex(function(o){ return o.t === l.t; }) === i; });
     var nLinks = links.length;
     var hubs = n.hubs || [];
@@ -231,8 +231,8 @@ export default function NodePage({ node, instant, seq, anchor, stack, reduce, on
 
     var top = (
       <div className="page-top">
-        <div className="page-crumbs" id="pCrumbs">{['Brain'].concat(trail).join(' / ')}</div>
-        <button className="chip-btn" type="button" id="pBack" onClick={onBack}>← Back to brain</button>
+        <div className="page-crumbs" id="pCrumbs">{[FRONT_DOOR ? 'Home' : 'Brain'].concat(trail).join(' / ')}</div>
+        <button className="chip-btn" type="button" id="pBack" onClick={onBack}>{BACK_HOME}</button>
       </div>
     );
     var connects = (
@@ -295,7 +295,7 @@ export default function NodePage({ node, instant, seq, anchor, stack, reduce, on
         return (
           <button type="button" className={'study-pic' + (cls ? ' ' + cls : '')} key={x.src} aria-label={'View larger: ' + (x.caption || n.label)}
             onClick={function(e){ openPic(at_(x.src), e.currentTarget); }}>
-            <img src={x.src} alt={x.alt || x.caption || ''} loading={cls === 'lead' ? undefined : 'lazy'} />
+            <img src={x.src} alt={x.alt || x.caption || ''} loading={cls === 'lead' ? undefined : 'lazy'} style={x.focus ? { objectPosition:x.focus } : undefined} />
           </button>
         );
       };
@@ -315,7 +315,7 @@ export default function NodePage({ node, instant, seq, anchor, stack, reduce, on
         return null;
       };
       /* the picture at the top: the study's hero, or the page's own lead picture */
-      var hero = st.hero && st.hero.src ? st.hero : (!st.hero && p.image ? { src:p.image, caption:p.proof || n.label } : null);
+      var hero = st.hero && st.hero.src ? st.hero : (!st.hero && p.image ? { src:p.image, caption:p.proof || n.label, focus:p.focus } : null);
       /* the page's other pictures, shown between the cards: its lead picture and "More", less the one at the top */
       var shots = (p.image ? [p.image] : []).concat(moreSrcs).filter(function(src, i, all){ return all.indexOf(src) === i && !(hero && hero.src === src); })
         .map(function(src){ return { src:src, caption:pics[at_(src)].caption }; });

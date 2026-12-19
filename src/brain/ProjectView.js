@@ -262,7 +262,7 @@ export default function ProjectView({ n, title, H, titleId, titleRef, sectionId,
       /* a page's own buttons (UofM Flint): a link opens in a new tab, `go` opens a place on the site, and a link that is
          not in yet says "Coming soon" and does nothing */
       var button = function(b){
-        if (b.go) return <button type="button" key={b.label} className="chip-btn solid" onClick={function(){ onAction({ go:b.go }); }}>{b.label}</button>;
+        if (b.go) return <button type="button" key={b.label} className="chip-btn solid" onClick={function(){ onAction(b); }}>{b.label}</button>;
         if (ready(b.url)) return <a key={b.label} className="chip-btn solid" href={b.url} target="_blank" rel="noopener noreferrer">{b.label} ↗</a>;
         return <span key={b.label} className="chip-btn pj-soon" aria-disabled="true">{b.label} <em>Coming soon</em></span>;
       };
@@ -305,7 +305,7 @@ export default function ProjectView({ n, title, H, titleId, titleRef, sectionId,
           {p.wayIn && <p className="pj-way"><Ph text={p.wayIn} /></p>}
           {p.buttons ? <div className="pj-buttons">{p.buttons.map(button)}</div> : visit
             ? <a className="chip-btn solid" href={live.url} target="_blank" rel="noopener noreferrer">Visit Wessonart.com ↗</a>
-            : <button type="button" className="chip-btn solid" onClick={function(){ onAction({ go:'studio' }); }}>Need something like this? Let’s talk.</button>}
+            : <button type="button" className="chip-btn solid" onClick={function(){ onAction({ go:'studio', start:'project' }); }}>Need something like this? Let’s talk.</button>}
           {others.length > 0 && (
             <div className="pj-links">
               {others.map(function(a){

@@ -71,7 +71,7 @@ export const MOVED = {
   '/work/what-i-do/se-design/case-studies/micro-money-management': '/work/se-design/micro-money-management',
   '/work/what-i-do/se-design/case-studies/robear-detroit': '/work/se-design/robear-detroit',
   '/work/what-i-do/se-design/gallery': '/gallery',
-  '/work/what-i-do/se-design/work-with-me': '/work-with-me',
+  '/work/what-i-do/se-design/work-with-me': '/start',
   '/work/what-i-do/senior-ux-ui-designer-design-researcher': '/work',
   '/work/what-i-do/senior-ux-ui-designer-design-researcher/civilla': '/work/civilla',
   '/work/what-i-do/senior-ux-ui-designer-design-researcher/civilla/eastern-michigan-probation-dept': '/work/civilla',

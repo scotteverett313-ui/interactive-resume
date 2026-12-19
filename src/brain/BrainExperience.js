@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { ROOT, CURIO_ROOT, ABOUT, TITLES, BYID, CURIO_BY_ID, HUB_PAGES, only } from './content';
+import { ROOT, CURIO_ROOT, ABOUT, TITLES, BYID, CURIO_BY_ID, HUB_PAGES, OLD_PARKED, CURIO_PARKED, only } from './content';
+import SiteNav from './SiteNav';
 import Intro from './Intro';
 import BrainMap from './BrainMap';
 import NodePage from './NodePage';
@@ -9,6 +10,9 @@ import Crumbs, { saysOf, SAYS_IN_CORNER } from './Crumbs';
 import CornerSays from './CornerSays';
 import Menu from './Menu';
 import StudioPage from './StudioPage';
+import StartFlow from './StartFlow';
+import ServicesPage from './ServicesPage';
+import { START_FLOW } from './start';
 import NotesPage from './NotesPage';
 import GalleryPage from './GalleryPage';
 import LevelCards from './LevelCards';
@@ -19,7 +23,7 @@ import { TRIES, readTries, saveTries, hidePanel } from './tries';
 import WorkScroll from './WorkScroll';
 /* IndexPage.js (the five tiles Just the work showed before Nov 30) is parked, not deleted */
 import Splash, { wantSplash } from './Splash';
-import { pathFor, parsePath, titleFor, settle, sheetFor, lineOf } from './routes';
+import { pathFor, parsePath, titleFor, settle, sheetFor, lineOf, workSheetFor } from './routes';
 import { PALETTES, paletteVars } from './palettes';
 import ThemeToggle, { readThemeChoice, saveThemeChoice, THEME_TOGGLE_PARKED } from './ThemeToggle';
 import { STATUS } from './studio';
@@ -28,7 +32,10 @@ import Static from './Static';
 import HubSplash from './HubSplash';
 import Home from './Home';
 import HubPage from './HubPage';
+import FrontDoor, { FRONT_DOOR } from './FrontDoor';
+import LogoSplash from './LogoSplash';
 import './brain.css';
+import './restyle.css';
 
 var SITE = "Inside Scott's Brain";
 function isHome(v){ return v.stack.length === 1 && !v.pageNode && !v.sheet; }
@@ -46,9 +53,10 @@ export default function BrainExperience(){
   var location = useLocation(), navigate = useNavigate();
   /* where the visitor arrived. Anywhere but the front door lands straight on that place, with no intro to scroll through */
   var arrived = useMemo(function(){ return parsePath(window.location.pathname); }, []);
-  var [done, setDone] = useState(reduce || !isHome(arrived)); /* reduced motion skips the intro too */
+  /* with the front door (FrontDoor.js) the intro is parked: the site starts with it already over */
+  var [done, setDone] = useState(FRONT_DOOR || reduce || !isHome(arrived)); /* reduced motion skips the intro too */
   /* the name and title card before the character: first visit to the front door, motion allowed */
-  var [splash, setSplash] = useState(function(){ return wantSplash(isHome(arrived), reduce); });
+  var [splash, setSplash] = useState(function(){ return !FRONT_DOOR && wantSplash(isHome(arrived), reduce); });
   var endSplash = useCallback(function(){ setSplash(false); }, []);
   var [stack, setStack] = useState(arrived.stack);
   var [page, setPage] = useState({ node:arrived.pageNode, instant:true });
@@ -63,7 +71,8 @@ export default function BrainExperience(){
     return function(){ if (mq.removeEventListener) mq.removeEventListener('change', onChange); else mq.removeListener(onChange); };
   }, []);
   var mode = themeChoice || (deviceDark ? 'dark' : 'light');
-  var palette = PALETTES[mode];
+  /* the one-site look has one palette; light and dark mode wait while the front door is on */
+  var palette = FRONT_DOOR ? PALETTES.front : PALETTES[mode];
   var vars = useMemo(function(){ return paletteVars(palette); }, [palette]);
   var toggleTheme = useCallback(function(){
     var next = mode === 'dark' ? 'light' : 'dark';
@@ -72,6 +81,8 @@ export default function BrainExperience(){
   }, [mode]);
 
   var busyRef = useRef(false), modeRef = useRef(null), sceneRef = useRef(null), divedRef = useRef(false);
+  /* Just the work's openings, so each is fresh (openIndex, goToNode) */
+  var indexSeq = useRef(0);
   var [cardsOn, setCardsOn] = useState(false);
   /* trial switches (tries.js): which ideas are on, and whether their panel shows */
   var [tries, setTries] = useState(readTries);
@@ -125,19 +136,21 @@ export default function BrainExperience(){
 
   /* the page behind the brain, the scrollbar, the text selection, and the phone's browser bar sit outside
      the .brain root, so they get the ground and ink colors copied onto <html> while this route is mounted */
+  /* the front door: the top of the site is the gold Home, with pages and full-screen pages opening over it */
+  var front = FRONT_DOOR && stack.length === 1;
   useEffect(function(){
     var root = document.documentElement;
     root.style.setProperty('--ground', palette.ground);
     root.style.setProperty('--ink', palette.ink);
     var meta = document.querySelector('meta[name="theme-color"]');
     var prev = meta ? meta.getAttribute('content') : null;
-    if (meta) meta.setAttribute('content', palette.ground);
+    if (meta) meta.setAttribute('content', front ? '#F2C031' : palette.ground);
     return function(){
       root.style.removeProperty('--ground');
       root.style.removeProperty('--ink');
       if (meta && prev !== null) meta.setAttribute('content', prev);
     };
-  }, [palette]);
+  }, [palette, front]);
 
   /* open a node's page. A leaf marked `go` has no page of its own: it opens Work with me, or the gallery */
   /* anchor: a section to open the page at (`sec-<anchor>` on the page), from the map's stickers */
@@ -177,10 +190,23 @@ export default function BrainExperience(){
     /* a jump into the brain can start while the intro is still on screen (from the Gallery, the notes, or
        Work with me). It ends the intro, so the map is what is behind the page when it closes */
     setDone(true);
+    /* Can't Stop Thinking About is parked (CURIO_PARKED): a way to it opens About */
+    if (CURIO_PARKED && (n === CURIO_ROOT || n.curio)){ n = ABOUT; seq = null; }
     /* an outer-orbit curiosity has no level of its own: its page opens over wherever the map is */
     if (n.curio || n.outside){ closePage(true); openPage(n, seq); return; }
     var line = lineOf(n);
     if (line[0] !== ROOT) return;
+    /* the old level pages are parked: a page opens over Home, and a level lands on Just the work, narrowed to it */
+    if (OLD_PARKED){
+      closePage(true);
+      modeRef.current = { mode:'instant' };
+      setStack([ROOT]);
+      if (n === ROOT){ setSheet(null); return; }
+      if (n.kids && n.kids.length){ indexSeq.current += 1; setSheet(Object.assign(workSheetFor(n), { seq:indexSeq.current })); return; }
+      if (n.go){ setSheet(sheetFor(n)); return; }
+      openPage(n, seq);
+      return;
+    }
     closePage(true);
     modeRef.current = { mode:'instant' };
     /* single-item levels are passed through on the way, the same as on the map */
@@ -192,13 +218,31 @@ export default function BrainExperience(){
   }, [closePage, openPage]);
 
   /* the full-screen pages over the brain */
-  var openStudio = useCallback(function(){ setSheet({ type:'studio' }); }, []);
+  /* Start something, the one button (docs/one-site-plan.md, Phase 2). opts: { path, pick }, the way in and what is
+     already picked. Each opening is a fresh copy of the flow (seq); it keeps unsent answers itself.
+     While START_FLOW is on, Work with me and Contact open it too: the old Work with me page is parked */
+  var startSeq = useRef(0);
+  var startSomething = useCallback(function(opts){
+    startSeq.current += 1;
+    setSheet({ type:'start', path:(opts && opts.path) || null, pick:(opts && opts.pick) || null, seq:startSeq.current });
+  }, []);
+  var openStudio = useCallback(function(){ if (START_FLOW) startSomething(null); else setSheet({ type:'studio' }); }, [startSomething]);
+  /* Services: the packages, with the PDF (ServicesPage.js) */
+  var openServices = useCallback(function(){ setSheet({ type:'services' }); }, []);
   var openNote = useCallback(function(slug){ setSheet({ type:'notes', slug:slug || null }); }, []);
-  var openGallery = useCallback(function(){ setSheet({ type:'gallery', node:null }); }, []);
-  var openIndex = useCallback(function(){ setSheet({ type:'index' }); }, []);
+  /* Just the work. Each opening is fresh (seq), with all the work on show unless a filter is given */
+  var openIndex = useCallback(function(filter){
+    indexSeq.current += 1;
+    setSheet({ type:'index', at:null, filter:typeof filter === 'string' ? filter : null, seq:indexSeq.current });
+  }, []);
+  /* the Gallery is parked with the old pages: its ways in open Just the work */
+  var openGallery = useCallback(function(){ if (OLD_PARKED) openIndex(); else setSheet({ type:'gallery', node:null }); }, [openIndex]);
   var closeSheet = useCallback(function(){ setSheet(null); }, []);
-  /* a node page's own button, for example "See partnership levels" */
-  var onAction = useCallback(function(action){ if (action && action.go === 'studio') openStudio(); }, [openStudio]);
+  /* a page's own button, for example "Book a workshop or talk". `start` is the path it opens Start something on */
+  var onAction = useCallback(function(action){
+    if (!action || action.go !== 'studio') return;
+    if (START_FLOW) startSomething({ path:action.start || null, pick:action.pick || null }); else openStudio();
+  }, [openStudio, startSomething]);
   /* a note's "Connects to": leave the notes and land in the brain */
   var goToNodeFromSheet = useCallback(function(n, seq){ setSheet(null); goToNode(n, seq); }, [goToNode]);
 
@@ -218,9 +262,10 @@ export default function BrainExperience(){
 
   /* from a curiosity page, jump straight into the hub it feeds */
   var diveTo = useCallback(function(id){
+    if (OLD_PARKED){ if (BYID[id]) goToNode(BYID[id]); return; }
     closePage(true);
     if (sceneRef.current) sceneRef.current.activateById(id);
-  }, [closePage]);
+  }, [closePage, goToNode]);
 
   /* the scrub reached the end, or Skip was pressed: Intro parks its timeline at 1 when done flips */
   var finishIntro = useCallback(function(){
@@ -234,7 +279,8 @@ export default function BrainExperience(){
     setSheet(null);
     modeRef.current = { mode:'instant' };
     setStack([ROOT]);
-    setDone(false);
+    /* the intro is parked behind the front door: this is the way home instead */
+    if (!FRONT_DOOR) setDone(false);
   }, [closePage]);
   /* the depth bar's Question dot: replay the intro and scroll down to where the Question is up */
   var backToQuestion = useCallback(function(){
@@ -246,6 +292,12 @@ export default function BrainExperience(){
       window.scrollTo(0, Math.round((sec.offsetHeight - window.innerHeight) * intro.questionAt()));
     }); });
   }, [replayIntro]);
+  /* with a page or a full-screen page over the front door, the front door is out of reach for the keyboard and screen readers */
+  var covered = !!(page.node || sheet);
+  useEffect(function(){
+    var fd = document.getElementById('frontDoor');
+    if (fd) fd.inert = covered;
+  }, [covered, stack]);
   /* the map sits under the character until the intro is over: out of reach for the keyboard and screen readers
      until then, so Tab goes from the stickers straight to the menu */
   useEffect(function(){ if (mapLayerRef.current) mapLayerRef.current.inert = !done; }, [done]);
@@ -278,6 +330,10 @@ export default function BrainExperience(){
   var mapShowing = useCallback(function(){ return doneRef.current || (!!introRef.current && introRef.current.mapShowing()); }, []);
 
   var atTop = stack.length === 1;
+  /* which of the menu's links is the page on screen */
+  var navCurrent = sheet && sheet.type === 'index' ? 'work'
+    : sheet && sheet.type === 'services' ? 'services'
+    : page.node === ABOUT ? 'about' : null;
   /* a level marked view:'cards' shows as a row of cards over the map, with the map's blobs put away.
      Arriving by a dive, the cards wait for the blob that was pressed to finish swelling; any other way in
      (a link, an address, Back) they are there at once */
@@ -301,15 +357,17 @@ export default function BrainExperience(){
   var cornerSays = saysOf(done && !atTop, stack);
   var statusBtn = (
     <button id="statusBtn" className="chip-btn" type="button" onClick={openStudio}
-      aria-label={STATUS.open ? STATUS.label + '. Work with me' : 'Work with me'}>
-      {STATUS.open && <i className="open-dot" aria-hidden="true" />}{STATUS.open ? STATUS.label : 'Work with me'}
+      aria-label={(STATUS.open ? STATUS.label + '. ' : '') + (START_FLOW ? 'Start something' : 'Work with me')}>
+      {STATUS.open && <i className="open-dot" aria-hidden="true" />}{STATUS.open ? STATUS.label : (START_FLOW ? 'Start something' : 'Work with me')}
     </button>
   );
 
   return (
-    <div className="brain" data-scheme={palette.scheme} style={vars}>
+    <div className={'brain' + (FRONT_DOOR ? ' one-site' : '')} data-scheme={palette.scheme} style={vars}>
       <section id="intro" ref={sectionRef} className={done ? 'done' : undefined} aria-label="Intro">
         <div className={'stage' + (done ? ' is-done' : '') + (wantCards && cardsOn ? ' cards-on' : '') + (menuBubble ? ' menu-bubble' : '') + (splash ? ' splashing' : '') + (done && stack.length === 1 && !page.node ? ' at-root' : '') + (listOn ? ' try-list' : '') + (deckOn ? ' try-deck' : '') + (tries.on.a3 && onWork ? ' try-tags' : '') + (FABRIC.constellations ? '' : ' no-net') + (stack.length === 1 ? ' home-on' : '') + (hubOn ? ' hub-on' : '')} id="stage" ref={stageRef}>
+          {/* the brain itself: off at the top of the site while the front door stands there */}
+          {!front && <>
           <Fabric ink={palette.ink} scheme={palette.scheme} reduce={reduce} />
           {/* the hub pages' background: a dark, still static in place of the fabric (Dec 1) */}
           <Static ink={palette.ink} scheme={palette.scheme} />
@@ -376,7 +434,7 @@ export default function BrainExperience(){
           {/* every way out sits in one menu, top right: the bottom of the screen is left to the character and the map */}
           <Menu done={done} path={location.pathname} hidden={!!page.node} onOpen={setMenuBubble}
             onIndex={openIndex} onAbout={function(){ goToNode(ABOUT); }} onStudio={openStudio} onGallery={openGallery} onNotes={function(){ openNote(null); }}
-            onSkip={finishIntro} onReplay={replayIntro} />
+            onSkip={finishIntro} onReplay={replayIntro} replayLabel={FRONT_DOOR ? 'Home' : null} studioLabel={START_FLOW ? 'Start something' : null} />
           {/* along the bottom: the status, which opens Work with me, and Just the work. Pages cover them */}
           <div id="siteBar" hidden={!!page.node}>
             {/* Scott's face sits beside the status on a rich level, and his line pops up over it */}
@@ -397,11 +455,23 @@ export default function BrainExperience(){
             <DotNav done={done} stack={stack} pageNode={null} tagRef={dotTagRef} onReplay={replayIntro}
               introStep={introStep} onQuestion={backToQuestion} onGoTo={function(d){ goTo(d); }} />
           )}
+          </>}
+          {FRONT_DOOR && <LogoSplash />}
+          {front && <FrontDoor reduce={reduce} onGo={goToNode} onStart={startSomething} onIndex={openIndex} onServices={openServices} />}
+          {/* the one menu over every page and full-screen page (Start something has its own Close) */}
+          {FRONT_DOOR && (page.node || (sheet && sheet.type !== 'start')) && (
+            <SiteNav fixed current={navCurrent}
+              onHome={function(){ closePage(true); setSheet(null); }}
+              onWork={function(){ closePage(true); openIndex(); }} onAbout={function(){ setSheet(null); goToNode(ABOUT); }}
+              onServices={function(){ closePage(true); openServices(); }} onStart={function(){ startSomething(null); }} />
+          )}
           <NodePage node={page.node} instant={page.instant} seq={page.seq} anchor={page.anchor} stack={stack} reduce={reduce}
             onBack={function(){ closePage(); }} onGoToNode={goToNode} onDiveTo={diveTo} onOpenPage={openPage} onAction={onAction} />
           {sheet && sheet.type === 'studio' && <StudioPage onClose={closeSheet} onGoToNode={goToNodeFromSheet} />}
+          {sheet && sheet.type === 'services' && <ServicesPage reduce={reduce} onStart={startSomething} onClose={closeSheet} />}
+          {sheet && sheet.type === 'start' && <StartFlow key={'sf-' + (sheet.seq || 0)} path={sheet.path} pick={sheet.pick} reduce={reduce} onClose={closeSheet} />}
           {sheet && sheet.type === 'gallery' && <GalleryPage node={sheet.node} reduce={reduce} onClose={closeSheet} onGoToNode={goToNodeFromSheet} onIndex={openIndex} />}
-          {sheet && sheet.type === 'index' && <WorkScroll key={'ws-' + (sheet.at || '')} at={sheet.at} reduce={reduce} siteTitle={SITE} onClose={closeSheet} onGoToNode={goToNodeFromSheet} onAction={onAction} />}
+          {sheet && sheet.type === 'index' && <WorkScroll key={'ws-' + (sheet.at || '') + '-' + (sheet.filter || '') + '-' + (sheet.seq || 0)} at={sheet.at} filter={sheet.filter || null} reduce={reduce} siteTitle={SITE} onClose={closeSheet} onGoToNode={goToNodeFromSheet} onAction={onAction} />}
           {sheet && sheet.type === 'notes' && (
             <NotesPage slug={sheet.slug} onClose={closeSheet} onOpenNote={openNote} onGoToNode={goToNodeFromSheet} onStudio={openStudio} />
           )}

@@ -1,0 +1,272 @@
+/* The front door (FrontDoor.js, docs/one-site-plan.md). Its own look, the same in light and dark:
+   gold, charcoal, cream and coral, chunky borders and solid shadows. */
+
+#frontDoor{
+  --gold:#F2C031; --char:#28282A; --cream:#FFF7E3; --coral:#F95738;
+  --teal:#087E8B; --aqua:#4FBBBC; --blue:#0066FF; --orange:#F7770D;
+  --line:3px solid var(--char); --shadow:5px 5px 0 var(--char);
+  --head:'Archivo','Bricolage Grotesque',system-ui,sans-serif;
+  --body:'Inter',system-ui,sans-serif;
+  --hand:'Caveat','Comic Sans MS',cursive;
+  position:absolute;inset:0;z-index:7;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
+  background:var(--cream);color:var(--char);font-family:var(--body);font-size:17px;line-height:1.5;
+  -webkit-font-smoothing:antialiased}
+#frontDoor *,#frontDoor *::before,#frontDoor *::after{box-sizing:border-box}
+#frontDoor img{display:block;max-width:100%}
+#frontDoor a{color:inherit}
+#frontDoor :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+/* the big headings: Archivo, wide and heavy */
+#frontDoor .fd-h,#frontDoor .fd-giant{font-family:var(--head);font-weight:900;font-stretch:125%;font-variation-settings:'wdth' 125;
+  text-transform:uppercase;letter-spacing:-.01em;line-height:.92;margin:0}
+#frontDoor .fd-h{font-size:var(--t-h1,clamp(36px,6vw,76px));position:relative;display:inline-block}
+#frontDoor .fd-h a{text-decoration:none}
+#frontDoor .fd-h a:hover{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px}
+#frontDoor .fd-note{font-family:var(--hand);font-weight:700;font-size:26px;line-height:1}
+
+/* the one button: a pill that presses down */
+#frontDoor .fd-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:700 17px/1 var(--body);
+  min-height:54px;padding:0 26px;border:var(--line);border-radius:999px;background:#fff;color:var(--char);box-shadow:4px 4px 0 var(--char);
+  cursor:pointer;text-decoration:none;transition:transform .08s ease,box-shadow .08s ease;white-space:nowrap}
+#frontDoor .fd-btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--char)}
+#frontDoor .fd-btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--char)}
+#frontDoor .fd-btn.coral{background:var(--coral);color:#fff}
+#frontDoor .fd-btn.gold{background:var(--gold)}
+#frontDoor .fd-btn.cream{background:var(--cream)}
+/* every button is one size; on a phone each one runs the width of the screen, the same width as the rest */
+@media (max-width:640px){
+  #frontDoor .fd-btn{width:100%}
+  #frontDoor .fd-hello .fd-hero-btns{flex-direction:column;align-items:stretch;gap:16px;width:min(100%,360px);margin:0 auto}
+  #frontDoor .fd-hero-btns .fd-start-wrap{display:flex;margin-top:30px}
+  #frontDoor .fd-half .fd-btn{align-self:stretch}
+  #frontDoor .fd-center{display:flex;justify-content:center}
+  #frontDoor .fd-foot-btns{flex-direction:column}
+}
+
+/* ---- the nav: SiteNav.js and nav.css, the same bar as on every page ---- */
+
+/* ---- 1. the hero ---- */
+/* The hero fills the first screen exactly, with the tape strip (the ticker) across its bottom edge, so the first
+   screen always ends on the strip and the round scroll sticker, never on half a button (Dec 19).
+   --tick-h is the strip's height; the title and Scott are sized from the screen's height so everything fits */
+#frontDoor{--tick-h:58px}
+#frontDoor .fd-hero{background:var(--gold);padding:0 16px 34px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;
+  min-height:calc(100vh - var(--nav-h,68px) - var(--tick-h));min-height:calc(100svh - var(--nav-h,68px) - var(--tick-h))}
+#frontDoor .fd-hero-stage{position:relative;width:100%;max-width:1400px;margin:0 auto;padding-top:min(4vw,4svh,44px);
+  display:grid;justify-items:center;--g:clamp(56px,min(11.5vw,15svh),190px)}
+#frontDoor .fd-giant{grid-area:1/1;align-self:start;font-size:var(--g);text-align:center;line-height:.86;
+  color:var(--char);position:relative;z-index:1}
+#frontDoor .fd-wave-wrap{grid-area:1/1;align-self:start;margin-top:calc(var(--g) * 1.3);position:relative;z-index:2}
+#frontDoor .fd-wave{position:relative;width:auto;
+  height:clamp(220px,calc(100svh - var(--nav-h,68px) - var(--tick-h) - var(--g) * 1.3 - 200px),520px);
+  filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(5px 6px 0 rgba(40,40,42,.35))}
+/* where a sticker sits comes from content.js (--x, --y); a phone can move one with --sx, --sy */
+#frontDoor .fd-sticker{position:absolute;z-index:3;left:var(--sx,var(--x));top:var(--sy,var(--y));width:clamp(96px,12vw,176px);padding:0;border:0;background:none;cursor:grab;
+  touch-action:none;user-select:none;-webkit-user-select:none;color:var(--char)}
+#frontDoor .fd-sticker:active{cursor:grabbing}
+#frontDoor .fd-sticker img{width:100%;height:auto;rotate:var(--tilt);pointer-events:none;transition:scale .15s ease}
+#frontDoor .fd-sticker:hover img,#frontDoor .fd-sticker:focus-visible img{scale:1.08}
+#frontDoor .fd-sticker.wiggle img{animation:fd-wiggle 4.5s ease-in-out infinite}
+#frontDoor .fd-st-computer.wiggle img{animation-delay:-1.2s}
+#frontDoor .fd-st-stylus.wiggle img{animation-delay:-2.4s}
+#frontDoor .fd-st-papers.wiggle img{animation-delay:-3.3s}
+#frontDoor .fd-st-label{display:block;margin-top:2px;font-family:var(--hand);font-weight:700;font-size:clamp(20px,1.7vw,26px);line-height:1;text-align:center}
+@keyframes fd-wiggle{0%,86%,100%{rotate:var(--tilt)}90%{rotate:calc(var(--tilt) + 7deg)}95%{rotate:calc(var(--tilt) - 5deg)}}
+/* the speech bubble: to the right of Scott's head, its tail pointing back at him */
+#frontDoor .fd-say{position:absolute;left:84%;top:4%;z-index:3;min-width:9.5em;padding:12px 18px;border:var(--line);border-radius:22px;
+  background:#fff;color:var(--char);box-shadow:4px 4px 0 var(--char);font:800 clamp(16px,1.6vw,20px)/1.15 var(--body);
+  text-align:left;white-space:nowrap;cursor:pointer;transition:transform .08s ease,box-shadow .08s ease}
+/* the tail: from the bubble's bottom edge down and left toward his face; a dark triangle with a white one inside it,
+   the white one reaching up over the bubble's outline so the two join */
+#frontDoor .fd-say::before,#frontDoor .fd-say::after{content:'';position:absolute;left:14px;width:34px;height:24px}
+#frontDoor .fd-say::before{top:100%;background:var(--char);clip-path:polygon(0 0,100% 0,0 100%)}
+#frontDoor .fd-say::after{top:calc(100% - 4px);background:#fff;clip-path:polygon(4px 0,33px 0,4px 20px)}
+#frontDoor .fd-say:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--char)}
+#frontDoor .fd-say:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--char)}
+#frontDoor .fd-say-line{display:block;animation:fd-say-in .35s ease-out}
+@keyframes fd-say-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+#frontDoor .fd-hero-btns{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:16px 18px}
+#frontDoor .fd-hello{max-width:900px;margin:26px auto 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:18px 34px;text-align:center}
+#frontDoor .fd-hello p{margin:0;font-size:clamp(19px,2.2vw,24px);font-weight:600}
+#frontDoor .fd-start-wrap{position:relative;display:inline-flex}
+#frontDoor .fd-start-wrap{margin-top:44px}
+/* "start here": a handwritten note just above the button, its little looped arrow landing on the button's top edge.
+   The same on every screen: centered over the button */
+#frontDoor .fd-start-wrap .fd-start-note{position:absolute;left:50%;bottom:calc(100% - 6px);translate:-50% 0;display:flex;align-items:flex-end;
+  gap:0;white-space:nowrap;pointer-events:none}
+#frontDoor .fd-start-note>span{rotate:-6deg;margin-bottom:22px;margin-right:-4px}
+#frontDoor .fd-arrow{width:34px;height:38px;flex:none;fill:none;stroke:var(--char);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:640px){
+  #frontDoor .fd-hero{padding-bottom:30px}
+  #frontDoor .fd-hero-stage{padding-top:20px;--g:clamp(48px,min(19vw,8.6svh),110px)}
+  #frontDoor .fd-wave-wrap{margin-top:calc(var(--g) * 2.4)}
+  /* Scott takes the room left over: the screen, less the bar, the strip, the title and the two buttons */
+  #frontDoor .fd-wave{width:auto;max-width:72vw;height:clamp(190px,calc(100svh - var(--nav-h,68px) - var(--tick-h) - var(--g) * 2.4 - 262px),440px)}
+  #frontDoor .fd-hello{margin-top:14px;gap:12px}
+  /* on a phone: to the right of his head, two lines at most, its right edge just inside the screen */
+  #frontDoor .fd-say{left:auto;right:max(calc((100vw - 100%) / -2 + 6px), -110px);top:8px;min-width:0;max-width:104px;padding:8px 11px;
+    font-size:14px;white-space:normal;border-radius:16px}
+  #frontDoor .fd-sticker{width:clamp(70px,21vw,104px)}
+  #frontDoor .fd-st-label{font-size:17px}
+  /* on a phone the title takes two lines and the bubble sits right of his head, so the stickers keep to the two
+     sides below the title: the cup, the papers and the computer down the left, the pen on the right under the bubble */
+  #frontDoor .fd-st-cup{--sx:1%;--sy:30%}
+  #frontDoor .fd-st-papers{--sx:0%;--sy:53%}
+  #frontDoor .fd-st-computer{--sx:1%;--sy:75%}
+  #frontDoor .fd-st-stylus{--sx:85%;--sy:58%;translate:-35% 0}
+}
+
+/* ---- 2. the ticker ---- */
+/* the strip: straight across the bottom of the first screen (Dec 19, Scott: the tilt wasn't working) */
+#frontDoor .fd-edge{position:relative;z-index:4;height:var(--tick-h);margin-top:0;overflow-x:clip}
+#frontDoor .fd-ticker{position:absolute;left:0;right:0;top:0;height:var(--tick-h);display:flex;align-items:center;
+  background:var(--char);color:var(--cream);border-top:var(--line);border-bottom:var(--line);overflow:hidden}
+/* the round scroll sticker: its bottom on the strip's bottom, so all of it shows on the first screen */
+#frontDoor .fd-scroll{position:absolute;z-index:2;right:max(16px,6vw);bottom:0;width:clamp(84px,8vw,112px);aspect-ratio:1;padding:0;
+  border:0;background:none;cursor:pointer;rotate:8deg;transition:scale .15s ease;
+  filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(4px 5px 0 rgba(40,40,42,.35))}
+#frontDoor .fd-scroll:hover{scale:1.06}
+#frontDoor .fd-scroll svg{display:block;width:100%;height:100%;overflow:visible}
+#frontDoor .fd-scroll-disc{fill:var(--coral);stroke:var(--char);stroke-width:3}
+#frontDoor .fd-scroll text{font:800 11.5px var(--body);letter-spacing:.06em;text-transform:uppercase;fill:#fff}
+#frontDoor .fd-scroll-ring{transform-origin:60px 60px;animation:fd-spin 16s linear infinite}
+#frontDoor .fd-scroll-arrow{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;animation:fd-bob 1.6s ease-in-out infinite}
+@keyframes fd-spin{to{transform:rotate(360deg)}}
+@keyframes fd-bob{0%,100%{transform:translateY(-3px)}50%{transform:translateY(4px)}}
+#frontDoor .fd-ticker-run{display:flex;width:max-content;animation:fd-tick 36s linear infinite}
+#frontDoor .fd-ticker-set{display:flex;flex:none}
+#frontDoor .fd-ticker-set>span{font-family:var(--head);font-weight:900;font-stretch:125%;font-variation-settings:'wdth' 125;
+  text-transform:uppercase;font-size:clamp(18px,2.2vw,26px);white-space:nowrap;display:inline-flex;align-items:center}
+#frontDoor .fd-ticker-set b{color:var(--gold);margin:0 22px;font-weight:400}
+@keyframes fd-tick{to{transform:translateX(-50%)}}
+#frontDoor .fd-ticker.still .fd-ticker-run{animation:none}
+#frontDoor .fd-ticker.still .fd-ticker-set+.fd-ticker-set{display:none}
+
+/* sections */
+#frontDoor main>section{padding:clamp(56px,8vw,100px) 16px}
+#frontDoor main>section>.fd-h,#frontDoor .fd-center{display:block;max-width:1200px;margin-left:auto;margin-right:auto}
+#frontDoor .fd-center{text-align:center;margin-top:44px}
+#frontDoor .fd-underline{position:absolute;left:0;bottom:-16px;width:min(100%,340px);height:16px;fill:none;stroke:var(--coral);stroke-width:5;stroke-linecap:round}
+
+/* the rise-in */
+#frontDoor .fd-rise{opacity:0;transform:translateY(28px);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.8,.3,1)}
+#frontDoor .fd-rise.fd-from-left{transform:translateX(-56px)}
+#frontDoor .fd-rise.fd-from-right{transform:translateX(56px)}
+#frontDoor :is(.fd-tiles,.fd-bubbles)>.fd-rise{transition-delay:calc(var(--i,0) * 90ms)}
+#frontDoor .fd-rise.in{opacity:1;transform:none}
+
+/* ---- 3. what I make ---- */
+/* five across on a wide screen; three then two (centered) in between, so no tile sits alone on a row */
+#frontDoor .fd-tiles{list-style:none;margin:46px auto 0;padding:0;max-width:1200px;display:flex;flex-wrap:wrap;justify-content:center;gap:22px}
+#frontDoor .fd-tiles>li{flex:0 0 calc((100% - 4 * 22px) / 5)}
+@media (max-width:1099px){ #frontDoor .fd-tiles>li{flex-basis:calc((100% - 2 * 22px) / 3)} }
+#frontDoor .fd-tile{width:100%;height:100%;display:flex;flex-direction:column;gap:14px;padding:16px;border:var(--line);border-radius:18px;
+  box-shadow:var(--shadow);color:#fff;text-align:left;cursor:pointer;font:inherit;transition:transform .12s ease,box-shadow .12s ease}
+#frontDoor .fd-tile:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--char)}
+#frontDoor .fd-tile:active{transform:translate(5px,5px);box-shadow:0 0 0 var(--char)}
+#frontDoor .c-teal{background:var(--teal)} #frontDoor .c-blue{background:var(--blue)} #frontDoor .c-orange{background:var(--orange)}
+#frontDoor .c-aqua{background:var(--aqua);color:var(--char)} #frontDoor .c-coral{background:var(--coral)}
+#frontDoor .fd-tile-name{font-family:var(--head);font-weight:900;font-stretch:125%;font-variation-settings:'wdth' 125;text-transform:uppercase;font-size:18px;line-height:1.05;min-height:2.1em}
+#frontDoor .fd-tile-pic{display:block;aspect-ratio:4/3;border:var(--line);border-radius:10px;overflow:hidden;background:var(--cream)}
+#frontDoor .fd-tile-pic img{width:100%;height:100%;object-fit:cover}
+#frontDoor .fd-tile-desc{font-size:15px;line-height:1.3;font-weight:500}
+#frontDoor .fd-tile-go{margin-top:auto;font-weight:700;font-size:15px;white-space:nowrap}
+/* on a phone: one row per tile, the picture on the left, so no name breaks */
+@media (max-width:640px){
+  #frontDoor .fd-tiles{display:grid;grid-template-columns:1fr;gap:14px;margin-top:40px}
+  #frontDoor .fd-tile{display:grid;grid-template-columns:min(34%,128px) 1fr;grid-template-rows:auto auto 1fr;column-gap:14px;row-gap:4px;
+    padding:12px;border-radius:16px;align-items:start}
+  #frontDoor .fd-tile-pic{grid-row:1 / span 3;grid-column:1}
+  #frontDoor .fd-tile-desc{grid-column:2;font-size:14px}
+  #frontDoor .fd-tile-name{grid-column:2;font-size:17px;min-height:0}
+  #frontDoor .fd-tile-go{grid-column:2;font-size:14px;align-self:end}
+}
+
+/* ---- 4. the work, pinned up ---- */
+#frontDoor .fd-work{background:#fff;border-top:var(--line);border-bottom:var(--line);
+  background-image:radial-gradient(rgba(40,40,42,.13) 1.4px,transparent 1.6px);background-size:22px 22px}
+#frontDoor .fd-pins{list-style:none;margin:44px auto 0;padding:0;max-width:1200px;display:grid;gap:34px 28px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+#frontDoor .fd-pins>li.in{transform:rotate(var(--tilt))}
+#frontDoor .fd-pin{position:relative;display:flex;flex-direction:column;gap:6px;padding:12px 12px 14px;background:#fff;border:var(--line);border-radius:6px;
+  box-shadow:var(--shadow);text-decoration:none;transition:transform .15s ease,box-shadow .15s ease}
+#frontDoor .fd-pins>li{transition:opacity .5s ease,transform .5s cubic-bezier(.2,.8,.3,1)}
+#frontDoor .fd-pins>li:hover,#frontDoor .fd-pins>li:focus-within{transform:rotate(0) translateY(-4px)}
+/* a strip of masking tape (a picture, torn ends and all) holding each card up */
+#frontDoor .fd-tape{position:absolute;z-index:1;top:-15px;left:50%;width:100px;height:30px;margin-left:-50px;
+  background:url(./art/tape.webp) center/100% 100% no-repeat;rotate:-3deg;filter:drop-shadow(0 1px 1px rgba(40,40,42,.25))}
+#frontDoor .fd-pins>li:nth-child(even) .fd-tape{rotate:4deg}
+#frontDoor .fd-pin-pic{display:block;aspect-ratio:4/3;border:2px solid var(--char);border-radius:3px;overflow:hidden;background:var(--cream)}
+#frontDoor .fd-pin-pic img{width:100%;height:100%;object-fit:cover}
+#frontDoor .fd-pin-name{font-family:var(--hand);font-weight:700;font-size:30px;line-height:1;margin-top:6px}
+#frontDoor .fd-pin-part{align-self:flex-start;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
+  padding:3px 9px;border:2px solid var(--char);border-radius:999px;background:var(--cream)}
+
+/* ---- 5. Teach and Build ---- */
+#frontDoor main>section.fd-halves{padding:0;display:grid;grid-template-columns:1fr 1fr;overflow-x:clip}
+#frontDoor .fd-half{padding:clamp(48px,7vw,90px) clamp(16px,5vw,64px);color:#fff;display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+#frontDoor .fd-half+.fd-half{border-left:var(--line)}
+#frontDoor .fd-half-line{margin:0;font-family:var(--head);font-weight:900;font-stretch:125%;font-variation-settings:'wdth' 125;text-transform:uppercase;font-size:clamp(22px,2.6vw,32px);line-height:1.05}
+#frontDoor .fd-half-desc{margin:-8px 0 0;font-size:var(--t-body,17px);line-height:1.45;max-width:34em}
+/* the top of the Teach half: its title and, beside it, a labeled box where the UofM Flint logo goes (a stand-in until Scott sends it) */
+#frontDoor .fd-half-top{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%}
+#frontDoor .fd-logo-slot{flex:none;display:grid;place-items:center;width:clamp(110px,12vw,150px);aspect-ratio:2/1;padding:6px;border:2px dashed currentColor;
+  border-radius:10px;font-size:13px;font-weight:700;line-height:1.2;text-align:center;opacity:.9}
+#frontDoor .fd-logo{flex:none;width:clamp(110px,12vw,150px);height:auto}
+#frontDoor .fd-half-pic{display:block;width:100%;aspect-ratio:16/10;border:var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);background:var(--cream)}
+#frontDoor .fd-half-pic img{width:100%;height:100%;object-fit:cover}
+#frontDoor .fd-builds{list-style:none;margin:0;padding:0;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+#frontDoor .fd-builds a{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:#fff}
+#frontDoor .fd-build-pic{display:block;aspect-ratio:4/3;border:var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);background:var(--cream);transition:transform .12s ease}
+#frontDoor .fd-builds a:hover .fd-build-pic{transform:translate(-2px,-2px)}
+#frontDoor .fd-build-pic img{width:100%;height:100%;object-fit:cover}
+#frontDoor .fd-build-name{font-family:var(--hand);font-weight:700;font-size:30px;line-height:1;margin-top:4px}
+#frontDoor .fd-build-line{font-size:15px;line-height:1.35}
+@media (max-width:760px){
+  #frontDoor main>section.fd-halves{grid-template-columns:1fr}
+  #frontDoor .fd-half+.fd-half{border-left:0;border-top:var(--line)}
+}
+@media (max-width:420px){ #frontDoor .fd-builds{grid-template-columns:1fr} }
+
+/* ---- 6. kind words ---- */
+#frontDoor .fd-kind{border-top:var(--line)}
+#frontDoor .fd-bubbles{list-style:none;margin:44px auto 0;padding:0;max-width:1200px;display:grid;gap:40px 28px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+#frontDoor .fd-bubble{position:relative;margin:0 0 30px;padding:24px 22px;background:#fff;border:var(--line);border-radius:22px;box-shadow:var(--shadow)}
+/* the tail: the same comic tail as the hero bubble, from the bottom edge down and to the left; a dark triangle
+   with a white one inside it that reaches up over the outline so the two join */
+#frontDoor .fd-bubble::before,#frontDoor .fd-bubble::after{content:'';position:absolute;left:34px;width:38px;height:28px}
+#frontDoor .fd-bubble::before{top:100%;background:var(--char);clip-path:polygon(0 0,100% 0,0 100%)}
+#frontDoor .fd-bubble::after{top:calc(100% - 4px);background:#fff;clip-path:polygon(4px 0,36px 0,4px 22px)}
+#frontDoor .fd-bubbles>li:nth-child(even) .fd-bubble::before{left:auto;right:34px;clip-path:polygon(0 0,100% 0,100% 100%)}
+#frontDoor .fd-bubbles>li:nth-child(even) .fd-bubble::after{left:auto;right:34px;clip-path:polygon(2px 0,34px 0,34px 22px)}
+#frontDoor .fd-bubble blockquote{margin:0;font-size:19px;font-weight:600}
+#frontDoor .fd-bubble figcaption{margin-top:10px;font-family:var(--hand);font-weight:700;font-size:22px}
+
+/* ---- 7. the footer ---- */
+#frontDoor .fd-foot{background:var(--coral);color:#fff;border-top:var(--line);overflow-x:clip;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;
+  padding:clamp(56px,8vw,96px) max(16px,5vw) calc(24px + env(safe-area-inset-bottom,0px))}
+#frontDoor .fd-foot .fd-h{color:var(--char);font-size:clamp(28px,8.6vw,86px);max-width:12ch}
+#frontDoor .fd-foot-words{flex:1 1 420px;min-width:0}
+#frontDoor .fd-foot-btns{display:flex;flex-wrap:wrap;gap:14px;margin:30px 0 34px}
+#frontDoor .fd-foot-logo{display:block;width:auto;height:clamp(64px,7vw,88px);margin:0 0 18px}
+#frontDoor .fd-foot-links{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 24px;font-weight:600}
+#frontDoor .fd-foot-links a{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;overflow-wrap:anywhere}
+#frontDoor .fd-foot-me{flex:0 1 260px;display:flex;flex-direction:column;align-items:center;gap:6px;margin:0 auto}
+#frontDoor .fd-foot-me img{width:min(100%,220px);height:auto;
+  filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(5px 6px 0 rgba(40,40,42,.35))}
+#frontDoor .fd-foot-me .fd-note{color:var(--char);rotate:-4deg}
+
+@media (prefers-reduced-motion:reduce){
+  #frontDoor .fd-rise,#frontDoor .fd-rise.fd-from-left,#frontDoor .fd-rise.fd-from-right{opacity:1;transform:none;transition:none}
+  #frontDoor .fd-pins>li{transform:rotate(var(--tilt))}
+  #frontDoor .fd-sticker img{animation:none !important}
+  #frontDoor .fd-say-line{animation:none}
+  #frontDoor .fd-say{transition:none}
+  #frontDoor .fd-ticker-run,#frontDoor .fd-scroll-ring,#frontDoor .fd-scroll-arrow{animation:none}
+  #frontDoor .fd-scroll{transition:none}
+  #frontDoor .fd-btn,#frontDoor .fd-tile,#frontDoor .fd-pins>li{transition:none}
+}
+
+/* on a phone every section keeps the same 16px sides, so every full-width button is the same width */
+@media (max-width:640px){
+  #frontDoor .fd-half,#frontDoor .fd-foot{padding-left:16px;padding-right:16px}
+}

@@ -42,6 +42,28 @@
 export const SPOT_COLORS = false;
 
 export const PALETTES = {
+  /* The one-site look (Dec 17, docs/one-site-plan.md): the front door's gold, charcoal, cream and coral, used on
+     every page while FRONT_DOOR is on (FrontDoor.js), in light and dark alike. Work is orange, Teach blue and
+     Build teal, as on the front door's tiles and halves */
+  front: {
+    name: 'One site',
+    scheme: 'light',
+    ground: '#FFF7E3',
+    mapGround: '#FFF7E3',
+    paper: '#FFFFFF',
+    ink: '#28282A',
+    muted: '#55555A',
+    spark: '#F2C031',
+    gold: '#F2C031',
+    coral: '#F95738',
+    panels: { teal: '#4FBBBC', salmon: '#F95738', text: '#28282A' },
+    hubs: {
+      work:  { fill: '#F7770D', text: '#28282A' },
+      teach: { fill: '#0066FF', text: '#FFFFFF' },
+      build: { fill: '#087E8B', text: '#FFFFFF' }
+    }
+  },
+
   /* Light mode. Complementary: Aqua against Rust, its near-opposite on the color wheel */
   light: {
     name: 'Complementary',
@@ -112,6 +134,8 @@ export function paletteVars(p){
     '--panel-teal': p.panels.teal, '--panel-salmon': p.panels.salmon, '--panel-text': p.panels.text,
     '--work': p.hubs.work.fill, '--work-text': p.hubs.work.text,
     '--teach': p.hubs.teach.fill, '--teach-text': p.hubs.teach.text,
-    '--build': p.hubs.build.fill, '--build-text': p.hubs.build.text
+    '--build': p.hubs.build.fill, '--build-text': p.hubs.build.text,
+    /* the one-site look's two extra colors; the other palettes fall back to their ink */
+    '--gold': p.gold || p.spark, '--coral': p.coral || p.ink
   };
 }

@@ -1,6 +1,9 @@
 import React from 'react';
-import { only } from './content';
+import { only, ROOT, FRONT_DOOR } from './content';
 import { CHARACTER } from './character';
+
+/* the top of the trail is Home while the front door is on (the brain map is parked behind it) */
+function nameOf(n){ return n === ROOT && FRONT_DOOR ? 'Home' : n.label; }
 
 /* Breadcrumb trail across the top: Back chip, then each level of the stack.
    On a narrow screen only the last two levels show, after a "…", so a deep trail stays on two lines
@@ -44,11 +47,11 @@ export default function Crumbs({ done, stack, pageNode, onBack, onGoTo }){
           <React.Fragment key={n.id}>
             {i > 0 && <span className={'sep' + (i - 1 < stack.length - 2 ? ' far' : '')}>/</span>}
             {last
-              ? <span className="crumb" aria-current="location">{n.label}</span>
+              ? <span className="crumb" aria-current="location">{nameOf(n)}</span>
               : (only(n)
                 /* a level with one thing inside is never shown on its own: it is part of the trail, but not a stop */
-                ? <span className={'crumb pass' + far}>{n.label}</span>
-                : <button type="button" className={'crumb' + far} onClick={function(){ onGoTo(i + 1); }}>{n.label}</button>)}
+                ? <span className={'crumb pass' + far}>{nameOf(n)}</span>
+                : <button type="button" className={'crumb' + far} onClick={function(){ onGoTo(i + 1); }}>{nameOf(n)}</button>)}
           </React.Fragment>
         );
       })}
