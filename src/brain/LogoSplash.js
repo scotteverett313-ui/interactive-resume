@@ -13,6 +13,7 @@ import { gsap } from 'gsap';
 
 var HOLD_UNTIL = 1400;   /* ms after the first frame: the entrance is done by about 1.1s */
 var EXIT = 0.6, EXIT_SKIP = 0.45, FADE = 0.15;
+var LOGO_WAIT = 1500;   /* ms: the longest the hand-off waits for the bar's logo to load */
 /* where the SE sits inside the bar's horizontal logo (measured from Scott's file) */
 var SE = { r:0.3102, t:0.0195, b:0.9805 };
 
@@ -25,10 +26,11 @@ function navMark(){
 export default function LogoSplash(){
   useEffect(function(){
     var boot = document.getElementById('seBoot'), html = document.documentElement;
-    if (!window.__seBoot || !boot) return;
+    /* nothing to take over: no splash this visit, or its own fallback already cleared it (index.html, 6.3s) */
+    if (!window.__seBoot || !boot || !html.classList.contains('se-booting')) return;
     html.classList.add('se-boot-held');   /* the app has it now: no 6s fallback */
     var panel = boot.querySelector('.seb-panel'), se = boot.querySelector('.seb-se'), dz = boot.querySelector('.seb-dz');
-    var tl = null, timer = null, gone = false;
+    var tl = null, timer = null, gone = false, waiting = false, wantQuick = false, cap = null;
 
     function finish(){
       if (gone) return; gone = true;
@@ -40,10 +42,30 @@ export default function LogoSplash(){
 
     function exit(quick){
       if (tl) { if (quick) tl.timeScale(2); return; }
+      if (quick) wantQuick = true;
+      if (waiting) return;
       clearTimeout(timer);
-      window.scrollTo(0, 0);
-      var dur = quick ? EXIT_SKIP : EXIT;
       var mark = navMark();
+      /* land on a logo that is there: on a slow first load the bar's image may still be on its way. Wait for it,
+         at most LOGO_WAIT, then go anyway */
+      if (mark && !(mark.complete && mark.naturalWidth > 0)) {
+        waiting = true;
+        var go = function(){
+          if (!waiting) return;
+          waiting = false; clearTimeout(cap);
+          mark.removeEventListener('load', go); mark.removeEventListener('error', go);
+          run(mark);
+        };
+        mark.addEventListener('load', go); mark.addEventListener('error', go);
+        cap = setTimeout(go, LOGO_WAIT);
+        return;
+      }
+      run(mark);
+    }
+
+    function run(mark){
+      window.scrollTo(0, 0);
+      var dur = wantQuick ? EXIT_SKIP : EXIT;
       tl = gsap.timeline({ onComplete:finish });
       if (!mark) { tl.to(boot, { opacity:0, duration:FADE }); return; }
       /* the entrance's CSS animations would override the tween's transform: they have ended, so drop them */
@@ -76,7 +98,7 @@ export default function LogoSplash(){
     gsap.set(panel, { clipPath:'inset(0px 0px 0px 0px)' });
     timer = setTimeout(function(){ exit(false); }, Math.max(0, HOLD_UNTIL - (performance.now() - window.__seBoot.t0)));
     /* on unmount (or React's dev double-run) only stop: the frame stays for the next mount, or its 6s fallback */
-    return function(){ clearTimeout(timer); if (tl) tl.kill(); unlisten(); html.classList.remove('se-boot-held'); };
+    return function(){ clearTimeout(timer); clearTimeout(cap); waiting = false; if (tl) tl.kill(); unlisten(); html.classList.remove('se-boot-held'); };
   }, []);
   return null;
 }

@@ -3,7 +3,9 @@ import { STATUS } from './studio';
 import { INDEX_PATH, ABOUT_PATH, SERVICES_PATH } from './routes';
 import { START_PATH } from './start';
 import './nav.css';
-import seLogo from './art/se-logo-h.webp'; /* Scott's official logo, the horizontal one (Dec 19) */
+/* Scott's official logo, the horizontal one (Dec 19). It lives in public/brand/ so index.html can preload it from
+   the first paint: the logo splash hands its SE off onto this image */
+var seLogo = '/brand/se-logo-h.webp';
 
 /* The one menu (Dec 18, Scott: "The menu should be Work, About, Can't stop thinking about, Start something";
    Dec 19: Can't stop thinking about is parked and Services takes its place).

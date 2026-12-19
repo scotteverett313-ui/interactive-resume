@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <link rel="icon" href="%PUBLIC_URL%/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" href="%PUBLIC_URL%/favicon-32.png" sizes="32x32" />
+    <link rel="preload" as="image" href="%PUBLIC_URL%/brand/se-logo-h.webp" type="image/webp" />
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#FFD000" />
@@ -31,7 +32,17 @@
             if (show) sessionStorage.setItem(K,'1');
           }
         } catch(e){ show=home&&!reduce; }
-        if (show) { document.documentElement.classList.add('se-booting'); window.__seBoot={ t0:performance.now() }; }
+        if (show) {
+          var html=document.documentElement;
+          html.classList.add('se-booting'); window.__seBoot={ t0:performance.now() };
+          /* the fallback for good: if the app has not taken the frame over by the time it has faded (6s + .3s),
+             remove it and the scroll lock, so an app that arrives later cannot bring the gold back */
+          setTimeout(function(){
+            if (html.classList.contains('se-boot-held')) return;
+            html.classList.remove('se-booting');
+            var b=document.getElementById('seBoot'); if (b && b.parentNode) b.parentNode.removeChild(b);
+          }, 6300);
+        }
       })();
     </script>
     <style>
