@@ -33,6 +33,7 @@ import HubSplash from './HubSplash';
 import Home from './Home';
 import HubPage from './HubPage';
 import FrontDoor, { FRONT_DOOR } from './FrontDoor';
+import LogoSplash from './LogoSplash';
 import './brain.css';
 import './restyle.css';
 
@@ -455,6 +456,7 @@ export default function BrainExperience(){
               introStep={introStep} onQuestion={backToQuestion} onGoTo={function(d){ goTo(d); }} />
           )}
           </>}
+          {FRONT_DOOR && <LogoSplash />}
           {front && <FrontDoor reduce={reduce} onGo={goToNode} onStart={startSomething} onIndex={openIndex} onServices={openServices} />}
           {/* the one menu over every page and full-screen page (Start something has its own Close) */}
           {FRONT_DOOR && (page.node || (sheet && sheet.type !== 'start')) && (
