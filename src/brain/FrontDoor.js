@@ -11,6 +11,7 @@ import { CONTACT_EMAIL } from '../emailConfig';
 import scottBust from './art/scott-bust.webp';
 import scottCoffee from './art/scott-sitting-coffee-pad.webp';
 import scottThumbs from './art/scott-thumbs-up-pad.webp';
+import scottHeart from './art/scott-heart-pad.webp';
 import stickerCup from './art/coffee/sticker-cup.webp';
 import stickerComputer from './art/coffee/sticker-computer.webp';
 import stickerStylus from './art/coffee/sticker-stylus.webp';
@@ -215,6 +216,8 @@ export default function FrontDoor({ reduce, onGo, onStart, onIndex, onServices, 
       /* tabbing to a card that is off to the side scrolls to where it is on screen */
       function onFocus(e){
         var li = e.target.closest && e.target.closest('.fd-pins > li'); if (!li || !distance()) return;
+        /* the browser may have scrolled the section sideways to show the card; the run does that instead */
+        section.scrollLeft = 0;
         var want = li.offsetLeft + li.offsetWidth / 2 - section.clientWidth / 2;
         var p = Math.min(1, Math.max(0, want / distance()));
         el.scrollTop = st.start + p * (st.end - st.start);
@@ -378,7 +381,11 @@ export default function FrontDoor({ reduce, onGo, onStart, onIndex, onServices, 
                 );
               })}
             </ul>
-            <button type="button" className="fd-btn" onClick={function(){ onStart({ path:'partner' }); }}>{FRONT.build.button}</button>
+            {/* Build with me opens the partner path, which already shows Scott's heart; here it pops in beside the button */}
+            <div className="fd-half-end">
+              <button type="button" className="fd-btn" onClick={function(){ onStart({ path:'partner' }); }}>{FRONT.build.button}</button>
+              <img className="fd-me-heart fd-pop" src={scottHeart} alt="" loading="lazy" />
+            </div>
           </div>
         </section>
 
@@ -417,8 +424,8 @@ export default function FrontDoor({ reduce, onGo, onStart, onIndex, onServices, 
             <li><a href={'mailto:' + CONTACT_EMAIL}>{CONTACT_EMAIL}</a></li>
           </ul>
         </div>
-        <div className="fd-foot-me fd-rise fd-from-right">
-          <img src={scottCoffee} alt="Scott, drawn as a character, sitting with a coffee" loading="lazy" />
+        <div className="fd-foot-me">
+          <img className="fd-pop" src={scottCoffee} alt="Scott, drawn as a character, sitting with a coffee" loading="lazy" />
           <span className="fd-note">{FRONT.footer.thanks}</span>
         </div>
       </footer>

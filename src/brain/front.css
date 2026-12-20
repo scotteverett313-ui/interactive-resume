@@ -225,7 +225,7 @@
    The section fills the screen under the menu bar and holds there while the row slides left. */
 #frontDoor .fd-run-end{display:none}
 #frontDoor .fd-work.fd-run-on{height:calc(100svh - var(--nav-h,68px));padding-top:clamp(28px,5svh,64px);padding-bottom:0;
-  overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+  overflow:hidden;overflow:clip;display:flex;flex-direction:column;justify-content:center}
 #frontDoor .fd-work.fd-run-on>.fd-h{flex:none;align-self:center;width:min(1200px,100%)}
 #frontDoor .fd-run-on .fd-pins{display:flex;flex-wrap:nowrap;align-items:center;gap:clamp(22px,3vw,40px);width:max-content;max-width:none;
   margin:clamp(8px,2svh,28px) 0 0;padding:24px max(16px,6vw) 24px max(16px,calc((100vw - 1200px) / 2));flex:none;will-change:transform}
@@ -263,6 +263,15 @@
 #frontDoor .fd-build-pic img{width:100%;height:100%;object-fit:cover}
 #frontDoor .fd-build-name{font-family:var(--hand);font-weight:700;font-size:30px;line-height:1;margin-top:4px}
 #frontDoor .fd-build-line{font-size:15px;line-height:1.35}
+/* Build's button with Scott's heart beside it */
+#frontDoor .fd-half-end{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;width:100%}
+#frontDoor .fd-half-end .fd-btn{flex:0 1 auto}
+@media (max-width:640px){
+  #frontDoor .fd-half-end{align-items:flex-end}
+  #frontDoor .fd-half-end .fd-btn{flex:1 1 auto;width:auto;align-self:flex-end}
+}
+#frontDoor .fd-me-heart{flex:none;height:clamp(150px,16vw,230px);width:auto;margin-bottom:-6px;
+  filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(5px 6px 0 rgba(40,40,42,.35))}
 @media (max-width:760px){
   #frontDoor main>section.fd-halves{grid-template-columns:1fr}
   #frontDoor .fd-half+.fd-half{border-left:0;border-top:var(--line)}
