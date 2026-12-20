@@ -188,7 +188,7 @@ export default function GalleryPage({ node, reduce, onClose, onGoToNode, onIndex
         </div>
         <div className="gallery-tools">
           {!scope && (
-            <div className="filters" role="group" aria-label="Filter by part of the brain">
+            <div className="filters" role="group" aria-label="Filter the work">
               <button type="button" className="chip-btn" aria-pressed={!hub} onClick={function(){ setHub(null); }}>All</button>
               {ROOT.kids.map(function(h){
                 return (
