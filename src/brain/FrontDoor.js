@@ -14,6 +14,7 @@ import stickerStylus from './art/coffee/sticker-stylus.webp';
 import stickerPapers from './art/coffee/sticker-papers.webp';
 import './front.css';
 import seLogoStacked from './art/se-logo-stacked.webp';
+import { shown } from './placeholders';
 
 /* The front door (Dec 17, docs/one-site-plan.md, Phase 1). A gold Home that leads with the work, in Scott's
    own voice, with one button everywhere: Start something.
@@ -170,6 +171,7 @@ export default function FrontDoor({ reduce, onGo, onStart, onIndex, onServices }
   var builds = FRONT.build.projects.map(function(id){ return BYID[id]; }).filter(Boolean);
   /* Teach's heading opens its project; Build's opens the work narrowed to Build (the old hub pages are parked) */
   var teachPage = BYID[FRONT.teach.project];
+  var kindQuotes = FRONT.kind.quotes.filter(function(q){ return shown(q.quote) && shown(q.who); });
 
   return (
     <div id="frontDoor" ref={ref}>
@@ -190,7 +192,7 @@ export default function FrontDoor({ reduce, onGo, onStart, onIndex, onServices }
             {FRONT.stickers.map(function(s){ return <Sticker key={s.id} s={s} onPress={go} reduce={reduce} />; })}
           </div>
           <div className="fd-hello">
-            <p>{FRONT.hello}</p>
+            {shown(FRONT.hello) && <p>{FRONT.hello}</p>}
             <div className="fd-hero-btns">
               <div className="fd-start-wrap">
                 <span className="fd-note fd-start-note" aria-hidden="true"><span>{FRONT.startHere}</span><Arrow /></span>
@@ -294,11 +296,12 @@ export default function FrontDoor({ reduce, onGo, onStart, onIndex, onServices }
           </div>
         </section>
 
-        {/* 6. kind words: placeholders until Scott sends real ones */}
-        <section className="fd-kind" aria-labelledby="fdKindTitle">
+        {/* 6. kind words: placeholders until Scott sends real ones. With placeholders hidden, only real quotes show,
+           and the section waits until there is one */}
+        {kindQuotes.length > 0 && <section className="fd-kind" aria-labelledby="fdKindTitle">
           <h2 id="fdKindTitle" className="fd-h fd-rise">{FRONT.kind.title}</h2>
           <ul className="fd-bubbles">
-            {FRONT.kind.quotes.map(function(q, i){
+            {kindQuotes.map(function(q, i){
               return (
                 <li key={i} className="fd-rise" style={{ '--i':i }}>
                   <figure className="fd-bubble">
@@ -309,7 +312,7 @@ export default function FrontDoor({ reduce, onGo, onStart, onIndex, onServices }
               );
             })}
           </ul>
-        </section>
+        </section>}
       </main>
 
       {/* 7. the footer */}
