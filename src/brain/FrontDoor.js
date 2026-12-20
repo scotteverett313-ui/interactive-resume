@@ -1,4 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { FRONT, FRONT_DOOR, BYID, CURIO_ROOT, CURIO_PARKED, ABOUT } from './content';
 import { GRID, leadOf } from './WorkScroll';
 import { thumbOf, fullOnError } from './gallery';
@@ -8,6 +10,7 @@ import { SOCIALS } from './studio';
 import { CONTACT_EMAIL } from '../emailConfig';
 import scottBust from './art/scott-bust.webp';
 import scottCoffee from './art/scott-sitting-coffee-pad.webp';
+import scottThumbs from './art/scott-thumbs-up-pad.webp';
 import stickerCup from './art/coffee/sticker-cup.webp';
 import stickerComputer from './art/coffee/sticker-computer.webp';
 import stickerStylus from './art/coffee/sticker-stylus.webp';
@@ -31,6 +34,8 @@ import { shown } from './placeholders';
      onIndex:  Just the work
      onServices: Services */
 export { FRONT_DOOR };
+
+gsap.registerPlugin(ScrollTrigger);
 
 var ART = { cup:stickerCup, computer:stickerComputer, stylus:stickerStylus, papers:stickerPapers };
 var LINKEDIN = SOCIALS.filter(function(s){ return s.label === 'LinkedIn'; })[0];
@@ -153,7 +158,7 @@ export default function FrontDoor({ reduce, onGo, onStart, onIndex, onServices, 
      the work cards, Teach from the left and Build from the right, the kind words, the footer (none under reduced motion) */
   useEffect(function(){
     var el = ref.current; if (!el) return undefined;
-    var items = [].slice.call(el.querySelectorAll('.fd-rise'));
+    var items = [].slice.call(el.querySelectorAll('.fd-rise, .fd-pop'));
     if (reduce || !('IntersectionObserver' in window)){ items.forEach(function(x){ x.classList.add('in'); }); return undefined; }
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
@@ -161,6 +166,52 @@ export default function FrontDoor({ reduce, onGo, onStart, onIndex, onServices, 
     items.forEach(function(x){ io.observe(x); });
     return function(){ io.disconnect(); };
   }, [reduce]);
+
+  /* The work runs sideways (Dec 20, Scott: "scroll horizontally through the work then back vertically when visitors
+     scroll down the home page"). When the work section reaches the menu bar it holds still, and scrolling down
+     slides the cards right to left; Scott's thumbs-up and See all the work wait at the end, then the page carries on
+     down. Home scrolls inside #frontDoor, not the window, so that is the scroller. Under reduced motion none of
+     this runs: the cards stay in their grid (front.css only lays them in a row while .fd-run-on is set). */
+  useEffect(function(){
+    var el = ref.current; if (!el || reduce) return undefined;
+    var section = el.querySelector('.fd-work'), pins = el.querySelector('.fd-pins'), nav = el.querySelector('.site-nav');
+    if (!section || !pins) return undefined;
+    var mm = gsap.matchMedia(), cleanups = [];
+    mm.add('(prefers-reduced-motion: no-preference)', function(){
+      section.classList.add('fd-run-on');
+      function navH(){ return nav ? nav.offsetHeight : 0; }
+      /* how far the row has to travel so its last item ends at the right edge */
+      function distance(){ return Math.max(0, pins.scrollWidth - section.clientWidth); }
+      var tween = gsap.to(pins, {
+        x:function(){ return -distance(); }, ease:'none',
+        scrollTrigger:{ scroller:el, trigger:section, pin:true, scrub:0.6, invalidateOnRefresh:true, anticipatePin:1,
+          start:function(){ return 'top ' + navH(); }, end:function(){ return '+=' + distance(); } }
+      });
+      var st = tween.scrollTrigger;
+      /* tabbing to a card that is off to the side scrolls to where it is on screen */
+      function onFocus(e){
+        var li = e.target.closest && e.target.closest('.fd-pins > li'); if (!li || !distance()) return;
+        var want = li.offsetLeft + li.offsetWidth / 2 - section.clientWidth / 2;
+        var p = Math.min(1, Math.max(0, want / distance()));
+        el.scrollTop = st.start + p * (st.end - st.start);
+      }
+      pins.addEventListener('focusin', onFocus);
+      /* fonts and pictures above change where the section starts */
+      function refresh(){ ScrollTrigger.refresh(); }
+      window.addEventListener('load', refresh);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
+      return function(){
+        pins.removeEventListener('focusin', onFocus);
+        window.removeEventListener('load', refresh);
+        section.classList.remove('fd-run-on');
+      };
+    });
+    cleanups.push(function(){ mm.revert(); });
+    return function(){ cleanups.forEach(function(f){ f(); }); };
+  }, [reduce]);
+
+  /* coming back to Home from a page: measure again, the page may have changed size while covered */
+  useEffect(function(){ if (!covered && !reduce) ScrollTrigger.refresh(); }, [covered, reduce]);
 
   function go(where){
     if (where === 'start'){ onStart({ path:null }); return; }
@@ -261,6 +312,11 @@ export default function FrontDoor({ reduce, onGo, onStart, onIndex, onServices, 
                 </li>
               );
             })}
+            {/* the end of the sideways run: Scott's thumbs-up and the way to every project (only while the run is on) */}
+            <li className="fd-run-end" aria-hidden={reduce ? 'true' : undefined}>
+              <img className="fd-pop" src={scottThumbs} alt="" loading="lazy" />
+              <a className="fd-btn coral" href={INDEX_PATH} onClick={onPlainClick(onIndex)} tabIndex={reduce ? -1 : undefined}>{FRONT.work.more} →</a>
+            </li>
           </ul>
           <p className="fd-center">
             <a className="fd-btn" href={INDEX_PATH} onClick={onPlainClick(onIndex)}>{FRONT.work.more} →</a>
