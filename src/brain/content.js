@@ -231,7 +231,7 @@ export const FRONT = {
     { id:'cup',      label:'About me',                  go:'about', at:[.07, .25], tilt:-9 },
     { id:'computer', label:'Build',                     go:'build', at:[.83, .27], tilt:6 },
     { id:'stylus',   label:'Start something',           go:'start', at:[.86, .62], tilt:-12 },
-    { id:'papers',   label:'Work',                      go:'work',  at:[.05, .64], tilt:8 }
+    { id:'papers',   label:'Work',                      go:'work',  at:[.05, .68], tilt:8 }
   ],
   ticker: ['Brand identity', 'Websites', 'Digital tools', 'Illustration', 'Print and reports', 'Workshops', 'Made in Detroit'],
   make: {
