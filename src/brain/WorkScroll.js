@@ -146,13 +146,15 @@ export default function WorkScroll({ at, filter, reduce, onClose, onGoToNode, on
           <ul className="wg" aria-label={hub ? hubName(hub) + ' projects' : 'The projects'}>
             {cards.map(function(n, i){
               var src = leadOf(n), line = n.blurb || (n.page && n.page.lede) || '';
+              /* where a hub card's picture is held when it fills this card (its `focus` in content.js) */
+              var focus = n.card && n.card.image === src ? n.card.focus : null;
               if (!shown(line)) line = '';
               var seq = { pages:cards.map(function(c){ return { node:c, name:c.label }; }), soft:false };
               return (
                 <li key={n.id} className={n.hub ? 'in-' + n.hub.id : ''}>
                   <button type="button" className="wg-card" id={'wg-' + slugOf(n)} onClick={function(){ onGoToNode(n, seq); }}>
                     <span className="wg-pic">
-                      {src && <img src={thumbOf(src)} onError={fullOnError(src)} alt="" loading={i < 6 ? undefined : 'lazy'} />}
+                      {src && <img src={thumbOf(src)} onError={fullOnError(src)} alt="" loading={i < 6 ? undefined : 'lazy'} style={focus ? { objectPosition:focus } : undefined} />}
                     </span>
                     <span className="wg-words">
                       {n.hub && <span className="wg-part"><i aria-hidden="true" />{n.hub.label}</span>}
