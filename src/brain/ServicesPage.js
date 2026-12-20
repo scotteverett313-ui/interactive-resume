@@ -4,6 +4,7 @@ import { FRONT, BACK_HOME } from './content';
 import { thumbOf, fullOnError } from './gallery';
 import { CONTACT_EMAIL } from '../emailConfig';
 import './services.css';
+import { shown } from './placeholders';
 
 /* Services (Dec 19, Scott: "Need a service package landing page (including a downloadable pdf)"; he will add a page
    per service as the work comes in). Full screen under the one menu, at /services. Every word is in services.json;
@@ -19,6 +20,11 @@ export default function ServicesPage({ reduce, onStart, onClose }){
     if (h) h.focus({ preventScroll:true });
   }, []);
 
+  /* with placeholders hidden (placeholders.js), a package shows only once its name, who it's for, price and timeline
+     are written, and the PDF (made from the same words) only once every package is */
+  var packs = SERVICES.packages.filter(function(p){ return [p.name, p.for, p.price, p.time].every(shown); });
+  var pdfReady = packs.length === SERVICES.packages.length && shown(SERVICES.packagesNote);
+
   return (
     <article className="sheet" id="services" ref={ref} aria-labelledby="svcTitle">
       <div className="svc-in">
@@ -26,16 +32,16 @@ export default function ServicesPage({ reduce, onStart, onClose }){
           <button className="chip-btn" type="button" onClick={onClose}>{BACK_HOME}</button>
           <h1 id="svcTitle" tabIndex={-1}>{SERVICES.title}</h1>
           <p className="svc-lede">{SERVICES.lede}</p>
-          <a className="svc-btn cream" href={SERVICES.pdf.file} download>
+          {pdfReady && <a className="svc-btn cream" href={SERVICES.pdf.file} download>
             <span aria-hidden="true">↓</span> {SERVICES.pdf.label}
-          </a>
+          </a>}
         </header>
 
-        <section className="svc-sec" aria-labelledby="svcPackages">
+        {packs.length > 0 && <section className="svc-sec" aria-labelledby="svcPackages">
           <h2 id="svcPackages" className="svc-h2">{SERVICES.packagesTitle}</h2>
-          <p className="svc-note">{SERVICES.packagesNote}</p>
+          {shown(SERVICES.packagesNote) && <p className="svc-note">{SERVICES.packagesNote}</p>}
           <ul className="svc-packs">
-            {SERVICES.packages.map(function(p, i){
+            {packs.map(function(p, i){
               return (
                 <li key={i} className={'svc-pack c-' + p.color + (p.featured ? ' featured' : '')}>
                   <div className="svc-pack-top">
@@ -47,7 +53,7 @@ export default function ServicesPage({ reduce, onStart, onClose }){
                     <div><dt>Timeline</dt><dd>{p.time}</dd></div>
                   </dl>
                   <ul className="svc-incl">
-                    {p.includes.map(function(x, k){ return <li key={k}>{x}</li>; })}
+                    {p.includes.filter(shown).map(function(x, k){ return <li key={k}>{x}</li>; })}
                   </ul>
                   {p.page
                     ? <a className="svc-btn" href={p.page}>More about it →</a>
@@ -56,7 +62,7 @@ export default function ServicesPage({ reduce, onStart, onClose }){
               );
             })}
           </ul>
-        </section>
+        </section>}
 
         <section className="svc-sec" aria-labelledby="svcAreas">
           <h2 id="svcAreas" className="svc-h2">{SERVICES.areasTitle}</h2>

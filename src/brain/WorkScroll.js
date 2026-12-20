@@ -4,6 +4,7 @@ import { thumbOf, fullOnError } from './gallery';
 import { slugOf, INDEX_PATH } from './routes';
 import ProjectView, { picsOf } from './ProjectView';
 import PictureViewer from './PictureViewer';
+import { shown } from './placeholders';
 
 /* "Just the work" (Nov 30): every project in one continuous scroll, each laid out as its project page
    (ProjectView.js), one after another. On a computer each project's words stay pinned beside its pictures and
@@ -144,6 +145,7 @@ export default function WorkScroll({ at, filter, reduce, onClose, onGoToNode, on
           <ul className="wg" aria-label={hub ? hubName(hub) + ' projects' : 'The projects'}>
             {cards.map(function(n, i){
               var src = leadOf(n), line = n.blurb || (n.page && n.page.lede) || '';
+              if (!shown(line)) line = '';
               var seq = { pages:cards.map(function(c){ return { node:c, name:c.label }; }), soft:false };
               return (
                 <li key={n.id} className={n.hub ? 'in-' + n.hub.id : ''}>
