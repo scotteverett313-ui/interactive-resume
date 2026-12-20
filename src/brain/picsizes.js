@@ -124,6 +124,8 @@ export const PIC_SIZES = {
   "/proof/teach/course-web-design.webp":[900,900],
   "/proof/teach/teach-critique.webp":[1600,900],
   "/proof/teach/teach-sketching.webp":[1254,1254],
+  "/proof/teach/teach-storyboard.webp":[1254,1254],
+  "/proof/teach/teach-whiteboard-drawn.webp":[1254,1254],
   "/proof/teach/teach-whiteboard.webp":[1254,1254],
   "/proof/teach/uofm-flint-logo.webp":[320,320],
   "/proof/this-site/1.webp":[1440,900],

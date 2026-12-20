@@ -267,7 +267,7 @@
   border-radius:10px;font-size:13px;font-weight:700;line-height:1.2;text-align:center;opacity:.9}
 #frontDoor .fd-logo{flex:none;display:block;width:clamp(72px,8vw,104px);height:auto;border-radius:50%;box-shadow:var(--shadow)}
 #frontDoor .fd-half-pic{display:block;width:100%;aspect-ratio:16/10;border:var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);background:var(--cream)}
-#frontDoor .fd-half-pic img{width:100%;height:100%;object-fit:cover}
+#frontDoor .fd-half-pic img{width:100%;height:100%;object-fit:cover;object-position:50% 0}  /* from the top, so Scott's cap stays in the drawing */
 #frontDoor .fd-builds{list-style:none;margin:0;padding:0;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:18px}
 #frontDoor .fd-builds a{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:#fff}
 #frontDoor .fd-build-pic{display:block;aspect-ratio:4/3;border:var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);background:var(--cream);transition:transform .12s ease}
