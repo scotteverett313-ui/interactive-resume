@@ -185,6 +185,8 @@ export default function FrontDoor({ reduce, onGo, onStart, onIndex, onServices, 
       function distance(){ return Math.max(0, pins.scrollWidth - section.clientWidth); }
       var tween = gsap.to(pins, {
         x:function(){ return -distance(); }, ease:'none',
+        /* the pin is moved back into place on each scroll (Home scrolls inside #frontDoor). A fixed pin would hold
+           steadier on phones, but the cards' rise-in never sees fixed cards come on screen, so they'd stay hidden */
         scrollTrigger:{ scroller:el, trigger:section, pin:true, scrub:0.6, invalidateOnRefresh:true, anticipatePin:1,
           start:function(){ return 'top ' + navH(); }, end:function(){ return '+=' + distance(); } }
       });
@@ -203,9 +205,15 @@ export default function FrontDoor({ reduce, onGo, onStart, onIndex, onServices, 
          usual speed in the direction last scrolled */
       var run = el.querySelector('.fd-ticker-run');
       var anim = run && run.getAnimations ? run.getAnimations()[0] : null;
+      var speed = { r:1 };
       if (anim){
-        var speed = { r:1 }, dir = 1;
-        var apply = function(){ anim.playbackRate = speed.r; };
+        var dir = 1, loop = Number(anim.effect.getTiming().duration) || 36000;
+        /* running backward from the start would reach 0 and stop; every loop looks the same, so start far in */
+        anim.currentTime = loop * 1000;
+        var apply = function(){
+          if (speed.r < 0 && anim.currentTime < loop * 2) anim.currentTime += loop * 500;
+          anim.playbackRate = speed.r;
+        };
         ScrollTrigger.create({ scroller:el, start:0, end:'max', onUpdate:function(self){
           var v = self.getVelocity(); if (!v) return;
           dir = v < 0 ? -1 : 1;
@@ -213,22 +221,31 @@ export default function FrontDoor({ reduce, onGo, onStart, onIndex, onServices, 
             onComplete:function(){ gsap.to(speed, { r:dir, duration:1.2, ease:'power2.out', onUpdate:apply }); } });
         } });
       }
-      /* tabbing to a card that is off to the side scrolls to where it is on screen */
+      /* tabbing to a card that is off to the side scrolls to where it is on screen. Only for the keyboard: a mouse or
+         finger focuses the card as it presses, and moving the page then would lose the click */
+      var byPointer = false, pointerTimer = 0;
+      function onPointer(){ byPointer = true; clearTimeout(pointerTimer); pointerTimer = setTimeout(function(){ byPointer = false; }, 800); }
       function onFocus(e){
+        if (byPointer) return;
         var li = e.target.closest && e.target.closest('.fd-pins > li'); if (!li || !distance()) return;
-        /* the browser may have scrolled the section sideways to show the card; the run does that instead */
+        /* the browser may scroll the section sideways to show the card (now, and again just after focus); the run does that instead */
         section.scrollLeft = 0;
+        requestAnimationFrame(function(){ section.scrollLeft = 0; });
         var want = li.offsetLeft + li.offsetWidth / 2 - section.clientWidth / 2;
         var p = Math.min(1, Math.max(0, want / distance()));
         el.scrollTop = st.start + p * (st.end - st.start);
       }
       pins.addEventListener('focusin', onFocus);
+      pins.addEventListener('pointerdown', onPointer);
       /* fonts and pictures above change where the section starts */
       function refresh(){ ScrollTrigger.refresh(); }
       window.addEventListener('load', refresh);
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
       return function(){
         pins.removeEventListener('focusin', onFocus);
+        pins.removeEventListener('pointerdown', onPointer);
+        clearTimeout(pointerTimer);
+        gsap.killTweensOf(speed);
         window.removeEventListener('load', refresh);
         section.classList.remove('fd-run-on');
         if (anim) anim.playbackRate = 1;
