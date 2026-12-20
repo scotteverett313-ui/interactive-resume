@@ -225,6 +225,9 @@
    The section is one screen plus the row's travel (--run) tall; its inside sticks under the menu bar (the browser
    holds it, so it can't shake) while the row slides left. */
 #frontDoor .fd-run-end{display:none}
+/* the dots belong to the part that stays put, so they hold still while the row slides (Scott: "can it just be still?") */
+#frontDoor main>section.fd-work.fd-run-on{background-image:none}
+#frontDoor .fd-run-on .fd-work-in{background-image:radial-gradient(rgba(40,40,42,.13) 1.4px,transparent 1.6px);background-size:22px 22px}
 #frontDoor main>section.fd-work.fd-run-on{padding:0;height:calc(100vh - var(--nav-h,68px) + var(--run,0px));height:calc(100svh - var(--nav-h,68px) + var(--run,0px))}
 #frontDoor .fd-run-on .fd-work-in{position:sticky;top:var(--nav-h,68px);height:calc(100vh - var(--nav-h,68px));height:calc(100svh - var(--nav-h,68px));
   padding:clamp(28px,5vh,64px) 16px 0;padding-top:clamp(28px,5svh,64px);
