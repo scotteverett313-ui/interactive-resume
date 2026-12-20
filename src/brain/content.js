@@ -755,7 +755,7 @@ export const ROOT = { id:'root', label:'Brain', kids:[
     splash:TEACH.splash, extras:[TEACH.guides], kids:[
   { id:'umf', label:'UofM Flint',
     /* its card on the Teach hub page */
-    card:{ image:'/proof/teach/teach-whiteboard-drawn.webp', line:'I teach the way I learned, by making.' },
+    card:{ image:'/proof/teach/teach-whiteboard-drawn.webp', focus:'50% 0%', line:'I teach the way I learned, by making.' },
     page:{
         /* Scott's Teach brief (Dec 1): these win over the older fields below, which stay as they were */
         details:{ client:'University of Michigan-Flint', role:'[title]', timeline:'[years]', location:'Flint, MI' },
