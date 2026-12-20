@@ -38,6 +38,9 @@ export { FRONT_DOOR };
 
 gsap.registerPlugin(ScrollTrigger);
 
+/* Scott's heart beside Build with me: parked, not deleted (true brings it back) */
+var BUILD_HEART = false;
+
 var ART = { cup:stickerCup, computer:stickerComputer, stylus:stickerStylus, papers:stickerPapers };
 var LINKEDIN = SOCIALS.filter(function(s){ return s.label === 'LinkedIn'; })[0];
 var INSTAGRAM = SOCIALS.filter(function(s){ return s.label === 'Instagram'; })[0];
@@ -404,11 +407,14 @@ export default function FrontDoor({ reduce, onGo, onStart, onIndex, onServices, 
                 );
               })}
             </ul>
-            {/* Build with me opens the partner path, which already shows Scott's heart; here it pops in beside the button */}
-            <div className="fd-half-end">
-              <button type="button" className="fd-btn" onClick={function(){ onStart({ path:'partner' }); }}>{FRONT.build.button}</button>
-              <img className="fd-me-heart fd-pop" src={scottHeart} alt="" loading="lazy" />
-            </div>
+            {/* Build with me opens the partner path, which already shows Scott's heart. The heart beside the button is
+               parked (Scott, Dec 20: "Dont like the little character on the build section"); BUILD_HEART brings it back */}
+            {BUILD_HEART
+              ? <div className="fd-half-end">
+                  <button type="button" className="fd-btn" onClick={function(){ onStart({ path:'partner' }); }}>{FRONT.build.button}</button>
+                  <img className="fd-me-heart fd-pop" src={scottHeart} alt="" loading="lazy" />
+                </div>
+              : <button type="button" className="fd-btn" onClick={function(){ onStart({ path:'partner' }); }}>{FRONT.build.button}</button>}
           </div>
         </section>
 
