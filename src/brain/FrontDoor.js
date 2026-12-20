@@ -188,6 +188,30 @@ export default function FrontDoor({ reduce, onGo, onStart, onIndex, onServices, 
           start:function(){ return 'top ' + navH(); }, end:function(){ return '+=' + distance(); } }
       });
       var st = tween.scrollTrigger;
+
+      /* sections hand off: What I make starts in the hero's gold and turns cream as it comes up; the work's white
+         starts cream (scrubbed with the scroll, so scrolling back up runs it back) */
+      var CREAM = '#FFF7E3', GOLD = '#F2C031';
+      var make = el.querySelector('.fd-make');
+      if (make) gsap.fromTo(make, { backgroundColor:GOLD }, { backgroundColor:CREAM, ease:'none',
+        scrollTrigger:{ scroller:el, trigger:make, start:'top bottom', end:'top 35%', scrub:true } });
+      gsap.fromTo(section, { backgroundColor:CREAM }, { backgroundColor:'#FFFFFF', ease:'none', immediateRender:false,
+        scrollTrigger:{ scroller:el, trigger:section, start:'top bottom', end:'top 40%', scrub:true } });
+
+      /* the ticker follows the scroll: faster while scrolling, backward while scrolling up, then settles to its
+         usual speed in the direction last scrolled */
+      var run = el.querySelector('.fd-ticker-run');
+      var anim = run && run.getAnimations ? run.getAnimations()[0] : null;
+      if (anim){
+        var speed = { r:1 }, dir = 1;
+        var apply = function(){ anim.playbackRate = speed.r; };
+        ScrollTrigger.create({ scroller:el, start:0, end:'max', onUpdate:function(self){
+          var v = self.getVelocity(); if (!v) return;
+          dir = v < 0 ? -1 : 1;
+          gsap.to(speed, { r:dir * (1 + Math.min(Math.abs(v) / 500, 4)), duration:0.25, overwrite:true, onUpdate:apply,
+            onComplete:function(){ gsap.to(speed, { r:dir, duration:1.2, ease:'power2.out', onUpdate:apply }); } });
+        } });
+      }
       /* tabbing to a card that is off to the side scrolls to where it is on screen */
       function onFocus(e){
         var li = e.target.closest && e.target.closest('.fd-pins > li'); if (!li || !distance()) return;
@@ -204,6 +228,7 @@ export default function FrontDoor({ reduce, onGo, onStart, onIndex, onServices, 
         pins.removeEventListener('focusin', onFocus);
         window.removeEventListener('load', refresh);
         section.classList.remove('fd-run-on');
+        if (anim) anim.playbackRate = 1;
       };
     });
     cleanups.push(function(){ mm.revert(); });
