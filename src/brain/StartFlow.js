@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { START, WEB3FORMS_KEY, WEB3FORMS_URL } from './start';
+import { START, WEB3FORMS_KEY, WEB3FORMS_URL, CALL_URL, CALL_LABEL } from './start';
 import { CONTACT_EMAIL } from '../emailConfig';
 import waveArt from './art/scott-wave-pad.webp';
 import thumbsArt from './art/scott-thumbs-up-pad.webp';
@@ -301,7 +301,8 @@ export default function StartFlow({ path:openPath, pick, reduce, onClose }){
             <h1 id="sfTitle" ref={headRef} tabIndex={-1}>{START.thanks.title(a.name.trim().split(/\s+/)[0])}</h1>
             <p className="sf-hint">{START.thanks.line(a.way)}</p>
             <div className="sf-nav">
-              <button type="button" className="sf-btn coral" onClick={onClose}>{START.thanks.home}</button>
+              {CALL_URL && <a className="sf-btn coral" href={CALL_URL} target="_blank" rel="noopener noreferrer">{CALL_LABEL} ↗</a>}
+              <button type="button" className={'sf-btn' + (CALL_URL ? '' : ' coral')} onClick={onClose}>{START.thanks.home}</button>
               <button type="button" className="sf-btn" onClick={again}>{START.thanks.again}</button>
             </div>
           </div>

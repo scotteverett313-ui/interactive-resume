@@ -5,6 +5,7 @@ import { thumbOf, fullOnError } from './gallery';
 import { CONTACT_EMAIL } from '../emailConfig';
 import './services.css';
 import { shown } from './placeholders';
+import { CALL_URL, CALL_LABEL } from './start';
 
 /* Services (Dec 19, Scott: "Need a service package landing page (including a downloadable pdf)"; he will add a page
    per service as the work comes in). Full screen under the one menu, at /services. Every word is in services.json;
@@ -86,6 +87,7 @@ export default function ServicesPage({ reduce, onStart, onClose }){
           <p>{SERVICES.notSure.line}</p>
           <div className="svc-sure-btns">
             <button type="button" className="svc-btn gold" onClick={function(){ onStart({ path:null }); }}>{SERVICES.notSure.button}</button>
+            {CALL_URL && <a className="svc-btn" href={CALL_URL} target="_blank" rel="noopener noreferrer">{CALL_LABEL} ↗</a>}
             <a className="svc-btn" href={'mailto:' + CONTACT_EMAIL}>Email me</a>
           </div>
         </section>
