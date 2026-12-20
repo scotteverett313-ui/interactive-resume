@@ -3,6 +3,7 @@ import { studyPictures } from './gallery';
 import { hubOrder, TEACH } from './content';
 /* each picture's size, so its space is held before it loads (scripts/picsizes.js) */
 import { PIC_SIZES } from './picsizes';
+import { HIDE_PH, shown } from './placeholders';
 
 export { hubOrder };
 
@@ -44,12 +45,12 @@ function detailsOf(n){
     ['Role', own.role || find(['role']) || n.role || null],
     ['Timeline', own.timeline || find(['timeline', 'year'])],
     ['Location', own.location || find(['location'])]
-  ].map(function(x){ return [x[0], x[1] || '[' + x[0] + ']']; });
+  ].map(function(x){ return [x[0], x[1] || '[' + x[0] + ']']; }).filter(function(x){ return shown(x[1]); });
   /* the rest, once each (the brief's cards and the study's facts often say the same thing twice) */
   var seen = {}, rest = rows.filter(function(r, i){
     var k = String(r[0]).toLowerCase();
     if (used[i] || seen[k] || ['client', 'role', 'timeline', 'year', 'location'].indexOf(k) >= 0) return false;
-    seen[k] = true; return true;
+    seen[k] = true; return shown(typeof r[1] === 'string' ? r[1] : (r[1] && r[1].text) || '');
   });
   return { rows:d, rest:rest };
 }
@@ -104,7 +105,7 @@ function Ph({ text }){
 function Block({ c, n, pics, onOpenPic }){
   if (c.image){
     var at = -1; pics.forEach(function(pc, i){ if (pc.src === c.image) at = i; });
-    if (bracketed(c.image) || at < 0) return <div className="pj-pic pj-slot" style={{ aspectRatio:c.ratio || '4 / 3' }}><span className="ph">{c.image}</span></div>;
+    if (bracketed(c.image) || at < 0) return HIDE_PH ? null : <div className="pj-pic pj-slot" style={{ aspectRatio:c.ratio || '4 / 3' }}><span className="ph">{c.image}</span></div>;
     return (
       <figure className="pj-pic">
         <button type="button" aria-label={'View larger: ' + (c.caption || n.label) + ', picture ' + (at + 1) + ' of ' + pics.length}
@@ -142,7 +143,7 @@ function Block({ c, n, pics, onOpenPic }){
             </li>
           );
         })}
-        {c.guides && (
+        {c.guides && (guideReady || !HIDE_PH) && (
           <li className={'pj-course pj-course-guides' + (guideReady ? '' : ' soon')} key="guides">
             {guideReady
               ? <a href={g.url} target="_blank" rel="noopener noreferrer"><GuideInside g={g} /><em>Open ↗</em></a>
@@ -200,10 +201,14 @@ export default function ProjectView({ n, title, H, titleId, titleRef, sectionId,
 
   var p = n.page || {}, hub = n.hub || n, subs = n.subs || [];
       var pst = p.study || {}, pbr = p.brief || {}, det = detailsOf(n), live = liveOf(n);
+      /* with placeholders hidden, a line or list item holding one does not show (placeholders.js) */
+      var liShown = function(li){ return shown(typeof li === 'string' ? li : li.join(' ')); };
+      var blockShown = function(b){ return typeof b === 'string' ? shown(b) : !!(b && b.list && b.list.some(liShown)); };
       var textBlock = function(b, i){
+        if (!blockShown(b)) return null;
         if (typeof b === 'string') return <p key={i}><Ph text={b} /></p>;
         if (b.list) return (
-          <ul key={i}>{b.list.map(function(li, j){
+          <ul key={i}>{b.list.filter(liShown).map(function(li, j){
             return typeof li === 'string' ? <li key={j}><Ph text={li} /></li> : <li key={j}><b>{li[0]}</b> <Ph text={li[1]} /></li>;
           })}</ul>
         );
@@ -227,7 +232,7 @@ export default function ProjectView({ n, title, H, titleId, titleRef, sectionId,
       /* with its own Overview, a study's opening paragraphs lead What I did instead */
       var introToDid = parts.overview && pst.intro && pst.intro.length ? pst.intro : [];
       var accordion = [
-        { key:'overview', title:'Overview', body:<>
+        { key:'overview', title:'Overview', has:overview.some(blockShown) || det.rest.length > 0, body:<>
             {overview.map(textBlock)}
             {det.rest.length > 0 && (
               <dl className="pj-more">{det.rest.map(function(f){
@@ -236,29 +241,37 @@ export default function ProjectView({ n, title, H, titleId, titleRef, sectionId,
               })}</dl>
             )}
           </> },
-        { key:'challenge', title:'The challenge', body:<>{many_(parts.challenge || pbr.question || '[The challenge: what they needed]').map(textBlock)}</> },
-        { key:'did', title:'What I did', body: parts.did ? <>
+        { key:'challenge', title:'The challenge', has:many_(parts.challenge || pbr.question || '[The challenge: what they needed]').some(blockShown),
+          body:<>{many_(parts.challenge || pbr.question || '[The challenge: what they needed]').map(textBlock)}</> },
+        { key:'did', title:'What I did',
+          has: secs.length > 0 || introToDid.some(blockShown) || (parts.did ? many_(parts.did).some(blockShown)
+            : (shown(pbr.approach || '[What I did]') || (pbr.points || []).some(shown))),
+          body: parts.did ? <>
             {many_(parts.did).map(textBlock)}
             {introToDid.map(function(t, i){ return textBlock(t, 'i' + i); })}
             {secs}
           </> : <>
-            {pbr.approach ? <p><Ph text={pbr.approach} /></p> : (!secs.length && !(pbr.points || []).length && <p><Ph text="[What I did]" /></p>)}
-            {(pbr.points || []).length > 0 && <ul>{pbr.points.map(function(t, i){ return <li key={i}><Ph text={t} /></li>; })}</ul>}
+            {pbr.approach ? shown(pbr.approach) && <p><Ph text={pbr.approach} /></p> : (!secs.length && !(pbr.points || []).length && shown('[What I did]') && <p><Ph text="[What I did]" /></p>)}
+            {(pbr.points || []).some(shown) && <ul>{pbr.points.filter(shown).map(function(t, i){ return <li key={i}><Ph text={t} /></li>; })}</ul>}
             {introToDid.map(function(t, i){ return textBlock(t, 'i' + i); })}
             {secs}
           </> },
-        { key:'outcome', title:'Outcome', body:<>{many_(parts.outcome || pbr.impact || '[Outcome: what changed]').map(textBlock)}</> }
+        { key:'outcome', title:'Outcome', has:many_(parts.outcome || pbr.impact || '[Outcome: what changed]').some(blockShown),
+          body:<>{many_(parts.outcome || pbr.impact || '[Outcome: what changed]').map(textBlock)}</> }
       ];
       /* a page's own `accordion` [{ title, body:[lines and { list }] }] replaces the four sections (UofM Flint) */
       if (p.accordion) accordion = p.accordion.map(function(a, i){
-        return { key:'a' + i, title:a.title, body:<>{many_(a.body).map(textBlock)}</> };
+        return { key:'a' + i, title:a.title, has:many_(a.body).some(blockShown), body:<>{many_(a.body).map(textBlock)}</> };
       });
+      /* a section with nothing left to show (every line a hidden placeholder) does not show */
+      accordion = accordion.filter(function(a){ return a.has !== false; });
       /* the right column: every picture, then any picture still to come */
       var slots = [];
       (pst.sections || []).forEach(function(sec){ (sec.body || []).forEach(function(b){ if (b && bracketed(b.image)) slots.push(b.image); }); });
       if (bracketed(pst.hero)) slots.unshift(pst.hero);
+      if (HIDE_PH) slots = [];
       var visit = n.id === 'wesson' && live;
-      var others = p.buttons ? [] : (pst.actions || []).concat(p.action ? [p.action] : []).filter(function(a){ return !(live && a.url === live.url) && !a.go; });
+      var others = p.buttons ? [] : (pst.actions || []).concat(p.action ? [p.action] : []).filter(function(a){ return !(live && a.url === live.url) && !a.go && (!HIDE_PH || ready(a.url)); });
       /* a page's own buttons (UofM Flint): a link opens in a new tab, `go` opens a place on the site, and a link that is
          not in yet says "Coming soon" and does nothing */
       var button = function(b){
@@ -278,12 +291,12 @@ export default function ProjectView({ n, title, H, titleId, titleRef, sectionId,
           {live && <a className="pj-live" href={live.url} target="_blank" rel="noopener noreferrer" aria-label={'Visit the live site: ' + live.label}>{ARROW_OUT}</a>}
         </div>
         <div className="pj-details">
-          <dl>
+          {det.rows.length > 0 && <dl>
             {det.rows.map(function(r){ return <div key={r[0]}><dt>{r[0]}:</dt><dd><Ph text={r[1]} /></dd></div>; })}
-          </dl>
+          </dl>}
           {p.tags && p.tags[0] && <span className="pj-pill">{p.tags[0]}</span>}
         </div>
-        <div className="pj-acc">
+        {accordion.length > 0 && <div className="pj-acc">
           {accordion.map(function(a, i){
             var on = openSec === i, id = 'pj-' + n.id + '-' + a.key;
             return (
@@ -299,10 +312,10 @@ export default function ProjectView({ n, title, H, titleId, titleRef, sectionId,
               </div>
             );
           })}
-        </div>
+        </div>}
         <div className="pj-cta">
           {/* the way in, in Scott's words, when the page has one (First Fire, Dirt Rich) */}
-          {p.wayIn && <p className="pj-way"><Ph text={p.wayIn} /></p>}
+          {p.wayIn && shown(p.wayIn) && <p className="pj-way"><Ph text={p.wayIn} /></p>}
           {p.buttons ? <div className="pj-buttons">{p.buttons.map(button)}</div> : visit
             ? <a className="chip-btn solid" href={live.url} target="_blank" rel="noopener noreferrer">Visit Wessonart.com ↗</a>
             : <button type="button" className="chip-btn solid" onClick={function(){ onAction({ go:'studio', start:'project' }); }}>Need something like this? Let’s talk.</button>}
@@ -340,7 +353,7 @@ export default function ProjectView({ n, title, H, titleId, titleRef, sectionId,
           );
         })}
         {!p.column && slots.map(function(t){ return <div className="pj-pic pj-slot" key={t}><span className="ph">{t}</span></div>; })}
-        {!p.column && !pics.length && !slots.length && <div className="pj-pic pj-slot"><span className="ph">[Images: the project's pictures]</span></div>}
+        {!HIDE_PH && !p.column && !pics.length && !slots.length && <div className="pj-pic pj-slot"><span className="ph">[Images: the project's pictures]</span></div>}
       </div>
       {turns && <div className="pj-turn-narrow">{turns}</div>}
     </div>
