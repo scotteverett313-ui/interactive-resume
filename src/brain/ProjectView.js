@@ -177,6 +177,33 @@ function GuideInside({ g }){
      turns        Prev / Next Project, or nothing
      onAction(action), onGoToNode(node)
      reduce       reduced motion: the pictures are simply there */
+/* Keep a heading where it is on screen while the accordion opens and closes around it (Dec 20, Scott: "when
+   accordions open can the screen stay at the first line"). Opening one section closes the one above it, which
+   pulled the clicked heading up and made the visitor look for it again. For as long as the panels slide (.45s),
+   whatever is scrolling is nudged by however far the heading has moved, so it stays put. A wheel, touch or key
+   from the visitor hands the scrolling straight back to them. */
+function scrollerOf(el){
+  for (var p = el.parentElement; p; p = p.parentElement){
+    var oy = getComputedStyle(p).overflowY;
+    if ((oy === 'auto' || oy === 'scroll') && p.scrollHeight > p.clientHeight) return p;
+  }
+  return document.scrollingElement || document.documentElement;
+}
+function holdInPlace(el, ms){
+  var sc = scrollerOf(el), top = el.getBoundingClientRect().top, t0 = performance.now(), stop = false;
+  function quit(){ stop = true; }
+  var evs = ['wheel', 'touchstart', 'keydown'];
+  evs.forEach(function(e){ window.addEventListener(e, quit, { passive:true, once:true }); });
+  function step(now){
+    if (stop) return;
+    var d = el.getBoundingClientRect().top - top;
+    if (Math.abs(d) > .5) sc.scrollTop += d;
+    if (now - t0 < ms) requestAnimationFrame(step);
+    else evs.forEach(function(e){ window.removeEventListener(e, quit); });
+  }
+  requestAnimationFrame(step);
+}
+
 export default function ProjectView({ n, title, H, titleId, titleRef, sectionId, className, rootRef, pics, onOpenPic, turns, onAction, onGoToNode, reduce }){
   H = H || 'h1';
   /* the accordion's and Go deeper's headings sit one level under the title */
@@ -302,7 +329,7 @@ export default function ProjectView({ n, title, H, titleId, titleRef, sectionId,
             return (
               <div className={'pj-item' + (on ? ' open' : '')} key={a.key}>
                 <Sub className="pj-acc-h">
-                  <button type="button" aria-expanded={on} aria-controls={id} id={id + '-h'} onClick={function(){ setOpenSec(on ? -1 : i); }}>
+                  <button type="button" aria-expanded={on} aria-controls={id} id={id + '-h'} onClick={function(e){ holdInPlace(e.currentTarget, reduce ? 80 : 560); setOpenSec(on ? -1 : i); }}>
                     <span>{a.title}</span>{CHEVRON}
                   </button>
                 </Sub>

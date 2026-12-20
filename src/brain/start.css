@@ -26,10 +26,12 @@
 #startFlow .sf-side{position:sticky;top:0;height:100vh;height:100dvh;background:var(--panel);border-right:var(--line);
   display:grid;place-items:end center;overflow:hidden;transition:background-color .35s ease;
   background-image:radial-gradient(rgba(40,40,42,.16) 1.4px,transparent 1.6px);background-size:22px 22px}
-#startFlow .sf-pose{grid-area:1/1;width:auto;height:min(76vh,560px);max-width:92%;object-fit:contain;object-position:bottom;
+/* Scott (Dec 20): "can the character be larger, occupy more space". He stands the full height of the panel now,
+   head near the top, feet on the bottom edge (was at most 560px tall) */
+#startFlow .sf-pose{grid-area:1/1;width:auto;height:calc(100vh - 28px);height:calc(100dvh - 28px);max-width:96%;object-fit:contain;object-position:bottom;
   opacity:0;margin-bottom:-2px;pointer-events:none;user-select:none;
   filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(5px 6px 0 rgba(40,40,42,.35))}
-#startFlow .sf-pose.p-coffee{height:min(56vh,420px);margin-bottom:6vh}
+#startFlow .sf-pose.p-coffee{height:min(74vh,760px);margin-bottom:6vh}
 #startFlow .sf-pose.on{opacity:1;animation:sf-pop .45s cubic-bezier(.3,1.5,.5,1) both}
 #startFlow .sf-pose.on.still{animation:none}
 @keyframes sf-pop{from{transform:translateY(24px) scale(.94)}to{transform:none}}
@@ -137,9 +139,10 @@
 /* ---- phones and narrow windows: Scott in a band along the top ---- */
 @media (max-width:760px){
   #startFlow{grid-template-columns:minmax(0,1fr)}
-  #startFlow .sf-side{position:relative;height:150px;border-right:0;border-bottom:var(--line);place-items:start center}
-  #startFlow .sf-pose,#startFlow .sf-pose.p-coffee{height:250px;margin:16px 0 0;object-position:top}
-  #startFlow .sf-main{min-height:calc(100vh - 150px);min-height:calc(100dvh - 150px);padding-top:16px}
+  /* a taller band and a bigger Scott in it: head to waist (Dec 20) */
+  #startFlow .sf-side{position:relative;height:200px;border-right:0;border-bottom:var(--line);place-items:start center}
+  #startFlow .sf-pose,#startFlow .sf-pose.p-coffee{height:420px;max-width:none;margin:14px 0 0;object-position:top}
+  #startFlow .sf-main{min-height:calc(100vh - 200px);min-height:calc(100dvh - 200px);padding-top:16px}
   #startFlow .sf-ways{grid-template-columns:minmax(0,1fr);gap:12px}
   #startFlow .sf-way{padding:24px 44px 16px 16px}
   #startFlow .sf-way b{font-size:18px}
