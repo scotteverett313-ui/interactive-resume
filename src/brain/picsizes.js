@@ -2,6 +2,7 @@
    or changing pictures (node scripts/picsizes.js). Do not edit by hand. */
 export const PIC_SIZES = {
   "/proof/aadl-bicentennial.webp":[1600,988],
+  "/proof/about/scott-drawn.webp":[1153,1153],
   "/proof/about/scott.webp":[1080,1350],
   "/proof/civilla-journey-maps.webp":[1206,1600],
   "/proof/civilla-mobile-prototypes.webp":[1080,1080],
@@ -124,6 +125,7 @@ export const PIC_SIZES = {
   "/proof/teach/teach-critique.webp":[1600,900],
   "/proof/teach/teach-sketching.webp":[1254,1254],
   "/proof/teach/teach-whiteboard.webp":[1254,1254],
+  "/proof/teach/uofm-flint-logo.webp":[320,320],
   "/proof/this-site/1.webp":[1440,900],
   "/proof/this-site/2.webp":[1440,900],
   "/proof/vaultmark/study/02-intake-workflow.webp":[1280,900],

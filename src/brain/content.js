@@ -1208,15 +1208,16 @@ export const ABOUT = { id:'about', label:'About', outside:true,
     lede:'[One line: who I am]',
     story:`I'm a designer from Detroit. It started with my mom noticing I could draw, and that led me through art classes in Arizona to an $80K scholarship at the College for Creative Studies. I came for illustration and left as a designer. Since then I've designed smart-home apps at iRule, done design research for the State of Michigan at Civilla, and taught seven courses at UofM Flint. Now I run SE|Design, an on-demand studio for small businesses, nonprofits, and entrepreneurs here in Detroit, and I still draw as Wesson. [One line: what I'm looking for next]`,
     tags:['Illustration','Graphic Design','UX/UI','Teaching'],
-    image:'/proof/about/scott.webp',
-    /* where the crop centers: on his face, cap and all (Dec 19) */
-    focus:'48% 22%',
+    /* Scott's drawn headshot on the Teach blue leads the page (Dec 20); his photo sits in About me below */
+    image:'/proof/about/scott-drawn.webp',
+    /* where the crop sits: the top, so the cap is never cut (the drawing is square, the frame is wider) */
+    focus:'50% 0%',
     proof:'Scott Everett',
     study:{
       sub:'Where I come from, and how I trained.',
       actions:[{ label:'Download resume', url:'/cv/scott-everett-resume.pdf' }],
       sections:[
-        { title:'About me', fold:true, body:[{ image:'[Image: a new photo of Scott for the About page]' }, `I'm a designer from Detroit. It started with my mom noticing I could draw, and that led me through art classes in Arizona to an $80K scholarship at the College for Creative Studies. I came for illustration and left as a designer. Since then I've designed smart-home apps at iRule, done design research for the State of Michigan at Civilla, and taught seven courses at UofM Flint. Now I run SE|Design, an on-demand studio for small businesses, nonprofits, and entrepreneurs here in Detroit, and I still draw as Wesson.`, `[One line: what I'm looking for next]`] },
+        { title:'About me', fold:true, body:[{ image:'/proof/about/scott.webp', caption:'Scott Everett', alt:'A photo of Scott Everett in a Detroit cap, glasses and a white hoodie' }, `I'm a designer from Detroit. It started with my mom noticing I could draw, and that led me through art classes in Arizona to an $80K scholarship at the College for Creative Studies. I came for illustration and left as a designer. Since then I've designed smart-home apps at iRule, done design research for the State of Michigan at Civilla, and taught seven courses at UofM Flint. Now I run SE|Design, an on-demand studio for small businesses, nonprofits, and entrepreneurs here in Detroit, and I still draw as Wesson.`, `[One line: what I'm looking for next]`] },
         { title:'Where it started', fold:true, body:['It started in Detroit with my mom noticing I could draw. That turned into art classes, then custom pieces for family. After we moved to Arizona I took AP Studio Art at Chandler High and figure drawing at Maricopa Community College, which led to an $80K scholarship to CCS.', { list:['Art classes, then custom art for family','AP Studio Art at Chandler High School','Figure drawing at Maricopa Community College','$80K scholarship to the College for Creative Studies'] }] },
         { title:'College for Creative Studies', fold:true, body:['Came for illustration, left as a designer.', 'I started in illustration but quickly found interest in other facets of design: graphic design, typography, package design, and UI/UX. I built my own mix of illustration, package design, and graphic design.'] },
         { title:'SACI Florence, Italy', fold:true, body:['Three months studying abroad at SACI International in Florence, Italy.', '[What the three months were like]', { list:['Graphic design',"Children's book illustration",'Sculpture'] },
