@@ -1,4 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { FRONT, FRONT_DOOR, BYID, CURIO_ROOT, CURIO_PARKED, ABOUT } from './content';
 import { GRID, leadOf } from './WorkScroll';
 import { thumbOf, fullOnError } from './gallery';
@@ -8,6 +10,8 @@ import { SOCIALS } from './studio';
 import { CONTACT_EMAIL } from '../emailConfig';
 import scottBust from './art/scott-bust.webp';
 import scottCoffee from './art/scott-sitting-coffee-pad.webp';
+import scottThumbs from './art/scott-thumbs-up-pad.webp';
+import scottHeart from './art/scott-heart-pad.webp';
 import stickerCup from './art/coffee/sticker-cup.webp';
 import stickerComputer from './art/coffee/sticker-computer.webp';
 import stickerStylus from './art/coffee/sticker-stylus.webp';
@@ -31,6 +35,11 @@ import { shown } from './placeholders';
      onIndex:  Just the work
      onServices: Services */
 export { FRONT_DOOR };
+
+gsap.registerPlugin(ScrollTrigger);
+
+/* Scott's heart beside Build with me: parked, not deleted (true brings it back) */
+var BUILD_HEART = false;
 
 var ART = { cup:stickerCup, computer:stickerComputer, stylus:stickerStylus, papers:stickerPapers };
 var LINKEDIN = SOCIALS.filter(function(s){ return s.label === 'LinkedIn'; })[0];
@@ -153,7 +162,7 @@ export default function FrontDoor({ reduce, onGo, onStart, onIndex, onServices, 
      the work cards, Teach from the left and Build from the right, the kind words, the footer (none under reduced motion) */
   useEffect(function(){
     var el = ref.current; if (!el) return undefined;
-    var items = [].slice.call(el.querySelectorAll('.fd-rise'));
+    var items = [].slice.call(el.querySelectorAll('.fd-rise, .fd-pop'));
     if (reduce || !('IntersectionObserver' in window)){ items.forEach(function(x){ x.classList.add('in'); }); return undefined; }
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
@@ -161,6 +170,102 @@ export default function FrontDoor({ reduce, onGo, onStart, onIndex, onServices, 
     items.forEach(function(x){ io.observe(x); });
     return function(){ io.disconnect(); };
   }, [reduce]);
+
+  /* The work runs sideways (Dec 20, Scott: "scroll horizontally through the work then back vertically when visitors
+     scroll down the home page"). When the work section reaches the menu bar it holds still, and scrolling down
+     slides the cards right to left; Scott's thumbs-up and See all the work wait at the end, then the page carries on
+     down. Home scrolls inside #frontDoor, not the window, so that is the scroller. Under reduced motion none of
+     this runs: the cards stay in their grid (front.css only lays them in a row while .fd-run-on is set). */
+  useEffect(function(){
+    var el = ref.current; if (!el || reduce) return undefined;
+    var section = el.querySelector('.fd-work'), inner = el.querySelector('.fd-work-in'), pins = el.querySelector('.fd-pins'), nav = el.querySelector('.site-nav');
+    if (!section || !inner || !pins) return undefined;
+    var mm = gsap.matchMedia(), cleanups = [];
+    mm.add('(prefers-reduced-motion: no-preference)', function(){
+      section.classList.add('fd-run-on');
+      function navH(){ return nav ? nav.offsetHeight : 0; }
+      /* how far the row has to travel so its last item ends at the right edge */
+      function distance(){ return Math.max(0, pins.scrollWidth - inner.clientWidth); }
+      /* The browser holds it, not the script (Scott on the preview: "shakes up and down like an earthquake"). The
+         section is made taller by the row's travel (--run) and its inside is position:sticky under the menu bar, so
+         it stays put however fast a finger scrolls; the scroll only drives how far the row has slid. */
+      function setRun(){ section.style.setProperty('--run', distance() + 'px'); }
+      setRun();
+      ScrollTrigger.addEventListener('refreshInit', setRun);
+      var tween = gsap.to(pins, {
+        x:function(){ return -distance(); }, ease:'none',
+        scrollTrigger:{ scroller:el, trigger:section, scrub:0.5, invalidateOnRefresh:true,
+          start:function(){ return 'top ' + navH(); }, end:function(){ return '+=' + distance(); } }
+      });
+      var st = tween.scrollTrigger;
+
+      /* sections hand off: What I make starts in the hero's gold and turns cream as it comes up; the work's white
+         starts cream (scrubbed with the scroll, so scrolling back up runs it back) */
+      var CREAM = '#FFF7E3', GOLD = '#F2C031';
+      var make = el.querySelector('.fd-make');
+      if (make) gsap.fromTo(make, { backgroundColor:GOLD }, { backgroundColor:CREAM, ease:'none',
+        scrollTrigger:{ scroller:el, trigger:make, start:'top bottom', end:'top 35%', scrub:true } });
+      gsap.fromTo(section, { backgroundColor:CREAM }, { backgroundColor:'#FFFFFF', ease:'none', immediateRender:false,
+        scrollTrigger:{ scroller:el, trigger:section, start:'top bottom', end:'top 40%', scrub:true } });
+
+      /* the ticker follows the scroll: faster while scrolling, backward while scrolling up, then settles to its
+         usual speed in the direction last scrolled */
+      var run = el.querySelector('.fd-ticker-run');
+      var anim = run && run.getAnimations ? run.getAnimations()[0] : null;
+      var speed = { r:1 };
+      if (anim){
+        var dir = 1, loop = Number(anim.effect.getTiming().duration) || 36000;
+        /* running backward from the start would reach 0 and stop; every loop looks the same, so start far in */
+        anim.currentTime = loop * 1000;
+        var apply = function(){
+          if (speed.r < 0 && anim.currentTime < loop * 2) anim.currentTime += loop * 500;
+          anim.playbackRate = speed.r;
+        };
+        ScrollTrigger.create({ scroller:el, start:0, end:'max', onUpdate:function(self){
+          var v = self.getVelocity(); if (!v) return;
+          dir = v < 0 ? -1 : 1;
+          gsap.to(speed, { r:dir * (1 + Math.min(Math.abs(v) / 500, 4)), duration:0.25, overwrite:true, onUpdate:apply,
+            onComplete:function(){ gsap.to(speed, { r:dir, duration:1.2, ease:'power2.out', onUpdate:apply }); } });
+        } });
+      }
+      /* tabbing to a card that is off to the side scrolls to where it is on screen. Only for the keyboard: a mouse or
+         finger focuses the card as it presses, and moving the page then would lose the click */
+      var byPointer = false, pointerTimer = 0;
+      function onPointer(){ byPointer = true; clearTimeout(pointerTimer); pointerTimer = setTimeout(function(){ byPointer = false; }, 800); }
+      function onFocus(e){
+        if (byPointer) return;
+        var li = e.target.closest && e.target.closest('.fd-pins > li'); if (!li || !distance()) return;
+        /* the browser may scroll the section sideways to show the card (now, and again just after focus); the run does that instead */
+        inner.scrollLeft = 0;
+        requestAnimationFrame(function(){ inner.scrollLeft = 0; });
+        var want = li.offsetLeft + li.offsetWidth / 2 - section.clientWidth / 2;
+        var p = Math.min(1, Math.max(0, want / distance()));
+        el.scrollTop = st.start + p * (st.end - st.start);
+      }
+      pins.addEventListener('focusin', onFocus);
+      pins.addEventListener('pointerdown', onPointer);
+      /* fonts and pictures above change where the section starts */
+      function refresh(){ ScrollTrigger.refresh(); }
+      window.addEventListener('load', refresh);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
+      return function(){
+        pins.removeEventListener('focusin', onFocus);
+        pins.removeEventListener('pointerdown', onPointer);
+        clearTimeout(pointerTimer);
+        gsap.killTweensOf(speed);
+        window.removeEventListener('load', refresh);
+        ScrollTrigger.removeEventListener('refreshInit', setRun);
+        section.style.removeProperty('--run');
+        section.classList.remove('fd-run-on');
+        if (anim) anim.playbackRate = 1;
+      };
+    });
+    cleanups.push(function(){ mm.revert(); });
+    return function(){ cleanups.forEach(function(f){ f(); }); };
+  }, [reduce]);
+
+  /* coming back to Home from a page: measure again, the page may have changed size while covered */
+  useEffect(function(){ if (!covered && !reduce) ScrollTrigger.refresh(); }, [covered, reduce]);
 
   function go(where){
     if (where === 'start'){ onStart({ path:null }); return; }
@@ -245,7 +350,7 @@ export default function FrontDoor({ reduce, onGo, onStart, onIndex, onServices, 
         </section>
 
         {/* 4. the work: the first cards from Just the work, pinned up */}
-        <section className="fd-work" aria-labelledby="fdWorkTitle">
+        <section className="fd-work" aria-labelledby="fdWorkTitle"><div className="fd-work-in">
           <h2 id="fdWorkTitle" className="fd-h fd-rise">{FRONT.work.title}</h2>
           <ul className="fd-pins">
             {cards.map(function(n, i){
@@ -261,11 +366,16 @@ export default function FrontDoor({ reduce, onGo, onStart, onIndex, onServices, 
                 </li>
               );
             })}
+            {/* the end of the sideways run: Scott's thumbs-up and the way to every project (only while the run is on) */}
+            <li className="fd-run-end" aria-hidden={reduce ? 'true' : undefined}>
+              <img className="fd-pop" src={scottThumbs} alt="" loading="lazy" />
+              <a className="fd-btn coral" href={INDEX_PATH} onClick={onPlainClick(onIndex)} tabIndex={reduce ? -1 : undefined}>{FRONT.work.more} →</a>
+            </li>
           </ul>
           <p className="fd-center">
             <a className="fd-btn" href={INDEX_PATH} onClick={onPlainClick(onIndex)}>{FRONT.work.more} →</a>
           </p>
-        </section>
+        </div></section>
 
         {/* 5. Teach and Build, side by side */}
         <section className="fd-halves" aria-label="Teach and Build">
@@ -297,7 +407,14 @@ export default function FrontDoor({ reduce, onGo, onStart, onIndex, onServices, 
                 );
               })}
             </ul>
-            <button type="button" className="fd-btn" onClick={function(){ onStart({ path:'partner' }); }}>{FRONT.build.button}</button>
+            {/* Build with me opens the partner path, which already shows Scott's heart. The heart beside the button is
+               parked (Scott, Dec 20: "Dont like the little character on the build section"); BUILD_HEART brings it back */}
+            {BUILD_HEART
+              ? <div className="fd-half-end">
+                  <button type="button" className="fd-btn" onClick={function(){ onStart({ path:'partner' }); }}>{FRONT.build.button}</button>
+                  <img className="fd-me-heart fd-pop" src={scottHeart} alt="" loading="lazy" />
+                </div>
+              : <button type="button" className="fd-btn" onClick={function(){ onStart({ path:'partner' }); }}>{FRONT.build.button}</button>}
           </div>
         </section>
 
@@ -336,8 +453,8 @@ export default function FrontDoor({ reduce, onGo, onStart, onIndex, onServices, 
             <li><a href={'mailto:' + CONTACT_EMAIL}>{CONTACT_EMAIL}</a></li>
           </ul>
         </div>
-        <div className="fd-foot-me fd-rise fd-from-right">
-          <img src={scottCoffee} alt="Scott, drawn as a character, sitting with a coffee" loading="lazy" />
+        <div className="fd-foot-me">
+          <img className="fd-pop" src={scottCoffee} alt="Scott, drawn as a character, sitting with a coffee" loading="lazy" />
           <span className="fd-note">{FRONT.footer.thanks}</span>
         </div>
       </footer>

@@ -164,7 +164,7 @@
 
 /* sections */
 #frontDoor main>section{padding:clamp(56px,8vw,100px) 16px}
-#frontDoor main>section>.fd-h,#frontDoor .fd-center{display:block;max-width:1200px;margin-left:auto;margin-right:auto}
+#frontDoor main>section>.fd-h,#frontDoor .fd-work-in>.fd-h,#frontDoor .fd-center{display:block;max-width:1200px;margin-left:auto;margin-right:auto}
 #frontDoor .fd-center{text-align:center;margin-top:44px}
 #frontDoor .fd-underline{position:absolute;left:0;bottom:-16px;width:min(100%,340px);height:16px;fill:none;stroke:var(--coral);stroke-width:5;stroke-linecap:round}
 
@@ -221,6 +221,40 @@
 #frontDoor .fd-pin-part{align-self:flex-start;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
   padding:3px 9px;border:2px solid var(--char);border-radius:999px;background:var(--cream)}
 
+/* the sideways run (FrontDoor.js): only while .fd-run-on is set, so reduced motion keeps the grid above.
+   The section is one screen plus the row's travel (--run) tall; its inside sticks under the menu bar (the browser
+   holds it, so it can't shake) while the row slides left. */
+#frontDoor .fd-run-end{display:none}
+#frontDoor main>section.fd-work.fd-run-on{padding:0;height:calc(100vh - var(--nav-h,68px) + var(--run,0px));height:calc(100svh - var(--nav-h,68px) + var(--run,0px))}
+#frontDoor .fd-run-on .fd-work-in{position:sticky;top:var(--nav-h,68px);height:calc(100vh - var(--nav-h,68px));height:calc(100svh - var(--nav-h,68px));
+  padding:clamp(28px,5vh,64px) 16px 0;padding-top:clamp(28px,5svh,64px);
+  overflow:hidden;overflow:clip;display:flex;flex-direction:column;justify-content:center;justify-content:safe center}
+#frontDoor .fd-run-on .fd-work-in>.fd-h{flex:none;align-self:center;width:min(1200px,100%);display:block;margin-left:auto;margin-right:auto}
+#frontDoor .fd-run-on .fd-pins{display:flex;flex-wrap:nowrap;align-items:center;gap:clamp(22px,3vw,40px);width:max-content;max-width:none;
+  margin:clamp(8px,2vh,28px) 0 0;margin:clamp(8px,2svh,28px) 0 0;padding:24px max(16px,6vw) 24px max(16px,calc((100vw - 1200px) / 2));flex:none;will-change:transform}
+#frontDoor .fd-run-on .fd-pins>li{flex:0 0 clamp(230px,min(24vw,42vh),330px);flex:0 0 clamp(230px,min(24vw,42svh),330px)}
+#frontDoor .fd-run-on .fd-pins>li.fd-run-end{display:flex;flex:0 0 auto;flex-direction:column;align-items:center;gap:14px;padding-left:12px}
+#frontDoor .fd-run-end img{height:clamp(220px,min(52vh,40vw),420px);height:clamp(220px,min(52svh,40vw),420px);width:auto;
+  filter:drop-shadow(4px 5px 0 rgba(40,40,42,.3))}
+#frontDoor .fd-run-on .fd-center{display:none}
+@media (max-width:640px){
+  #frontDoor .fd-run-on .fd-pins>li{flex-basis:min(74vw,300px)}
+  #frontDoor .fd-run-end img{height:min(44vh,320px);height:min(44svh,320px)}
+}
+/* short screens (a phone on its side, a small laptop window): smaller heading, cards and Scott, so all of it fits */
+@media (max-height:560px){
+  #frontDoor .fd-run-on .fd-work-in{padding-top:10px}
+  #frontDoor .fd-run-on .fd-work-in>.fd-h{font-size:30px}
+  #frontDoor .fd-run-on .fd-pins{margin-top:4px;padding-top:12px;padding-bottom:8px}
+  #frontDoor .fd-run-on .fd-pins>li{flex-basis:150px}
+  #frontDoor .fd-run-on .fd-pin-name{font-size:22px}
+  #frontDoor .fd-run-end img{height:150px}
+}
+
+/* Scott pops in: from small, with a little overshoot (the thumbs-up, the heart by Build, the coffee in the footer) */
+#frontDoor .fd-pop{scale:.55;opacity:0;transform-origin:50% 90%;transition:scale .55s cubic-bezier(.3,1.6,.5,1),opacity .25s ease}
+#frontDoor .fd-pop.in{scale:1;opacity:1}
+
 /* ---- 5. Teach and Build ---- */
 #frontDoor main>section.fd-halves{padding:0;display:grid;grid-template-columns:1fr 1fr;overflow-x:clip}
 #frontDoor .fd-half{padding:clamp(48px,7vw,90px) clamp(16px,5vw,64px);color:#fff;display:flex;flex-direction:column;align-items:flex-start;gap:22px}
@@ -241,6 +275,15 @@
 #frontDoor .fd-build-pic img{width:100%;height:100%;object-fit:cover}
 #frontDoor .fd-build-name{font-family:var(--hand);font-weight:700;font-size:30px;line-height:1;margin-top:4px}
 #frontDoor .fd-build-line{font-size:15px;line-height:1.35}
+/* Build's button with Scott's heart beside it */
+#frontDoor .fd-half-end{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;width:100%}
+#frontDoor .fd-half-end .fd-btn{flex:0 1 auto}
+@media (max-width:640px){
+  #frontDoor .fd-half-end{align-items:flex-end}
+  #frontDoor .fd-half-end .fd-btn{flex:1 1 auto;width:auto;align-self:flex-end}
+}
+#frontDoor .fd-me-heart{flex:none;height:clamp(150px,16vw,230px);width:auto;margin-bottom:-6px;
+  filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(5px 6px 0 rgba(40,40,42,.35))}
 @media (max-width:760px){
   #frontDoor main>section.fd-halves{grid-template-columns:1fr}
   #frontDoor .fd-half+.fd-half{border-left:0;border-top:var(--line)}
@@ -278,6 +321,7 @@
 @media (prefers-reduced-motion:reduce){
   #frontDoor .fd-rise,#frontDoor .fd-rise.fd-from-left,#frontDoor .fd-rise.fd-from-right{opacity:1;transform:none;transition:none}
   #frontDoor .fd-pins>li{transform:rotate(var(--tilt))}
+  #frontDoor .fd-pop{scale:1;opacity:1;transition:none}
   #frontDoor .fd-sticker img{animation:none !important}
   #frontDoor .fd-say-line{animation:none}
   #frontDoor .fd-say{transition:none}
