@@ -23,7 +23,8 @@ import { TRIES, readTries, saveTries, hidePanel } from './tries';
 import WorkScroll from './WorkScroll';
 /* IndexPage.js (the five tiles Just the work showed before Nov 30) is parked, not deleted */
 import Splash, { wantSplash } from './Splash';
-import { pathFor, parsePath, titleFor, settle, sheetFor, lineOf, workSheetFor } from './routes';
+import { pathFor, parsePath, nameFor, settle, sheetFor, lineOf, workSheetFor } from './routes';
+import { applySeo, SITE_NAME } from './seo';
 import { PALETTES, paletteVars } from './palettes';
 import ThemeToggle, { readThemeChoice, saveThemeChoice, THEME_TOGGLE_PARKED } from './ThemeToggle';
 import { STATUS } from './studio';
@@ -37,7 +38,8 @@ import LogoSplash from './LogoSplash';
 import './brain.css';
 import './restyle.css';
 
-var SITE = "Inside Scott's Brain";
+/* the end of every tab title (SEO pass, Dec 20: was "Inside Scott's Brain"); titles and descriptions are set in seo.js */
+var SITE = SITE_NAME;
 function isHome(v){ return v.stack.length === 1 && !v.pageNode && !v.sheet; }
 
 /* Owns the pieces of state the brain has:
@@ -120,7 +122,8 @@ export default function BrainExperience(){
   useEffect(function(){
     if (location.pathname !== path) navigate(path, { replace: !syncedRef.current });
     syncedRef.current = true;
-    document.title = titleFor({ stack:stack, pageNode:page.node, sheet:sheet }, SITE);
+    var view = { stack:stack, pageNode:page.node, sheet:sheet };
+    applySeo(view, nameFor(view), path);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [path]);
   /* the address changed on its own (Back, Forward): show what it points at */
@@ -457,7 +460,7 @@ export default function BrainExperience(){
           )}
           </>}
           {FRONT_DOOR && <LogoSplash />}
-          {front && <FrontDoor reduce={reduce} onGo={goToNode} onStart={startSomething} onIndex={openIndex} onServices={openServices} />}
+          {front && <FrontDoor reduce={reduce} covered={covered} onGo={goToNode} onStart={startSomething} onIndex={openIndex} onServices={openServices} />}
           {/* the one menu over every page and full-screen page (Start something has its own Close) */}
           {FRONT_DOOR && (page.node || (sheet && sheet.type !== 'start')) && (
             <SiteNav fixed current={navCurrent}

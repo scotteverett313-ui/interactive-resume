@@ -144,8 +144,10 @@ function Underline(){
   );
 }
 
-export default function FrontDoor({ reduce, onGo, onStart, onIndex, onServices }){
+export default function FrontDoor({ reduce, onGo, onStart, onIndex, onServices, covered }){
   var ref = useRef(null);
+  /* Home's title is the page's main heading only while nothing covers it (see the h1 below) */
+  var TitleTag = covered ? 'div' : 'h1';
 
   /* section by section, things rise in as they come up the screen: each title, the tiles one after another,
      the work cards, Teach from the left and Build from the right, the kind words, the footer (none under reduced motion) */
@@ -183,7 +185,10 @@ export default function FrontDoor({ reduce, onGo, onStart, onIndex, onServices }
         {/* 1. the hero: the big hello, Scott waving in front of it, and stickers to pick up */}
         <section className="fd-hero" aria-labelledby="fdTitle">
           <div className="fd-hero-stage">
-            <h1 id="fdTitle" className="fd-giant">{FRONT.title}</h1>
+            {/* Home's one main heading; while a page covers Home it steps down to plain text, so that page's title is the
+              only main heading on screen (SEO pass, Dec 20). For screen readers and search it also says who this is,
+              in Scott's own words from About */}
+          <TitleTag id="fdTitle" className="fd-giant">{FRONT.title}<span className="sr-only"> I'm Scott Everett, a designer from Detroit.</span></TitleTag>
             <div className="fd-wave-wrap">
               {/* Scott (Dec 20): just a bust */}
               <img className="fd-wave" src={scottBust} alt="Scott, drawn as a character, waving" />
