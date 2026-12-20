@@ -175,19 +175,23 @@ export default function FrontDoor({ reduce, onGo, onStart, onIndex, onServices, 
      this runs: the cards stay in their grid (front.css only lays them in a row while .fd-run-on is set). */
   useEffect(function(){
     var el = ref.current; if (!el || reduce) return undefined;
-    var section = el.querySelector('.fd-work'), pins = el.querySelector('.fd-pins'), nav = el.querySelector('.site-nav');
-    if (!section || !pins) return undefined;
+    var section = el.querySelector('.fd-work'), inner = el.querySelector('.fd-work-in'), pins = el.querySelector('.fd-pins'), nav = el.querySelector('.site-nav');
+    if (!section || !inner || !pins) return undefined;
     var mm = gsap.matchMedia(), cleanups = [];
     mm.add('(prefers-reduced-motion: no-preference)', function(){
       section.classList.add('fd-run-on');
       function navH(){ return nav ? nav.offsetHeight : 0; }
       /* how far the row has to travel so its last item ends at the right edge */
-      function distance(){ return Math.max(0, pins.scrollWidth - section.clientWidth); }
+      function distance(){ return Math.max(0, pins.scrollWidth - inner.clientWidth); }
+      /* The browser holds it, not the script (Scott on the preview: "shakes up and down like an earthquake"). The
+         section is made taller by the row's travel (--run) and its inside is position:sticky under the menu bar, so
+         it stays put however fast a finger scrolls; the scroll only drives how far the row has slid. */
+      function setRun(){ section.style.setProperty('--run', distance() + 'px'); }
+      setRun();
+      ScrollTrigger.addEventListener('refreshInit', setRun);
       var tween = gsap.to(pins, {
         x:function(){ return -distance(); }, ease:'none',
-        /* the pin is moved back into place on each scroll (Home scrolls inside #frontDoor). A fixed pin would hold
-           steadier on phones, but the cards' rise-in never sees fixed cards come on screen, so they'd stay hidden */
-        scrollTrigger:{ scroller:el, trigger:section, pin:true, scrub:0.6, invalidateOnRefresh:true, anticipatePin:1,
+        scrollTrigger:{ scroller:el, trigger:section, scrub:0.5, invalidateOnRefresh:true,
           start:function(){ return 'top ' + navH(); }, end:function(){ return '+=' + distance(); } }
       });
       var st = tween.scrollTrigger;
@@ -229,8 +233,8 @@ export default function FrontDoor({ reduce, onGo, onStart, onIndex, onServices, 
         if (byPointer) return;
         var li = e.target.closest && e.target.closest('.fd-pins > li'); if (!li || !distance()) return;
         /* the browser may scroll the section sideways to show the card (now, and again just after focus); the run does that instead */
-        section.scrollLeft = 0;
-        requestAnimationFrame(function(){ section.scrollLeft = 0; });
+        inner.scrollLeft = 0;
+        requestAnimationFrame(function(){ inner.scrollLeft = 0; });
         var want = li.offsetLeft + li.offsetWidth / 2 - section.clientWidth / 2;
         var p = Math.min(1, Math.max(0, want / distance()));
         el.scrollTop = st.start + p * (st.end - st.start);
@@ -247,6 +251,8 @@ export default function FrontDoor({ reduce, onGo, onStart, onIndex, onServices, 
         clearTimeout(pointerTimer);
         gsap.killTweensOf(speed);
         window.removeEventListener('load', refresh);
+        ScrollTrigger.removeEventListener('refreshInit', setRun);
+        section.style.removeProperty('--run');
         section.classList.remove('fd-run-on');
         if (anim) anim.playbackRate = 1;
       };
@@ -341,7 +347,7 @@ export default function FrontDoor({ reduce, onGo, onStart, onIndex, onServices, 
         </section>
 
         {/* 4. the work: the first cards from Just the work, pinned up */}
-        <section className="fd-work" aria-labelledby="fdWorkTitle">
+        <section className="fd-work" aria-labelledby="fdWorkTitle"><div className="fd-work-in">
           <h2 id="fdWorkTitle" className="fd-h fd-rise">{FRONT.work.title}</h2>
           <ul className="fd-pins">
             {cards.map(function(n, i){
@@ -366,7 +372,7 @@ export default function FrontDoor({ reduce, onGo, onStart, onIndex, onServices, 
           <p className="fd-center">
             <a className="fd-btn" href={INDEX_PATH} onClick={onPlainClick(onIndex)}>{FRONT.work.more} →</a>
           </p>
-        </section>
+        </div></section>
 
         {/* 5. Teach and Build, side by side */}
         <section className="fd-halves" aria-label="Teach and Build">

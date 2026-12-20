@@ -164,7 +164,7 @@
 
 /* sections */
 #frontDoor main>section{padding:clamp(56px,8vw,100px) 16px}
-#frontDoor main>section>.fd-h,#frontDoor .fd-center{display:block;max-width:1200px;margin-left:auto;margin-right:auto}
+#frontDoor main>section>.fd-h,#frontDoor .fd-work-in>.fd-h,#frontDoor .fd-center{display:block;max-width:1200px;margin-left:auto;margin-right:auto}
 #frontDoor .fd-center{text-align:center;margin-top:44px}
 #frontDoor .fd-underline{position:absolute;left:0;bottom:-16px;width:min(100%,340px);height:16px;fill:none;stroke:var(--coral);stroke-width:5;stroke-linecap:round}
 
@@ -222,12 +222,14 @@
   padding:3px 9px;border:2px solid var(--char);border-radius:999px;background:var(--cream)}
 
 /* the sideways run (FrontDoor.js): only while .fd-run-on is set, so reduced motion keeps the grid above.
-   The section fills the screen under the menu bar and holds there while the row slides left. */
+   The section is one screen plus the row's travel (--run) tall; its inside sticks under the menu bar (the browser
+   holds it, so it can't shake) while the row slides left. */
 #frontDoor .fd-run-end{display:none}
-#frontDoor .fd-work.fd-run-on{height:calc(100vh - var(--nav-h,68px));height:calc(100svh - var(--nav-h,68px));
-  padding-top:clamp(28px,5vh,64px);padding-top:clamp(28px,5svh,64px);padding-bottom:0;
+#frontDoor main>section.fd-work.fd-run-on{padding:0;height:calc(100vh - var(--nav-h,68px) + var(--run,0px));height:calc(100svh - var(--nav-h,68px) + var(--run,0px))}
+#frontDoor .fd-run-on .fd-work-in{position:sticky;top:var(--nav-h,68px);height:calc(100vh - var(--nav-h,68px));height:calc(100svh - var(--nav-h,68px));
+  padding:clamp(28px,5vh,64px) 16px 0;padding-top:clamp(28px,5svh,64px);
   overflow:hidden;overflow:clip;display:flex;flex-direction:column;justify-content:center;justify-content:safe center}
-#frontDoor .fd-work.fd-run-on>.fd-h{flex:none;align-self:center;width:min(1200px,100%)}
+#frontDoor .fd-run-on .fd-work-in>.fd-h{flex:none;align-self:center;width:min(1200px,100%);display:block;margin-left:auto;margin-right:auto}
 #frontDoor .fd-run-on .fd-pins{display:flex;flex-wrap:nowrap;align-items:center;gap:clamp(22px,3vw,40px);width:max-content;max-width:none;
   margin:clamp(8px,2vh,28px) 0 0;margin:clamp(8px,2svh,28px) 0 0;padding:24px max(16px,6vw) 24px max(16px,calc((100vw - 1200px) / 2));flex:none;will-change:transform}
 #frontDoor .fd-run-on .fd-pins>li{flex:0 0 clamp(230px,min(24vw,42vh),330px);flex:0 0 clamp(230px,min(24vw,42svh),330px)}
@@ -241,8 +243,8 @@
 }
 /* short screens (a phone on its side, a small laptop window): smaller heading, cards and Scott, so all of it fits */
 @media (max-height:560px){
-  #frontDoor .fd-work.fd-run-on{padding-top:10px}
-  #frontDoor .fd-work.fd-run-on>.fd-h{font-size:30px}
+  #frontDoor .fd-run-on .fd-work-in{padding-top:10px}
+  #frontDoor .fd-run-on .fd-work-in>.fd-h{font-size:30px}
   #frontDoor .fd-run-on .fd-pins{margin-top:4px;padding-top:12px;padding-bottom:8px}
   #frontDoor .fd-run-on .fd-pins>li{flex-basis:150px}
   #frontDoor .fd-run-on .fd-pin-name{font-size:22px}
