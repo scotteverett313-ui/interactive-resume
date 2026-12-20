@@ -53,17 +53,23 @@
 #frontDoor .fd-hero{background:var(--gold);padding:0 16px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;
   min-height:calc(100vh - var(--nav-h,68px) - var(--tick-h));min-height:calc(100svh - var(--nav-h,68px) - var(--tick-h))}
 #frontDoor .fd-hero-stage{position:relative;width:100%;max-width:1400px;margin:0 auto;padding-top:min(4vw,4svh,44px);
-  display:grid;justify-items:center;--g:clamp(56px,min(11.5vw,15svh),150px);
+  display:grid;justify-items:center;--g:clamp(56px,min(10.2vw,15svh),150px);
   /* Scott (Dec 20): just a bust, his head, chest and waving hand, as tall as the room between the title and the
-     buttons (--bust). Its flat bottom edge sits on the hello row */
-  --bust:clamp(240px,calc(100svh - var(--nav-h,68px) - var(--tick-h) - var(--g) * 1.12 - 195px),640px)}
+     buttons (--bust), but never wider than about 45% of the screen, so on an upright tablet he leaves room for the
+     stickers. Its flat bottom edge sits on the hello row. The title's 10.2vw keeps WHAT UP DOE on one line */
+  --bust:min(clamp(240px,calc(100svh - var(--nav-h,68px) - var(--tick-h) - var(--g) * 1.12 - 195px),640px),44vw)}
 #frontDoor .fd-giant{grid-area:1/1;align-self:start;font-size:var(--g);text-align:center;line-height:.86;
   color:var(--char);position:relative;z-index:1}
-#frontDoor .fd-wave-wrap{grid-area:1/1;align-self:start;margin-top:calc(var(--g) * 1.12);position:relative;z-index:2}
+/* when the screen is taller than he needs (an upright tablet), the stage stretches and he stays down on the hello
+   row, with the stickers spread over the stage */
+#frontDoor .fd-hero-stage{flex:1}
+#frontDoor .fd-wave-wrap{grid-area:1/1;align-self:end;margin-top:calc(var(--g) * 1.12);position:relative;z-index:2}
 #frontDoor .fd-wave{display:block;position:relative;width:auto;height:var(--bust);
   filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(5px 6px 0 rgba(40,40,42,.35))}
 /* where a sticker sits comes from content.js (--x, --y); a phone can move one with --sx, --sy */
-#frontDoor .fd-sticker{position:absolute;z-index:3;left:var(--sx,var(--x));top:var(--sy,var(--y));width:clamp(96px,12vw,176px);padding:0;border:0;background:none;cursor:grab;
+/* a sticker's size follows the screen's height too (17svh), so on a short laptop screen the two down each side
+   don't run into each other (Dec 20) */
+#frontDoor .fd-sticker{position:absolute;z-index:3;left:var(--sx,var(--x));top:var(--sy,var(--y));width:clamp(96px,min(12vw,17svh),176px);padding:0;border:0;background:none;cursor:grab;
   touch-action:none;user-select:none;-webkit-user-select:none;color:var(--char)}
 #frontDoor .fd-sticker:active{cursor:grabbing}
 #frontDoor .fd-sticker img{width:100%;height:auto;rotate:var(--tilt);pointer-events:none;transition:scale .15s ease}
@@ -72,7 +78,7 @@
 #frontDoor .fd-st-computer.wiggle img{animation-delay:-1.2s}
 #frontDoor .fd-st-stylus.wiggle img{animation-delay:-2.4s}
 #frontDoor .fd-st-papers.wiggle img{animation-delay:-3.3s}
-#frontDoor .fd-st-label{display:block;margin-top:2px;font-family:var(--hand);font-weight:700;font-size:clamp(20px,1.7vw,26px);line-height:1;text-align:center}
+#frontDoor .fd-st-label{display:block;margin-top:2px;font-family:var(--hand);font-weight:700;font-size:clamp(20px,1.7vw,26px);line-height:1;text-align:center;white-space:nowrap}
 @keyframes fd-wiggle{0%,86%,100%{rotate:var(--tilt)}90%{rotate:calc(var(--tilt) + 7deg)}95%{rotate:calc(var(--tilt) - 5deg)}}
 /* the speech bubble: to the right of Scott's head, its tail pointing back at him */
 #frontDoor .fd-say{position:absolute;left:84%;top:4%;z-index:3;min-width:9.5em;padding:12px 18px;border:var(--line);border-radius:22px;
@@ -98,15 +104,18 @@
   gap:0;white-space:nowrap;pointer-events:none}
 #frontDoor .fd-start-note>span{rotate:-6deg;margin-bottom:22px;margin-right:-4px}
 #frontDoor .fd-arrow{width:34px;height:38px;flex:none;fill:none;stroke:var(--char);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+/* an upright tablet: more height than width, so he can be wider than on a laptop */
+@media (min-width:641px) and (orientation:portrait){
+  #frontDoor .fd-hero-stage{--bust:min(clamp(240px,calc(100svh - var(--nav-h,68px) - var(--tick-h) - var(--g) * 1.12 - 195px),640px),56vw)}
+}
 @media (max-width:640px){
   #frontDoor .fd-hello{padding-bottom:30px}
   #frontDoor .fd-hero-stage{padding-top:20px;--g:clamp(48px,min(19vw,8.6svh),110px);
     --bust:clamp(190px,min(56vw,calc(100svh - var(--nav-h,68px) - var(--tick-h) - var(--g) * 2.25 - 262px)),420px)}
   /* the bust takes the room left over: the screen, less the bar, the strip, the title and the two buttons */
   #frontDoor .fd-wave-wrap{margin-top:calc(var(--g) * 2.25)}
-  /* when the screen is taller than he needs, the stage stretches and he stays down on the hello row */
-  #frontDoor .fd-hero-stage{flex:1}
-  #frontDoor .fd-wave-wrap{align-self:end;position:static}
+  /* the bubble is placed on the stage, not on him (see .fd-say below) */
+  #frontDoor .fd-wave-wrap{position:static}
   #frontDoor .fd-wave{z-index:2}
   #frontDoor .fd-hello{margin-top:14px;gap:12px}
   /* on a phone: just under the title on the right (placed on the stage, so it stays put when he moves down), two
