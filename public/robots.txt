@@ -1,0 +1,5 @@
+# scotteverett.design (SEO pass, Dec 20)
+User-agent: *
+Allow: /
+
+Sitemap: https://scotteverett.design/sitemap.xml

@@ -183,6 +183,11 @@ export function sheetFor(node){
 
 /* The browser tab's text for what is on screen. */
 export function titleFor(view, site){
+  var name = nameFor(view);
+  return name ? name + ' · ' + site : site;
+}
+/* the page's own name for its tab title (null on Home) */
+export function nameFor(view){
   var name = null;
   if (view.sheet && view.sheet.type === 'index') name = 'Just the work';
   else if (view.sheet && view.sheet.type === 'gallery') name = 'Gallery';
@@ -191,5 +196,5 @@ export function titleFor(view, site){
   else if (view.sheet) name = view.sheet.type === 'studio' ? 'Work with me' : (view.sheet.slug && NOTE_BY_SLUG[view.sheet.slug] ? NOTE_BY_SLUG[view.sheet.slug].title : 'Notes');
   else if (view.pageNode) name = view.pageNode.label;
   else if (view.stack.length > 1) name = view.stack[view.stack.length - 1].label;
-  return name ? name + ' · ' + site : site;
+  return name;
 }
