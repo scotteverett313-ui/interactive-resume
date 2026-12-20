@@ -117,7 +117,7 @@ export default function WorkScroll({ at, filter, reduce, onClose, onGoToNode, on
           <h1 id="wsTitle" tabIndex={-1}>{INDEX.title}</h1>
           <p className="lede">{WORK_GRID ? INDEX.gridIntro : INDEX.intro}</p>
           {WORK_GRID && (
-            <div className="filters" role="group" aria-label="Filter by part of the brain">
+            <div className="filters" role="group" aria-label="Filter the work">
               <button type="button" className="chip-btn" aria-pressed={!hub} onClick={function(){ setHub(null); }}>All</button>
               {GRID_HUBS.map(function(h){
                 return (
