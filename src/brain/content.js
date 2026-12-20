@@ -246,7 +246,7 @@ export const FRONT = {
   },
   work: { title: 'The work', more: 'See all the work' },
   workCount: 8,
-  teach: { title: 'Teach', line: '7 courses at UofM Flint', button: 'Book a workshop', image: '/proof/teach/teach-whiteboard.webp', project: 'umf',
+  teach: { title: 'Teach', line: '7 courses at UofM Flint', button: 'Book a workshop', image: '/proof/teach/teach-whiteboard-drawn.webp', project: 'umf',
     /* the UofM Flint logo beside the title, in a circle (Dec 20); logoStandIn shows only if logo is null */
     logo: '/proof/teach/uofm-flint-logo.webp', logoStandIn: '[UofM Flint logo]' },
   /* line: left empty, the Build card uses Build's own line from the map ("Things I make on my own time...") */
@@ -390,7 +390,7 @@ export const HUB_PAGES = true;
 export const HOME = {
   big: [
     { to:'work', image:'/proof/aadl-bicentennial.webp', line:'Studio clients, design research for the state, and art.' },
-    { to:'teach', image:'/proof/teach/teach-whiteboard.webp', line:'Seven courses at UofM Flint, and guides you can use.' },
+    { to:'teach', image:'/proof/teach/teach-whiteboard-drawn.webp', line:'Seven courses at UofM Flint, and guides you can use.' },
     { to:'build', image:'/proof/first-fire/study/02-camp-night.webp', line:'My own projects, from First Fire to Dirt Rich.' }
   ],
   small: [
@@ -409,7 +409,7 @@ export const HOME = {
    number   the big-number panel on the UofM Flint page
    quote    the quote panel. [Scott: swap in a student quote and its credit here]
    Pictures in [brackets] are still to come: each becomes a path in public/ when Scott's file is in
-   (e.g. '/proof/teach/teach-whiteboard.webp'; run node scripts/picsizes.js after adding it). */
+   (e.g. '/proof/teach/teach-whiteboard-drawn.webp'; run node scripts/picsizes.js after adding it). */
 export const TEACH = {
   splash:{ title:'Teach', line:'Seven courses at UofM Flint, workshops, and guides you can use on your own.' },
   guides:{ id:'guides', label:'Digital guides', line:'[What they are, in a few words]', image:'[Image: teach-guides-cover.jpg]', url:'[link TBD]' },
@@ -755,7 +755,7 @@ export const ROOT = { id:'root', label:'Brain', kids:[
     splash:TEACH.splash, extras:[TEACH.guides], kids:[
   { id:'umf', label:'UofM Flint',
     /* its card on the Teach hub page */
-    card:{ image:'/proof/teach/teach-whiteboard.webp', line:'I teach the way I learned, by making.' },
+    card:{ image:'/proof/teach/teach-whiteboard-drawn.webp', line:'I teach the way I learned, by making.' },
     page:{
         /* Scott's Teach brief (Dec 1): these win over the older fields below, which stay as they were */
         details:{ client:'University of Michigan-Flint', role:'[title]', timeline:'[years]', location:'Flint, MI' },
@@ -768,10 +768,10 @@ export const ROOT = { id:'root', label:'Brain', kids:[
         buttons:[{ label:'Get the digital guides', url:TEACH.guides.url }, { label:'Book a workshop or talk', go:'studio', start:'teaching' }],
         /* the right column, top to bottom: pictures, panels built from text, and course cards */
         column:[
-          { image:'/proof/teach/teach-whiteboard.webp', ratio:'1 / 1' },
+          { image:'/proof/teach/teach-whiteboard-drawn.webp', ratio:'1 / 1' },  /* drawn (Dec 20); the clay teach-whiteboard.webp is parked */
           { number:TEACH.number },
           { cards:TEACH.courses.slice(0, 4) },
-          { image:'/proof/teach/teach-critique.webp', ratio:'16 / 9' },
+          { image:'/proof/teach/teach-storyboard.webp', ratio:'1 / 1' },  /* drawn (Dec 20); the clay teach-critique.webp is parked */
           { cards:TEACH.courses.slice(4), guides:true },
           { quote:TEACH.quote },
           { image:'/proof/teach/teach-sketching.webp', ratio:'1 / 1' },

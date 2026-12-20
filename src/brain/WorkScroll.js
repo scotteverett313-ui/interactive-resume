@@ -40,7 +40,8 @@ var GRID_HUBS = ROOT.kids.filter(function(h){ return INDEX.hubs.indexOf(h.id) >=
 /* a project's picture for its card: its lead picture, or its case study's hero */
 export function leadOf(n){
   var p = n.page || {}, hero = p.study && p.study.hero && p.study.hero.src;
-  return p.image || hero || null;
+  /* a page with neither (UofM Flint lays its pictures out in a column) uses its hub card's picture */
+  return p.image || hero || (n.card && n.card.image) || null;
 }
 
 export default function WorkScroll({ at, filter, reduce, onClose, onGoToNode, onAction, siteTitle }){
