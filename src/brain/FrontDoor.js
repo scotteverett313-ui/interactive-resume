@@ -265,7 +265,7 @@ export default function FrontDoor({ reduce, onGo, onStart, onIndex, onServices }
             <div className="fd-half-top">
               <h2 className="fd-h">{teachPage ? <a href={hrefFor(teachPage)} onClick={onPlainClick(function(){ onGo(teachPage); })}>{FRONT.teach.title}</a> : FRONT.teach.title}</h2>
               {FRONT.teach.logo
-                ? <img className="fd-logo" src={FRONT.teach.logo} alt="University of Michigan-Flint" />
+                ? <img className="fd-logo" src={FRONT.teach.logo} alt="University of Michigan-Flint" width="320" height="320" loading="lazy" />
                 : <span className="fd-logo-slot" role="img" aria-label="Logo to come">{FRONT.teach.logoStandIn}</span>}
             </div>
             <p className="fd-half-line">{FRONT.teach.line}</p>

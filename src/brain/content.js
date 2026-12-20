@@ -247,8 +247,8 @@ export const FRONT = {
   work: { title: 'The work', more: 'See all the work' },
   workCount: 8,
   teach: { title: 'Teach', line: '7 courses at UofM Flint', button: 'Book a workshop', image: '/proof/teach/teach-whiteboard.webp', project: 'umf',
-    /* the UofM Flint logo beside the title: until it's here, a labeled box holds its place (Dec 19) */
-    logo: null, logoStandIn: '[UofM Flint logo]' },
+    /* the UofM Flint logo beside the title, in a circle (Dec 20); logoStandIn shows only if logo is null */
+    logo: '/proof/teach/uofm-flint-logo.webp', logoStandIn: '[UofM Flint logo]' },
   /* line: left empty, the Build card uses Build's own line from the map ("Things I make on my own time...") */
   build: { title: 'Build', line: null, projects: ['ff', 'dirtrich'], button: 'Build with me' },
   kind: { title: 'Kind words', quotes: [
