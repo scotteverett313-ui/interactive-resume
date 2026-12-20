@@ -207,11 +207,11 @@
 #frontDoor .fd-half+.fd-half{border-left:var(--line)}
 #frontDoor .fd-half-line{margin:0;font-family:var(--head);font-weight:900;font-stretch:125%;font-variation-settings:'wdth' 125;text-transform:uppercase;font-size:clamp(22px,2.6vw,32px);line-height:1.05}
 #frontDoor .fd-half-desc{margin:-8px 0 0;font-size:var(--t-body,17px);line-height:1.45;max-width:34em}
-/* the top of the Teach half: its title and, beside it, a labeled box where the UofM Flint logo goes (a stand-in until Scott sends it) */
+/* the top of the Teach half: its title and, beside it, the round UofM Flint logo (or a labeled box if there's no logo) */
 #frontDoor .fd-half-top{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%}
 #frontDoor .fd-logo-slot{flex:none;display:grid;place-items:center;width:clamp(110px,12vw,150px);aspect-ratio:2/1;padding:6px;border:2px dashed currentColor;
   border-radius:10px;font-size:13px;font-weight:700;line-height:1.2;text-align:center;opacity:.9}
-#frontDoor .fd-logo{flex:none;width:clamp(110px,12vw,150px);height:auto}
+#frontDoor .fd-logo{flex:none;display:block;width:clamp(72px,8vw,104px);height:auto;border-radius:50%;box-shadow:var(--shadow)}
 #frontDoor .fd-half-pic{display:block;width:100%;aspect-ratio:16/10;border:var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);background:var(--cream)}
 #frontDoor .fd-half-pic img{width:100%;height:100%;object-fit:cover}
 #frontDoor .fd-builds{list-style:none;margin:0;padding:0;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:18px}
