@@ -6,7 +6,7 @@ import { pathFor, INDEX_PATH } from './routes';
 import SiteNav from './SiteNav';
 import { SOCIALS } from './studio';
 import { CONTACT_EMAIL } from '../emailConfig';
-import scottWave from './art/scott-wave-pad.webp';
+import scottBust from './art/scott-bust.webp';
 import scottCoffee from './art/scott-sitting-coffee-pad.webp';
 import stickerCup from './art/coffee/sticker-cup.webp';
 import stickerComputer from './art/coffee/sticker-computer.webp';
@@ -183,7 +183,8 @@ export default function FrontDoor({ reduce, onGo, onStart, onIndex, onServices }
           <div className="fd-hero-stage">
             <h1 id="fdTitle" className="fd-giant">{FRONT.title}</h1>
             <div className="fd-wave-wrap">
-              <img className="fd-wave" src={scottWave} alt="Scott, drawn as a character, waving" />
+              {/* Scott (Dec 20): just a bust */}
+              <img className="fd-wave" src={scottBust} alt="Scott, drawn as a character, waving" />
               <Bubble lines={FRONT.bubble} reduce={reduce} onPress={function(){ onStart({ path:null }); }} />
             </div>
             {FRONT.stickers.map(function(s){ return <Sticker key={s.id} s={s} onPress={go} reduce={reduce} />; })}

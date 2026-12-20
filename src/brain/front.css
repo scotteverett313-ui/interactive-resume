@@ -50,15 +50,17 @@
    screen always ends on the strip and the round scroll sticker, never on half a button (Dec 19).
    --tick-h is the strip's height; the title and Scott are sized from the screen's height so everything fits */
 #frontDoor{--tick-h:58px}
-#frontDoor .fd-hero{background:var(--gold);padding:0 16px 34px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;
+#frontDoor .fd-hero{background:var(--gold);padding:0 16px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;
   min-height:calc(100vh - var(--nav-h,68px) - var(--tick-h));min-height:calc(100svh - var(--nav-h,68px) - var(--tick-h))}
 #frontDoor .fd-hero-stage{position:relative;width:100%;max-width:1400px;margin:0 auto;padding-top:min(4vw,4svh,44px);
-  display:grid;justify-items:center;--g:clamp(56px,min(11.5vw,15svh),190px)}
+  display:grid;justify-items:center;--g:clamp(56px,min(11.5vw,15svh),150px);
+  /* Scott (Dec 20): just a bust, his head, chest and waving hand, as tall as the room between the title and the
+     buttons (--bust). Its flat bottom edge sits on the hello row */
+  --bust:clamp(240px,calc(100svh - var(--nav-h,68px) - var(--tick-h) - var(--g) * 1.12 - 195px),640px)}
 #frontDoor .fd-giant{grid-area:1/1;align-self:start;font-size:var(--g);text-align:center;line-height:.86;
   color:var(--char);position:relative;z-index:1}
-#frontDoor .fd-wave-wrap{grid-area:1/1;align-self:start;margin-top:calc(var(--g) * 1.3);position:relative;z-index:2}
-#frontDoor .fd-wave{position:relative;width:auto;
-  height:clamp(220px,calc(100svh - var(--nav-h,68px) - var(--tick-h) - var(--g) * 1.3 - 200px),520px);
+#frontDoor .fd-wave-wrap{grid-area:1/1;align-self:start;margin-top:calc(var(--g) * 1.12);position:relative;z-index:2}
+#frontDoor .fd-wave{display:block;position:relative;width:auto;height:var(--bust);
   filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(5px 6px 0 rgba(40,40,42,.35))}
 /* where a sticker sits comes from content.js (--x, --y); a phone can move one with --sx, --sy */
 #frontDoor .fd-sticker{position:absolute;z-index:3;left:var(--sx,var(--x));top:var(--sy,var(--y));width:clamp(96px,12vw,176px);padding:0;border:0;background:none;cursor:grab;
@@ -86,7 +88,7 @@
 #frontDoor .fd-say-line{display:block;animation:fd-say-in .35s ease-out}
 @keyframes fd-say-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 #frontDoor .fd-hero-btns{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:16px 18px}
-#frontDoor .fd-hello{max-width:900px;margin:26px auto 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:18px 34px;text-align:center}
+#frontDoor .fd-hello{position:relative;z-index:4;padding-bottom:34px;max-width:900px;margin:18px auto 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:18px 34px;text-align:center}
 #frontDoor .fd-hello p{margin:0;font-size:clamp(19px,2.2vw,24px);font-weight:600}
 #frontDoor .fd-start-wrap{position:relative;display:inline-flex}
 #frontDoor .fd-start-wrap{margin-top:44px}
@@ -97,14 +99,19 @@
 #frontDoor .fd-start-note>span{rotate:-6deg;margin-bottom:22px;margin-right:-4px}
 #frontDoor .fd-arrow{width:34px;height:38px;flex:none;fill:none;stroke:var(--char);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:640px){
-  #frontDoor .fd-hero{padding-bottom:30px}
-  #frontDoor .fd-hero-stage{padding-top:20px;--g:clamp(48px,min(19vw,8.6svh),110px)}
-  #frontDoor .fd-wave-wrap{margin-top:calc(var(--g) * 2.4)}
-  /* Scott takes the room left over: the screen, less the bar, the strip, the title and the two buttons */
-  #frontDoor .fd-wave{width:auto;max-width:72vw;height:clamp(190px,calc(100svh - var(--nav-h,68px) - var(--tick-h) - var(--g) * 2.4 - 262px),440px)}
+  #frontDoor .fd-hello{padding-bottom:30px}
+  #frontDoor .fd-hero-stage{padding-top:20px;--g:clamp(48px,min(19vw,8.6svh),110px);
+    --bust:clamp(190px,min(56vw,calc(100svh - var(--nav-h,68px) - var(--tick-h) - var(--g) * 2.25 - 262px)),420px)}
+  /* the bust takes the room left over: the screen, less the bar, the strip, the title and the two buttons */
+  #frontDoor .fd-wave-wrap{margin-top:calc(var(--g) * 2.25)}
+  /* when the screen is taller than he needs, the stage stretches and he stays down on the hello row */
+  #frontDoor .fd-hero-stage{flex:1}
+  #frontDoor .fd-wave-wrap{align-self:end;position:static}
+  #frontDoor .fd-wave{z-index:2}
   #frontDoor .fd-hello{margin-top:14px;gap:12px}
-  /* on a phone: to the right of his head, two lines at most, its right edge just inside the screen */
-  #frontDoor .fd-say{left:auto;right:max(calc((100vw - 100%) / -2 + 6px), -110px);top:8px;min-width:0;max-width:104px;padding:8px 11px;
+  /* on a phone: just under the title on the right (placed on the stage, so it stays put when he moves down), two
+     lines at most, its right edge just inside the screen */
+  #frontDoor .fd-say{left:auto;right:max(calc((100vw - 100%) / -2 + 6px), -110px);top:calc(var(--g) * 2.25 + 8px);z-index:4;min-width:0;max-width:104px;padding:8px 11px;
     font-size:14px;white-space:normal;border-radius:16px}
   #frontDoor .fd-sticker{width:clamp(70px,21vw,104px)}
   #frontDoor .fd-st-label{font-size:17px}
