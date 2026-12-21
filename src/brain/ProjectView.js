@@ -123,6 +123,8 @@ function Block({ c, n, pics, onOpenPic }){
       <span className="pj-big-line"><span className="sr-only">{c.number.big} </span>{c.number.line}</span>
     </div>
   );
+  /* a quote still in [brackets] (First Moves' quote from Marie) stays off the page while placeholders are hidden */
+  if (c.quote && !(shown(c.quote.text) && shown(c.quote.credit))) return null;
   if (c.quote) return (
     <figure className={'pj-pic pj-panel-txt pj-quote is-' + (c.quote.color || 'salmon')}>
       <blockquote><p>“{c.quote.text}”</p></blockquote>
