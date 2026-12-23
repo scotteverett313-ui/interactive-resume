@@ -606,6 +606,48 @@ export const ROOT = { id:'root', label:'Brain', kids:[
                     { src:'/proof/robear/3.webp', caption:'Brand board' }
                   ],
                   links:[{ to:'sedesign', why:'A studio partnership.' }] }},
+      /* First Moves (Dec 21, Scott: "Can we preemptively create a page for the site about the project"). Marie Leznicki's
+         baby flash cards for Mindstead, Mar to May 2026. Held in its own PR until Marie says Scott can post about the
+         cards and Scott says go. Her quote is a hidden [placeholder]: never write one for her. The pictures are cut
+         from the final print files (scripts in the PR notes): the box front, one card from each part, Belly Reach. */
+      { id:'firstmoves', label:'First Moves', page:{
+                  brief:{
+                    cards:[['Client', `Mindstead`], ['Role', `Card design, illustration, packaging`], ['Year', `2026`]]
+                  },
+                  lede:`58 baby movement flash cards, from tummy time to first steps.`,
+                  story:`First Moves is a deck of 58 PT-inspired flash cards that help parents play with their babies, from tummy time to first steps. Marie Leznicki of Mindstead came to me with the content and most of the images, made with AI in one style. I turned it into a finished product: the cards, the box and the insert.`,
+                  parts:{
+                    overview:`First Moves is a deck of 58 PT-inspired flash cards that help parents play with their babies, from tummy time to first steps. Marie Leznicki of Mindstead came to me with the content and most of the images, made with AI in one style. I turned it into a finished product: the cards, the box and the insert.`,
+                    challenge:[
+                      `The AI images got the look, but not always the baby. Some cards only needed a quick fix, like a missing leg. Others had a pose the AI couldn't get right.`,
+                      `Making vectors, editing them, and recreating the difficult poses so they fit the style was the hard part.`
+                    ],
+                    did:[
+                      `I rebuilt the art as clean vector illustrations and redrew the poses the AI missed, by hand, in the same style. Then I designed everything around them:`,
+                      { list:[
+                        `All 58 cards, front and back, in six parts: core, rolling, sitting, crawling, standing and walking`,
+                        `A mix of kids, skin tones, outfits and toys across the deck`,
+                        `The small text in black, so it reads on the lighter cards`,
+                        `The box, the instruction insert, and print-ready files for the factory`,
+                        `A library of editable vector art that Marie owns and can reuse`
+                      ]}
+                    ],
+                    outcome:`It took Marie's patience and some real illustrator grit, and it came out very nice. First Moves is now on Amazon.`
+                  },
+                  tags:['Illustration','Packaging','Print'],
+                  proof:'The First Moves box',
+                  image:'/proof/first-moves/box.webp',
+                  action:{ label:'See First Moves on Amazon', url:'https://a.co/d/02cmLhV4' },
+                  /* the right column: pictures, the card count, a before and after Scott still has to send, and Marie's quote.
+                     The last two are [placeholders], hidden until they're filled in */
+                  column:[
+                    { image:'/proof/first-moves/box.webp', ratio:'1 / 1' },
+                    { number:{ big:'58', line:'cards, from tummy time to first steps', color:'teal' } },
+                    { image:'/proof/first-moves/six-parts.webp', caption:'One card from each part of the deck' },
+                    { image:'[Image: before and after, an AI image next to the finished vector]', ratio:'4 / 3' },
+                    { image:'/proof/first-moves/belly-reach.webp', caption:'Belly Reach, front and back' },
+                    { quote:{ text:'[Quote from Marie about working together]', credit:'[Marie Leznicki, her title, Mindstead]', color:'salmon' } }
+                  ] }},
       { id:'mmm', label:'Micro Money Management', page:{
                   brief:{
                     cards:[['Client', `Micro Money Management`], ['Services', `Brand identity, social media`], ['Year', `[Year]`]],
