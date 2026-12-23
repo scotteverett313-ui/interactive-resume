@@ -31,6 +31,11 @@ export const START_FLOW = true;
 export const START_PATH = '/start';
 export const WEB3FORMS_KEY = process.env.REACT_APP_WEB3FORMS_KEY || '';
 export const WEB3FORMS_URL = 'https://api.web3forms.com/submit';
+/* Scott's free 45-minute call: his Google Calendar booking page (Dec 20, Scott: "just add a google link to my
+   calendar", "also put it on the Services page"). It shows as a button on the thank-you screen here and at the
+   end of Services. Empty: no button anywhere. Link from Scott, Dec 23 ("start somthing Link to google booking"). */
+export const CALL_URL = 'https://calendar.app.google/keU9cjL22ZkanoS57';
+export const CALL_LABEL = 'Book a free 45-minute call';
 
 export const START = {
   close: 'Close',
@@ -100,7 +105,7 @@ export const START = {
     sending: 'Sending…'
   },
 
-  /* after it sends. The free 45-minute call link waits until Scott gives a working one */
+  /* after it sends. The free 45-minute call button (CALL_URL above) sits beside Back home */
   thanks: {
     title: function(first){ return first ? 'Got it. Thanks, ' + first + '!' : 'Got it. Thanks!'; },
     line: function(way){
