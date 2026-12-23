@@ -637,7 +637,10 @@ export const ROOT = { id:'root', label:'Brain', kids:[
                   tags:['Illustration','Packaging','Print'],
                   proof:'The First Moves box',
                   image:'/proof/first-moves/box.webp',
-                  action:{ label:'See First Moves on Amazon', url:'https://a.co/d/02cmLhV4' },
+                  action:{ label:'See First Moves on Amazon', url:'https://www.amazon.com/dp/B0GX75M9WJ' },
+                  /* Dec 23, Scott: "just missing amazon link". The arrow by the title was easy to miss, so the listing gets its own
+                     button, with the usual Let's talk button beside it. The address is the one Marie sent in her Dec 8 mail */
+                  buttons:[{ label:'See First Moves on Amazon', url:'https://www.amazon.com/dp/B0GX75M9WJ' }, { label:'Need something like this? Let’s talk.', go:'studio', start:'project' }],
                   /* the right column: pictures, the card count, a before and after Scott still has to send, and Marie's quote.
                      The last two are [placeholders], hidden until they're filled in */
                   column:[
